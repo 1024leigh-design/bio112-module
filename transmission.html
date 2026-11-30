@@ -194,6 +194,7 @@ button{font:inherit; color:inherit}
 <script>window.TOUR_POS = window.TOUR_DATA;</script>
 <script src="body-map-data.js"></script>
 <script src="transmission-data.js"></script>
+<script src="exam-focus.js"></script>
 <script>
 (function(){
 "use strict";
@@ -397,7 +398,9 @@ function render(){
 /* ---------- quiz: primary routes only ---------- */
 function newQuestion(){
   var pool = ids(), last = st.quiz && st.quiz.id, id;
-  do { id = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && id === last);
+  /* exam focus (exam-focus.js): when on, the exam's 8 transmission microbes come up 3x as often; ones not on the exam 1/4 as often */
+  var EX = window.BIO112_EXAM, w = function(x){ return !EX || !EX.on ? 1 : EX.transmissionFocus.indexOf(x) >= 0 ? 3 : EX.skipMicrobes.indexOf(x) >= 0 ? 0.25 : 1; };
+  do { id = EX ? EX.pick(pool, w) : pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && id === last);
   st.quiz = {id: id, p: TX[id].p, s: TX[id].s || [], tried: [], done: false, msg: ""};
 }
 function renderQuiz(){
