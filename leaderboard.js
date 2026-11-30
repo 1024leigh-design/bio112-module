@@ -21,12 +21,14 @@
   "use strict";
   var URL = "https://script.google.com/macros/s/AKfycbzy0Uunj9GLfymzj1S7cRxeBLmvZ9rVjKBwvK6x6HGskgvdNBJSD-d_G-Jt1YuR-nEKcg/exec";   /* Apps Script web app (see leaderboard/SETUP.md) */
   var BOARD_TTL = 30000;          /* reuse a loaded board for 30 s */
-  var SAVE_TRIES = 4;             /* first try + 3 automatic retries */
-  var SAVE_WAIT = [2000, 5000, 10000];
+  var SAVE_TRIES = 6;             /* first try + 5 automatic retries */
+  var SAVE_WAIT = [2000, 4000, 8000, 12000, 16000];
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]; }); }
   function withTimeout(p, ms){ return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms); })]); }
   function wait(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+  /* random spread so students whose saves failed together don't all retry at the same moment */
+  function backoff(i){ return wait(SAVE_WAIT[i] * (0.5 + Math.random())); }
   /* Apps Script answers errors with an HTML page, so read text and parse it ourselves */
   function getJSON(p){ return p.then(function(r){ return r.text(); }).then(function(t){ try { return JSON.parse(t); } catch (e){ throw new Error("not json"); } }); }
   function newId(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
@@ -43,10 +45,10 @@
       function attempt(i){
         return withTimeout(getJSON(fetch(URL, {method: "POST", body: body})), 30000).then(function(d){
           if (d && d.ok) return d;
-          if (d && d.error === "busy" && i + 1 < SAVE_TRIES) return wait(SAVE_WAIT[i]).then(function(){ return attempt(i + 1); });
+          if (d && d.error === "busy" && i + 1 < SAVE_TRIES) return backoff(i).then(function(){ return attempt(i + 1); });
           return d;
         }, function(err){
-          if (i + 1 < SAVE_TRIES) return wait(SAVE_WAIT[i]).then(function(){ return attempt(i + 1); });
+          if (i + 1 < SAVE_TRIES) return backoff(i).then(function(){ return attempt(i + 1); });
           throw err;
         });
       }
@@ -110,7 +112,7 @@
           var name = el.querySelector(".lbw-name").value.trim(), msg = el.querySelector(".lbw-msg"), s2 = opt.score();
           if (!name){ msg.textContent = "Type a nickname first."; return; }
           if (!(s2.score > 0)){ msg.textContent = "Earn some points first!"; return; }
-          btn.disabled = true; msg.textContent = "Saving… (this can take a few seconds when the whole class is saving)";
+          btn.disabled = true; msg.textContent = "Saving… When the whole class saves at once this can take up to a minute. Keep this page open!";
           LB.submit(gameId(), name, s2.score, s2.details).then(function(d){
             btn.disabled = false;
             if (d && d.ok){ saved = {code: d.code, score: s2.score, name: name}; render(); load(); LB.reloadBoards(); }

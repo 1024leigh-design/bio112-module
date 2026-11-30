@@ -39,12 +39,16 @@ This takes about 10 minutes, once. Students never need an account.
 
 ## Updating the script later
 
-The November 23 update helps saves go through when the whole class saves at once: the script waits its turn, and the games retry automatically. Please update your copy once with the steps below.
-
-If the script in this repo changes (for example, a new score limit), update your copy:
+**Important (Nov 30 check):** the live script is still the old version, so saves fail when many students save at once. Please do these steps once.
 
 1. Open the Sheet, then **Extensions > Apps Script**.
-2. Make the same change (or paste in the whole new `leaderboard/apps-script.gs`). Click **Save**.
-3. Click **Deploy > Manage deployments**, click the pencil (Edit), set **Version** to **New version**, and click **Deploy**.
+2. Select all the code and delete it. Paste in the whole `leaderboard/apps-script.gs` from this repo. Click **Save**.
+3. Click **Deploy > Manage deployments**. Click the pencil (Edit).
+4. Under **Version**, pick **New version**. This step is the one that's easy to miss: saving the code alone does not change what students use.
+5. Click **Deploy**.
 
 The web app URL stays the same, so nothing else needs to change.
+
+### How to check it worked
+
+Ask Claude to "check which leaderboard script is live." The new script answers a test with `busy`; the old one answers `bad request`. The test saves nothing.
