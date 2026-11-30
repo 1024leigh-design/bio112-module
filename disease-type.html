@@ -124,6 +124,7 @@ canvas#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:200}
 #ask-chip.k-family{background:var(--coral)}
 #ask-chip.k-genus{background:var(--amber-dark)}
 #ask-chip.k-name{background:var(--teal-dark)}
+#ask-chip.k-any{background:var(--coral)}
 
 /* ── Top nav + always-on leaderboard at the bottom (like Microbe Collector) ── */
 .gnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:900px;width:100%;margin:0 auto;padding:12px 16px 0}
@@ -281,6 +282,7 @@ const PAIRS = [
 ["Gas gangrene","Clostridium perfringens","Gram-positive","rod","Clostridium botulinum","Bacillus cereus"],
 ["Antibiotic-associated diarrhea and colitis","Clostridioides difficile","Gram-positive","rod","Clostridium tetani","Listeria monocytogenes"],
 ["Strep throat","Streptococcus pyogenes","Gram-positive","coccus","Streptococcus pneumoniae","Staphylococcus aureus"],
+["Scarlet fever","Streptococcus pyogenes","Gram-positive","coccus","Streptococcus pneumoniae","Staphylococcus aureus"],
 ["Streptococcal pneumonia","Streptococcus pneumoniae","Gram-positive","coccus","Streptococcus pyogenes","Staphylococcus saprophyticus"],
 ["UTI (most common cause)","Escherichia coli","Gram-negative","rod","Klebsiella pneumoniae","Proteus mirabilis"],
 ["UTI (2nd most common)","Staphylococcus saprophyticus","Gram-positive","coccus","Staphylococcus aureus","Streptococcus pyogenes"],
@@ -319,63 +321,64 @@ const PAIRS = [
 
 // ─────────────────────────────────────────────────────────────
 // VIRUSES (Ch. 13 slides)
-// ask: what to type. "name" = the virus name (abbreviations count), "genus", or "family".
-// a: accepted answers; the first is shown as the answer.
-// hint: Hint 1. Genus and family questions leave the family out so the hint doesn't give it away.
-// mc: two wrong choices for Hint 2. Genus and family names follow the instructor's slides.
+// One question per disease. a: every accepted answer; a[0] is the Hint 2 choice.
+// gf: the genus and family names in a (these must be capitalized). A question with gf takes the
+//   virus name, genus, OR family (instructor's rule). Herpesviruses have no gf: Herpesviridae covers
+//   too many diseases, so students must name the specific herpesvirus (abbreviations count).
+// hint: Hint 1. Questions with gf leave the family out of the hint so it doesn't give the answer away.
+// mc: two wrong choices for Hint 2.
 // ─────────────────────────────────────────────────────────────
 const VIRUSES = [
 // enveloped DNA
-{d:"Smallpox", ask:"name", a:["Variola virus","variola","variola major"], hint:"Enveloped dsDNA · Poxviridae", mc:["Vaccinia virus","VZV"]},
-{d:"Cold sores (fever blisters)", ask:"name", a:["HSV-1","herpes simplex virus 1","herpes simplex virus type 1","HHV-1","human herpesvirus 1"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-2","VZV"]},
-{d:"Genital herpes", ask:"name", a:["HSV-2","herpes simplex virus 2","herpes simplex virus type 2","HHV-2","human herpesvirus 2"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-1","HPV"]},
-{d:"Chickenpox (varicella)", ask:"name", a:["VZV","varicella-zoster virus","HHV-3","human herpesvirus 3"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-1","HHV-6"]},
-{d:"Shingles (zoster)", ask:"name", a:["VZV","varicella-zoster virus","HHV-3","human herpesvirus 3"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-2","HHV-8"]},
-{d:"Mononucleosis (\"mono\")", ask:"name", a:["EBV","Epstein-Barr virus","HHV-4","human herpesvirus 4"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HHV-6","VZV"]},
-{d:"Roseola (high fever, then a rash)", ask:"name", a:["HHV-6","human herpesvirus 6"], hint:"Enveloped dsDNA · Herpesviridae", mc:["Parvovirus B19","EBV"]},
-{d:"Kaposi sarcoma", ask:"name", a:["HHV-8","human herpesvirus 8","KSHV","Kaposi sarcoma herpesvirus","Kaposi's sarcoma herpesvirus"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HHV-6","EBV"]},
-{d:"Hepatitis B", ask:"name", a:["HBV","hepatitis B virus"], hint:"Enveloped, partially dsDNA · Hepadnaviridae", mc:["HCV","HIV"]},
+{d:"Smallpox", a:["Variola virus","variola","variola major","Orthopoxvirus","Poxviridae"], gf:["Orthopoxvirus","Poxviridae"], hint:"Enveloped dsDNA · eradicated in 1980", mc:["Vaccinia virus","VZV"]},
+{d:"Cold sores (fever blisters)", a:["HSV-1","herpes simplex virus 1","herpes simplex virus type 1","HHV-1","human herpesvirus 1"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-2","VZV"]},
+{d:"Genital herpes", a:["HSV-2","herpes simplex virus 2","herpes simplex virus type 2","HHV-2","human herpesvirus 2"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-1","HPV"]},
+{d:"Chickenpox (varicella)", a:["VZV","varicella-zoster virus","HHV-3","human herpesvirus 3"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-1","HHV-6"]},
+{d:"Shingles (zoster)", a:["VZV","varicella-zoster virus","HHV-3","human herpesvirus 3"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HSV-2","HHV-8"]},
+{d:"Mononucleosis (\"mono\")", a:["EBV","Epstein-Barr virus","HHV-4","human herpesvirus 4"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HHV-6","VZV"]},
+{d:"Roseola (high fever, then a rash)", a:["HHV-6","human herpesvirus 6"], hint:"Enveloped dsDNA · Herpesviridae", mc:["Parvovirus B19","EBV"]},
+{d:"Kaposi sarcoma", a:["HHV-8","human herpesvirus 8","KSHV","Kaposi sarcoma herpesvirus","Kaposi's sarcoma herpesvirus"], hint:"Enveloped dsDNA · Herpesviridae", mc:["HHV-6","EBV"]},
+{d:"Hepatitis B", a:["HBV","hepatitis B virus","Orthohepadnavirus","Hepadnaviridae"], gf:["Orthohepadnavirus","Hepadnaviridae"], hint:"Enveloped, partially dsDNA · uses reverse transcriptase", mc:["HCV","HIV"]},
 // non-enveloped DNA
-{d:"Pink eye, or a cold- or pneumonia-like illness", ask:"name", a:["Adenovirus","adenoviruses","human adenovirus"], hint:"Non-enveloped dsDNA · Adenoviridae", mc:["RSV","HSV-1"]},
-{d:"PML (brain infection in severely immunocompromised people)", ask:"name", a:["JC virus","JCV","JC polyomavirus","John Cunningham virus"], hint:"Non-enveloped dsDNA · Polyomaviridae", mc:["BK virus","HHV-6"]},
-{d:"Kidney transplant failure (bladder and kidney damage)", ask:"name", a:["BK virus","BKV","BK polyomavirus"], hint:"Non-enveloped dsDNA · Polyomaviridae", mc:["JC virus","HBV"]},
-{d:"Genital warts", ask:"name", a:["HPV","human papillomavirus","HPV 6","HPV 11"], hint:"Non-enveloped dsDNA · Papillomaviridae", mc:["HSV-2","HHV-8"]},
-{d:"Cervical cancer", ask:"name", a:["HPV","human papillomavirus","HPV 16","HPV 18"], hint:"Non-enveloped dsDNA · Papillomaviridae", mc:["HSV-2","HBV"]},
-{d:"Fifth disease (\"slapped-cheek\" rash)", ask:"name", a:["Parvovirus B19","B19","B19V","human parvovirus B19","parvovirus"], hint:"Non-enveloped ssDNA · Parvoviridae", mc:["HHV-6","VZV"]},
+{d:"Pink eye, or a cold- or pneumonia-like illness", a:["Adenovirus","adenoviruses","human adenovirus","Mastadenovirus","Adenoviridae"], gf:["Mastadenovirus","Adenoviridae"], hint:"Non-enveloped dsDNA · a gene therapy vector", mc:["RSV","HSV-1"]},
+{d:"PML (brain infection in severely immunocompromised people)", a:["JC virus","JCV","JC polyomavirus","John Cunningham virus","Betapolyomavirus","Polyomavirus","Polyomaviridae"], gf:["Betapolyomavirus","Polyomavirus","Polyomaviridae"], hint:"Non-enveloped dsDNA · latent in the kidneys", mc:["BK virus","HHV-6"]},
+{d:"Kidney transplant failure (bladder and kidney damage)", a:["BK virus","BKV","BK polyomavirus","Betapolyomavirus","Polyomavirus","Polyomaviridae"], gf:["Betapolyomavirus","Polyomavirus","Polyomaviridae"], hint:"Non-enveloped dsDNA · latent in the kidneys", mc:["JC virus","HBV"]},
+{d:"Genital warts", a:["HPV","human papillomavirus","HPV 6","HPV 11","Alphapapillomavirus","Papillomaviridae"], gf:["Alphapapillomavirus","Papillomaviridae"], hint:"Non-enveloped dsDNA · sexually transmitted", mc:["HSV-2","HHV-8"]},
+{d:"Cervical cancer", a:["HPV","human papillomavirus","HPV 16","HPV 18","Alphapapillomavirus","Papillomaviridae"], gf:["Alphapapillomavirus","Papillomaviridae"], hint:"Non-enveloped dsDNA · oncogenic", mc:["HSV-2","HBV"]},
+{d:"Fifth disease (\"slapped-cheek\" rash)", a:["Parvovirus B19","B19","B19V","human parvovirus B19","parvovirus","Erythroparvovirus","Parvoviridae"], gf:["Erythroparvovirus","Parvoviridae"], hint:"Non-enveloped ssDNA", mc:["HHV-6","VZV"]},
 // + sense RNA
-{d:"COVID-19", ask:"name", a:["SARS-CoV-2","severe acute respiratory syndrome coronavirus 2"], hint:"Enveloped +ssRNA · Coronaviridae", mc:["RSV","Adenovirus"]},
-{d:"Yellow fever", ask:"family", a:["Flaviviridae"], hint:"Enveloped +ssRNA · spread by mosquitoes", mc:["Coronaviridae","Matonaviridae"]},
-{d:"Dengue", ask:"family", a:["Flaviviridae"], hint:"Enveloped +ssRNA · spread by mosquitoes", mc:["Rhabdoviridae","Picornaviridae"]},
-{d:"Zika", ask:"family", a:["Flaviviridae"], hint:"Enveloped +ssRNA · spread by mosquitoes (and sex)", mc:["Matonaviridae","Paramyxoviridae"]},
-{d:"West Nile", ask:"family", a:["Flaviviridae"], hint:"Enveloped +ssRNA · spread by mosquitoes", mc:["Orthomyxoviridae","Picornaviridae"]},
-{d:"Hepatitis C", ask:"name", a:["HCV","hepatitis C virus"], hint:"Enveloped +ssRNA · bloodborne", mc:["HBV","HIV"]},
-{d:"Hepatitis C", ask:"family", a:["Flaviviridae"], hint:"Enveloped +ssRNA · bloodborne", mc:["Hepadnaviridae","Picornaviridae"]},
-{d:"Hand-foot-and-mouth disease", ask:"genus", a:["Enterovirus"], hint:"Non-enveloped +ssRNA", mc:["Morbillivirus","Orthorubulavirus"]},
-{d:"Hand-foot-and-mouth disease", ask:"family", a:["Picornaviridae"], hint:"Non-enveloped +ssRNA", mc:["Paramyxoviridae","Flaviviridae"]},
-{d:"Polio", ask:"name", a:["Poliovirus"], hint:"Non-enveloped +ssRNA · fecal-oral", mc:["Enterovirus","Rubella virus"]},
-{d:"Polio", ask:"family", a:["Picornaviridae"], hint:"Non-enveloped +ssRNA", mc:["Flaviviridae","Coronaviridae"]},
-{d:"Rubella (German measles)", ask:"genus", a:["Rubivirus"], hint:"Enveloped +ssRNA · MMR vaccine", mc:["Morbillivirus","Enterovirus"]},
-{d:"Rubella (German measles)", ask:"family", a:["Matonaviridae"], hint:"Enveloped +ssRNA", mc:["Paramyxoviridae","Flaviviridae"]},
-{d:"AIDS", ask:"name", a:["HIV","HIV-1","HIV-2","HIV-1/2","human immunodeficiency virus"], hint:"Enveloped +ssRNA (retrovirus) · Retroviridae", mc:["HTLV-1","HBV"]},
+{d:"COVID-19", a:["SARS-CoV-2","severe acute respiratory syndrome coronavirus 2","coronavirus","Betacoronavirus","Coronaviridae"], gf:["Betacoronavirus","Coronaviridae"], hint:"Enveloped +ssRNA · spike protein binds ACE2", mc:["RSV","Adenovirus"]},
+{d:"Yellow fever", a:["Flaviviridae","Orthoflavivirus","Flavivirus","yellow fever virus"], gf:["Flaviviridae","Orthoflavivirus","Flavivirus"], hint:"Enveloped +ssRNA · spread by mosquitoes", mc:["Coronaviridae","Matonaviridae"]},
+{d:"Dengue", a:["Flaviviridae","Orthoflavivirus","Flavivirus","dengue virus","DENV"], gf:["Flaviviridae","Orthoflavivirus","Flavivirus"], hint:"Enveloped +ssRNA · spread by mosquitoes", mc:["Rhabdoviridae","Picornaviridae"]},
+{d:"Zika", a:["Flaviviridae","Orthoflavivirus","Flavivirus","Zika virus","ZIKV"], gf:["Flaviviridae","Orthoflavivirus","Flavivirus"], hint:"Enveloped +ssRNA · spread by mosquitoes (and sex)", mc:["Matonaviridae","Paramyxoviridae"]},
+{d:"West Nile", a:["Flaviviridae","Orthoflavivirus","Flavivirus","West Nile virus","WNV"], gf:["Flaviviridae","Orthoflavivirus","Flavivirus"], hint:"Enveloped +ssRNA · spread by mosquitoes", mc:["Orthomyxoviridae","Picornaviridae"]},
+{d:"Hepatitis C", a:["HCV","hepatitis C virus","Hepacivirus","Flaviviridae"], gf:["Hepacivirus","Flaviviridae"], hint:"Enveloped +ssRNA · bloodborne", mc:["HBV","HIV"]},
+{d:"Hand-foot-and-mouth disease", a:["Enterovirus","coxsackievirus","coxsackievirus A16","coxsackie A16","enterovirus A71","EV-A71","EV71","Picornaviridae"], gf:["Enterovirus","Picornaviridae"], hint:"Non-enveloped +ssRNA", mc:["Morbillivirus","Orthorubulavirus"]},
+{d:"Polio", a:["Poliovirus","Enterovirus","Picornaviridae"], gf:["Enterovirus","Picornaviridae"], hint:"Non-enveloped +ssRNA · fecal-oral", mc:["Rubella virus","Rabies virus"]},
+{d:"Rubella (German measles)", a:["Rubella virus","Rubivirus","Matonaviridae"], gf:["Rubivirus","Matonaviridae"], hint:"Enveloped +ssRNA · in the MMR vaccine", mc:["Measles virus","Mumps virus"]},
+{d:"AIDS", a:["HIV","HIV-1","HIV-2","HIV-1/2","human immunodeficiency virus","Lentivirus","Retroviridae"], gf:["Lentivirus","Retroviridae"], hint:"Enveloped +ssRNA · uses reverse transcriptase and integrase", mc:["HTLV-1","HBV"]},
 // − sense RNA
-{d:"Measles", ask:"genus", a:["Morbillivirus"], hint:"Enveloped −ssRNA", mc:["Orthorubulavirus","Enterovirus"]},
-{d:"Measles", ask:"family", a:["Paramyxoviridae"], hint:"Enveloped −ssRNA", mc:["Pneumoviridae","Orthomyxoviridae"]},
-{d:"Mumps", ask:"genus", a:["Orthorubulavirus"], hint:"Enveloped −ssRNA", mc:["Morbillivirus","Enterovirus"]},
-{d:"Mumps", ask:"family", a:["Paramyxoviridae"], hint:"Enveloped −ssRNA", mc:["Orthomyxoviridae","Picornaviridae"]},
-{d:"Pneumonia-like illness in infants (the #1 viral cause)", ask:"name", a:["RSV","respiratory syncytial virus"], hint:"Enveloped −ssRNA · Pneumoviridae", mc:["Adenovirus","SARS-CoV-2"]},
-{d:"Rabies", ask:"family", a:["Rhabdoviridae"], hint:"Enveloped −ssRNA", mc:["Paramyxoviridae","Orthomyxoviridae"]},
-{d:"Influenza (the flu)", ask:"family", a:["Orthomyxoviridae"], hint:"Enveloped −ssRNA", mc:["Paramyxoviridae","Coronaviridae"]}
+{d:"Measles", a:["Measles virus","rubeola virus","measles morbillivirus","Morbillivirus","Paramyxoviridae"], gf:["Morbillivirus","Paramyxoviridae"], hint:"Enveloped −ssRNA · in the MMR vaccine", mc:["Rubella virus","Mumps virus"]},
+{d:"Mumps", a:["Mumps virus","mumps orthorubulavirus","Orthorubulavirus","Rubulavirus","Paramyxoviridae"], gf:["Orthorubulavirus","Rubulavirus","Paramyxoviridae"], hint:"Enveloped −ssRNA · in the MMR vaccine", mc:["Measles virus","Rubella virus"]},
+{d:"Pneumonia-like illness in infants (the #1 viral cause)", a:["RSV","respiratory syncytial virus","Orthopneumovirus","Pneumoviridae"], gf:["Orthopneumovirus","Pneumoviridae"], hint:"Enveloped −ssRNA", mc:["Adenovirus","SARS-CoV-2"]},
+{d:"Rabies", a:["Rabies virus","rabies lyssavirus","Lyssavirus","Rhabdoviridae"], gf:["Lyssavirus","Rhabdoviridae"], hint:"Enveloped −ssRNA · bullet-shaped · spread by bites", mc:["Measles virus","Influenza virus"]},
+{d:"Influenza (the flu)", a:["Influenza virus","influenzavirus","influenza A virus","influenza B virus","influenza A","influenza B","Alphainfluenzavirus","Betainfluenzavirus","Orthomyxoviridae"], gf:["Alphainfluenzavirus","Betainfluenzavirus","Orthomyxoviridae"], hint:"Enveloped −ssRNA · HA and NA spikes", mc:["RSV","Measles virus"]}
 ];
 
 // every question has the same shape: {d: disease, ask, a: [answers], hint, mc: [2 wrong], v: virus?}
 const BAC_QS = PAIRS.map(p => ({d:p[0], ask:"species", a:[p[1]], hint:p[2]+" "+p[3], mc:[p[4],p[5]], v:false}));
-const VIR_QS = VIRUSES.map(q => Object.assign({v:true}, q));
+const VIR_QS = VIRUSES.map(q => Object.assign({v:true, ask: q.gf ? "any" : "name", gf: q.gf || []}, q));
 const ASK = {
   species:{chip:"Genus species", label:"What bacterium causes...", ph:"Genus species (e.g. Escherichia coli)", tip:"Type the genus and species of the bacterium that causes this disease."},
-  name:{chip:"Virus name", label:"What virus causes...", ph:"Virus name or abbreviation (e.g. HSV-1)", tip:"Type the virus name. Abbreviations like EBV or HIV count."},
-  genus:{chip:"Genus", label:"What virus GENUS causes...", ph:"Genus (ends in -virus)", tip:"Type the virus genus. Genus names end in -virus."},
-  family:{chip:"Family", label:"What virus FAMILY causes...", ph:"Family (ends in -viridae)", tip:"Type the virus family. Family names end in -viridae."}
+  name:{chip:"Which herpesvirus", label:"What virus causes...", ph:"Virus name or abbreviation (e.g. HSV-1)", tip:"Type the specific herpesvirus. Abbreviations like HSV-1 or EBV count, but Herpesviridae alone does not."},
+  any:{chip:"Name, genus, or family", label:"What virus causes...", ph:"Name, genus, or family", tip:"Type the virus name, its genus, or its family (e.g. rabies virus, Lyssavirus, or Rhabdoviridae). Abbreviations like HIV count."}
 };
+/* what to show when the answer is revealed: the main answer plus the other accepted forms */
+function shownAnswer(q){
+  if(!q.v || !q.gf.length) return q.a[0];
+  const more = q.gf.filter(x => x !== q.a[0] && x !== "Polyomavirus" && x !== "Rubulavirus" && x !== "Flavivirus");
+  return more.length ? `${q.a[0]} (or ${more.join(", ")})` : q.a[0];
+}
 /* one class leaderboard for every deck (the score's details say which deck) */
 const DECKS = {bac:{game:"disease", title:"Bacteria"}, vir:{game:"disease", title:"Viruses"}, mix:{game:"disease", title:"Mixed"}};
 
@@ -580,7 +583,7 @@ function timeUp(){
   document.getElementById('submit-btn').disabled=true;
   ['mc-a','mc-b','mc-c'].forEach(id=>document.getElementById(id).disabled=true);
   document.getElementById('close-spell').style.display='none';
-  setFeedback(`Time's up! The answer was ${round.q.a[0]}.`,'error');
+  setFeedback(`Time's up! The answer was ${shownAnswer(round.q)}.`,'error');
   session.scores.push(0);
   // Don't add to total for 0 scores
   setTimeout(advanceQuestion, 2200);
@@ -671,10 +674,10 @@ function submitAnswer(raw){
 
 function submitVirus(raw){
   const q = round.q, close = window.BIO112_SPELL ? BIO112_SPELL.close : (a,b) => levenshtein(a,b) <= 2;
-  const ranked = q.ask === 'genus' || q.ask === 'family';
   // Genus and family names are capitalized, like bacteria genus names
-  if(ranked && !/^[A-Z]/.test(raw)){
-    setFeedback(`Heads up: ${q.ask} names are capitalized! ✏️ (e.g., ${q.ask === 'family' ? 'Herpesviridae' : 'Simplexvirus'})`,'negative');
+  const rankHit = (q.gf || []).find(x => vkey(x) === vkey(raw));
+  if(rankHit && !/^[A-Z]/.test(raw)){
+    setFeedback(`Heads up: genus and family names are capitalized! ✏️ (${rankHit})`,'negative');
     return;
   }
   if(vMatches(raw, q.a)){
@@ -683,13 +686,9 @@ function submitVirus(raw){
     return;
   }
   const g = vkey(raw);
-  // Right rank? Families end in -viridae, genera in -virus
-  if(q.ask === 'family' && /virus$/.test(g) && !/viridae$/.test(g)){
-    setFeedback("That looks like a genus or virus name. This one asks for the FAMILY: it ends in -viridae. 🔬",'negative');
-    return;
-  }
-  if(q.ask === 'genus' && /viridae$/.test(g)){
-    setFeedback("That's a family name! This one asks for the GENUS: it ends in -virus. 🔬",'negative');
+  // Herpesviruses: the family is too broad, so ask for the specific virus
+  if(q.ask === 'name' && /herpesviridae$/.test(g)){
+    setFeedback("Right family! But Herpesviridae has lots of viruses. Which herpesvirus is it? (e.g. HSV-1, EBV) 🔬",'negative');
     return;
   }
   // A real answer from the deck, just not for this disease
