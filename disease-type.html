@@ -269,6 +269,7 @@ canvas#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:200}
 
 <script src="leaderboard.js"></script>
 <script src="spelling.js"></script>
+<script src="exam-focus.js"></script>
 <script>
 // ─────────────────────────────────────────────────────────────
 // DATA: disease-to-organism pairs
@@ -457,10 +458,17 @@ function showScreen(id){
 // ─────────────────────────────────────────────────────────────
 // SESSION START
 // ─────────────────────────────────────────────────────────────
+/* exam focus (exam-focus.js): when on, diseases on the exam come first (shuffled) and the rest go last */
+function examFirst(list){
+  const EX = window.BIO112_EXAM;
+  if(!EX || !EX.on) return shuffle(list);
+  const skip = q => EX.skipDiseases.includes(q.d);
+  return shuffle(list.filter(q => !skip(q))).concat(shuffle(list.filter(skip)));
+}
 function startSession(){
-  session.queue = session.deck === 'vir' ? shuffle(VIR_QS)
-    : session.deck === 'mix' ? shuffle(shuffle(BAC_QS).slice(0,20).concat(shuffle(VIR_QS).slice(0,20)))
-    : shuffle(BAC_QS);
+  session.queue = session.deck === 'vir' ? examFirst(VIR_QS)
+    : session.deck === 'mix' ? shuffle(examFirst(BAC_QS).slice(0,20).concat(examFirst(VIR_QS).slice(0,20)))
+    : examFirst(BAC_QS);
   session.idx = 0;
   session.scores = [];
   session.total = 0;

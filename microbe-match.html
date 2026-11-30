@@ -194,6 +194,7 @@ body.hard .wrap{max-width:1180px}
 </div>
 
 <script src="leaderboard.js"></script>
+<script src="exam-focus.js"></script>
 <script>
 (function(){
 "use strict";
@@ -383,6 +384,12 @@ var VOCAB = [
 BACTERIA.forEach(function(o){ o.v = false; });
 VOCAB.forEach(function(o){ o.v = false; o.voc = true; o.clue = o.def; });
 VIRUSES.forEach(function(o){ o.v = true; });
+/* exam focus (exam-focus.js): when on, everything on the exam is priority 2+ and the rest drops to 0 (still shows up now and then) */
+(function(){
+  var EX = window.BIO112_EXAM;
+  if (!EX || !EX.on) return;
+  BACTERIA.concat(VIRUSES, VOCAB).forEach(function(o){ o.p = EX.skipMatch.indexOf(o.id) >= 0 ? 0 : Math.max(o.p === undefined ? 1 : o.p, 2); });
+})();
 
 var DECKS = {bac: {game: "match-bac", title: "Bacteria"}, vir: {game: "match-vir", title: "Viruses"}, voc: {game: "match-vocab", title: "Vocab"}, mix: {game: "match-mix", title: "Mixed"}};
 var ROUNDS = 3, SIZES = {reg: 6, hard: 12};

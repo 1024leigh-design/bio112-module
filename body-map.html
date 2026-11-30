@@ -147,6 +147,7 @@ a.mcard:hover .go{text-decoration:underline}
 <script src="gram-pos-tree.js"></script>
 <script>window.TOUR_POS = window.TOUR_DATA;</script>
 <script src="body-map-data.js"></script>
+<script src="exam-focus.js"></script>
 <script>
 (function(){
 "use strict";
@@ -276,11 +277,13 @@ function render(){
 function newQuestion(){
   var pool = [];
   SITES.forEach(function(s){
-    s.flora.forEach(function(x){ if (x.charAt(0) !== "@") pool.push({kind: "flora", id: x}); });
+    s.flora.forEach(function(x){ if (x.charAt(0) !== "@") pool.push({kind: "flora", id: x, site: s.id}); });
     s.dz.forEach(function(d){ pool.push({kind: "dz", id: d[0]}); });
     s.vdz.forEach(function(d){ pool.push({kind: "vdz", id: d[0]}); });
   });
-  var q = pool[Math.floor(Math.random() * pool.length)];
+  /* exam focus (exam-focus.js): when on, flora of the focus site (skin) comes up 3x as often; microbes not on the exam 1/4 as often */
+  var EX = window.BIO112_EXAM, w = function(x){ return !EX || !EX.on ? 1 : EX.skipMicrobes.indexOf(x.id) >= 0 ? 0.25 : x.kind === "flora" && x.site === EX.bodyMapFocusSite ? 3 : 1; };
+  var q = EX ? EX.pick(pool, w) : pool[Math.floor(Math.random() * pool.length)];
   q.answers = SITES.filter(function(s){ return q.kind === "flora" ? s.flora.indexOf(q.id) >= 0 : s[q.kind].some(function(d){ return d[0] === q.id; }); }).map(function(s){ return s.id; });
   q.tried = []; q.done = false;
   st.quiz = q;

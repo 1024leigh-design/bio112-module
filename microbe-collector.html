@@ -192,6 +192,7 @@ dialog::backdrop{background:rgba(10,20,30,.6)}
 <script>window.TOUR_POS = window.TOUR_DATA;</script>
 <script src="leaderboard.js"></script>
 <script src="spelling.js"></script>
+<script src="exam-focus.js"></script>
 <script>
 (function(){
 "use strict";
@@ -569,6 +570,22 @@ function renderBook(newId){
 function openDlg(){ var d = $("#dlg"); if (!d.open){ if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } }
 function closeDlg(){ var d = $("#dlg"); if (d.close) d.close(); else d.removeAttribute("open"); }
 /* a better swab = a better sample = better odds of rare finds */
+/* ================= exam focus (exam-focus.js) =================
+   When the switch is on: microbes on the exam become priority 2+ (guaranteed by the 5th swab of a spot),
+   the rest drop to priority 0 and show up 1/4 as often, and the exam question sets come first on repeat catches. */
+(function(){
+  var EX = window.BIO112_EXAM;
+  if (!EX || !EX.on) return;
+  Object.keys(RAR).forEach(function(id){
+    var p = PRIORITY[id] === undefined ? 1 : PRIORITY[id];
+    if (EX.skipMicrobes.indexOf(id) >= 0){ PRIORITY[id] = 0; BOOST[id] = (BOOST[id] || 1) * 0.25; }
+    else PRIORITY[id] = Math.max(p, 2);
+  });
+  Object.keys(EX.collectorQs).forEach(function(id){
+    QSETS[id] = EX.collectorQs[id].map(function(set){ return set.map(function(x){ return Q(x[0], x[1]); }); }).concat(QSETS[id] || []);
+  });
+})();
+
 function pick(site, luck){
   luck = luck || 1;
   P.swabs = P.swabs || {}; P.seen = P.seen || {};
