@@ -193,7 +193,7 @@ ul.tight li + li{margin-top:4px}
       <thead><tr><th>Test</th><th>Add</th><th>What it reacts with</th><th>Positive looks like</th></tr></thead>
       <tbody>
         <tr><td>Methyl red</td><td>Methyl red drops</td><td>Acid (this one IS a pH indicator)</td><td>Red</td></tr>
-        <tr><td>Voges-Proskauer</td><td>VP A (α-naphthol), then VP B (KOH), shake</td><td>Acetoin</td><td>Pink-red after 15 to 30 min</td></tr>
+        <tr><td>Voges-Proskauer</td><td>VP A (α-naphthol), then VP B (KOH), 1:1, shake</td><td>Acetoin</td><td>Pink-red after 15 to 30 min</td></tr>
         <tr><td>Tryptophan (indole)</td><td>Kovac's reagent, don't shake</td><td>Indole</td><td>Red ring on top</td></tr>
         <tr><td>Nitrate reduction</td><td>Nitrate A + Nitrate B, then zinc if no color</td><td>Nitrite (NO₂⁻)</td><td>Red after A + B, or no color after zinc</td></tr>
         <tr><td>Starch hydrolysis</td><td>Gram's iodine (flood)</td><td>Intact starch</td><td>Clear zone around growth</td></tr>
@@ -332,7 +332,7 @@ ul.tight li + li{margin-top:4px}
   /* ---------- organism names ---------- */
   const tb = `<span class="tb">textbook example</span>`;
   const O = {ec:"<i>E. coli</i>", sa:"<i>S. aureus</i>", pm:"<i>P. mirabilis</i>", pa:"<i>P. aeruginosa</i>",
-    ea:"<i>Enterobacter aerogenes</i>" + tb, sp:"<i>Streptococcus pyogenes</i>" + tb, bs:"<i>Bacillus subtilis</i>" + tb,
+    ea:"<i>E. aerogenes</i>", sp:"<i>Streptococcus pyogenes</i>" + tb, bs:"<i>Bacillus subtilis</i>" + tb,
     ml:"<i>Micrococcus luteus</i>" + tb, cs:"<i>Clostridium sporogenes</i>" + tb, se:"<i>S. epidermidis</i>"};
 
   /* ---------- Superbowl tests ---------- */
@@ -361,7 +361,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"vp", nm:"Voges-Proskauer (VP)", q:"Does it use the butanediol pathway (acetoin)?",
      ask:"Does this organism ferment glucose by the <b>2,3-butanediol pathway</b>? The test detects <b>acetoin</b> (acetylmethylcarbinol), a step on the way to butanediol.",
-     facts:[["Medium", "The same MR-VP broth (the second tube)"], ["Reagents", "VP A (α-naphthol) first, then VP B (40% KOH). Shake, then wait 15 to 30 min."], ["Indicator", "None. The color is a chemical reaction with acetoin."], ["Why shake", "Adds oxygen, which the color reaction needs"]],
+     facts:[["Medium", "The same MR-VP broth (the second tube)"], ["Reagents", "VP A (α-naphthol) first, then VP B (KOH), in equal amounts (1:1). Shake, then wait 15 to 30 min."], ["Indicator", "None. The color is a chemical reaction with acetoin."], ["Why shake", "Adds oxygen, which the color reaction needs"]],
      eqs:[["2 pyruvate → acetolactate + CO₂", ""], ["acetolactate → acetoin + CO₂", "acetoin is what VP detects"], ["acetoin → 2,3-butanediol", "neutral product, so the pH stays near 7"], ["acetoin + O₂ + KOH → diacetyl → red complex", "α-naphthol speeds up and deepens the color"]],
      why:"KOH and oxygen (from shaking) oxidize acetoin to <b>diacetyl</b>. Diacetyl reacts with parts of the peptone in the broth to make a <b>pink-red</b> color. α-naphthol makes the reaction faster and stronger. No acetoin = no red, and the tube looks copper or yellow-brown from the reagents.",
      reads:[["tube", {fill:"#d0455d"}, "VP +", "pink-red"], ["tube", {fill:C.copper}, "VP −", "copper/brown"]],
