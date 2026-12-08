@@ -77,9 +77,24 @@ details[open] > summary .chev{transform:rotate(90deg)}
 .body{padding:0 18px 18px; display:flex; flex-direction:column; gap:14px}
 .block h4{font-size:15px; font-family:var(--f-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:6px; font-weight:600}
 .ask{font-size:19px; font-weight:700}
-.facts{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.fact{background:var(--surface-2); border-radius:10px; padding:10px 12px; font-size:16px}
-.fact b{display:block; font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.facts{margin:0; border-top:1px solid var(--line)}
+.fact{display:grid; grid-template-columns:150px 1fr; gap:4px 14px; padding:8px 0; border-bottom:1px solid var(--line); font-size:16px}
+.fact dt{font-weight:700}
+.fact dd{margin:0}
+/* tabs */
+.tabs{display:flex; gap:4px; margin-top:22px; border-bottom:2px solid var(--line)}
+.tabs button{font:700 18px var(--f-display); padding:10px 18px; border:0; background:none; color:var(--muted); border-bottom:3px solid transparent; margin-bottom:-2px; cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--arrow)}
+.tabs button:focus-visible{outline:3px solid var(--arrow); outline-offset:-3px}
+[role="tabpanel"][hidden]{display:none}
+/* cheat sheet boxes */
+.boxes{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:14px 16px; font-size:16px}
+.box h3{font-size:19px; margin-bottom:4px}
+.box p + p{margin-top:4px}
+.indgrid{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.indgrid .box .bar{margin-bottom:34px}
+.indgrid .ind + .ind{margin-top:0}
 .eqs{display:flex; flex-direction:column; gap:6px}
 .eq{background:var(--eq); border-left:4px solid var(--eq-edge); border-radius:8px; padding:8px 12px}
 .eq .e{font-weight:700; font-size:18px}
@@ -129,8 +144,8 @@ ul.tight li + li{margin-top:4px}
 .btn{font:inherit; font-weight:700; font-size:15px; padding:8px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
 .btn:hover{border-color:var(--arrow)}
 .expandall{display:flex; gap:8px; margin-top:6px}
-@media (max-width:600px){ .read{width:calc(50% - 6px)} .pat{width:calc(50% - 6px)} .sumtxt .nm{font-size:20px} }
-@media print{ details.test{break-inside:avoid} .topbar,.toc,.expandall,#quiz{display:none} }
+@media (max-width:600px){ .fact{grid-template-columns:1fr} .indgrid{grid-template-columns:1fr} .read{width:calc(50% - 6px)} .pat{width:calc(50% - 6px)} .sumtxt .nm{font-size:20px} }
+@media print{ details.test{break-inside:avoid} .topbar,.toc,.tabs,.expandall,#quiz{display:none} [role="tabpanel"][hidden]{display:block} }
 </style>
 </head>
 <body>
@@ -145,8 +160,14 @@ ul.tight li + li{margin-top:4px}
   <div class="eyebrow">BIO 112 Lab</div>
   <h1>Practicum 2 Review 🧪</h1>
   <p>Superbowl day tests, FTM, gelatinase, Kirby-Bauer, germicides, and growth patterns. Each test card covers the question it answers, the reaction, why the color changes, one positive and one negative organism, and what can go wrong.</p>
+  <div class="tabs" role="tablist" aria-label="Page">
+    <button type="button" role="tab" id="tabbtn-review" aria-controls="tab-review" aria-selected="true">Test review</button>
+    <button type="button" role="tab" id="tabbtn-cheat" aria-controls="tab-cheat" aria-selected="false" tabindex="-1">Cheat sheet</button>
+  </div>
+</div>
+
+<div role="tabpanel" id="tab-review" aria-labelledby="tabbtn-review">
   <nav class="toc" aria-label="Sections">
-    <a href="#cheat">Cheat sheets</a>
     <a href="#superbowl">Superbowl tests</a>
     <a href="#more">FTM, gelatin, Kirby-Bauer, germicides</a>
     <a href="#growth">Growth patterns</a>
@@ -154,76 +175,6 @@ ul.tight li + li{margin-top:4px}
     <a href="germicides.html">Germicides virtual lab</a>
     <a href="#quiz">Practice quiz</a>
   </nav>
-</div>
-
-<!-- ================= CHEAT SHEETS ================= -->
-<section id="cheat" aria-labelledby="h-cheat">
-  <div class="sec-title"><h2 id="h-cheat">Cheat sheets</h2><p>The big ideas that show up in every test</p></div>
-
-  <div class="grid2">
-    <div class="panel">
-      <h3>Key words</h3>
-      <ul class="tight">
-        <li><b>Selective medium:</b> stops some bacteria from growing so others can. <i>Example:</i> MacConkey (bile salts and crystal violet stop gram-positives).</li>
-        <li><b>Differential medium:</b> everything grows, but different bacteria <b>look different</b> (usually a color change). <i>Example:</i> lactose fermenters turn pink on MacConkey.</li>
-        <li>A medium can be <b>both</b>: MacConkey, EMB, and MSA are all selective AND differential.</li>
-        <li><b>Hydrolysis:</b> breaking a molecule apart by <b>adding water</b>. Starch, casein, gelatin, and urea tests are all hydrolysis tests.</li>
-        <li><b>Starch:</b> a polysaccharide made of many glucose units, used by plants to store energy.</li>
-        <li><b>Exoenzyme:</b> an enzyme the cell <b>secretes outside</b> itself because the food (starch, casein, gelatin) is too big to bring in.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Discarding (GCC lab rules)</h3>
-      <ul class="tight">
-        <li><b>Culture tubes:</b> remove all tape, then place in the <b>discard racks under the hood</b> in the biosafety cabinet.</li>
-        <li><b>Plates and anything else that touched microbes:</b> red biohazard bag.</li>
-        <li><b>Broken glass (any kind):</b> give it to Dr. H. Glass that touched organisms gets autoclaved first.</li>
-        <li>No chemicals or biohazards down the sink unless you were told it's OK.</li>
-        <li>Nitrate reagent B is a <b>carcinogen</b>. Gloves on.</li>
-      </ul>
-      <p class="note" style="margin-top:10px">These rules are slightly different from the lab notebook. Follow these.</p>
-    </div>
-  </div>
-
-  <div class="panel" style="margin-top:14px">
-    <h3>Superbowl day reminders</h3>
-    <ul class="tight">
-      <li>Inoculate all your <b>unknowns first</b>. Then switch to the knowns, so you don't contaminate your unknown.</li>
-      <li><b>Label every tube</b> before you inoculate. Don't mix them up.</li>
-      <li>Contaminated stock? Discard it and make a new slant before you start.</li>
-      <li>For every test, know: what is the <b>purpose</b>, what does a <b>positive</b> mean, and which bacteria usually have that trait?</li>
-      <li>Contamination is VERY easy. Slow down and be obsessive about sterile technique.</li>
-    </ul>
-  </div>
-
-  <div class="sub">pH indicators: know the color AND the pH where it flips</div>
-  <div class="panel" id="indicators"></div>
-
-  <div class="sub">Reagents added after incubation (none of these are pH indicators)</div>
-  <div class="panel tablewrap">
-    <table>
-      <thead><tr><th>Test</th><th>Add</th><th>What it reacts with</th><th>Positive looks like</th></tr></thead>
-      <tbody>
-        <tr><td>Methyl red</td><td>3 to 4 drops methyl red</td><td>Acid (this one IS a pH indicator)</td><td>Red</td></tr>
-        <tr><td>Voges-Proskauer</td><td>18 drops VP1 (α-naphthol), then 18 drops VP2 (KOH), shake</td><td>Acetoin</td><td>Pink-red (can take a few hours)</td></tr>
-        <tr><td>Tryptophan (indole)</td><td>10 to 12 drops Kovac's reagent, don't shake</td><td>Indole</td><td>Red ring on top</td></tr>
-        <tr><td>Nitrate reduction</td><td>2 to 3 drops Nitrate A + 2 to 3 drops Nitrate B, mix. No color: a pinch of zinc dust, mix.</td><td>Nitrite (NO₂⁻)</td><td>Red after A + B, or no color after zinc</td></tr>
-        <tr><td>Starch hydrolysis</td><td>Gram's iodine (flood)</td><td>Intact starch</td><td>Clear zone around growth</td></tr>
-        <tr><td>Catalase</td><td>3% hydrogen peroxide</td><td>Catalase enzyme</td><td>Bubbles (O₂)</td></tr>
-        <tr><td>Oxidase</td><td>1 drop on paper, a loopful of cells on the drop, 1 more drop</td><td>Cytochrome c oxidase</td><td>Purple within 20 to 30 s</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="sub">Loop or needle?</div>
-  <div class="panel">
-    <ul class="tight">
-      <li><b>Needle only:</b> Kligler's deep and gelatin deep (stab straight down, pull straight out), and Simmons citrate (zig-zag across the slant, then stab the butt 2 to 3 times).</li>
-      <li><b>Loop only:</b> oxidase, to put a loopful of growth on the reagent drop on the test strip.</li>
-      <li><b>Everything else:</b> loop or needle both work, and the cells can come from a slant or a broth culture.</li>
-    </ul>
-  </div>
-</section>
 
 <!-- ================= SUPERBOWL TESTS ================= -->
 <section id="superbowl" aria-labelledby="h-sb">
@@ -277,6 +228,54 @@ ul.tight li + li{margin-top:4px}
   <div id="quizlist"></div>
   <div class="score"><span id="scoretxt">0 / 0 answered</span><button class="btn" type="button" id="qreset">Shuffle and restart</button></div>
 </section>
+</div>
+
+<div role="tabpanel" id="tab-cheat" aria-labelledby="tabbtn-cheat" hidden>
+<section id="cheat" aria-labelledby="h-cheat">
+  <div class="sec-title"><h2 id="h-cheat">Cheat sheet</h2><p>The big ideas that show up in every test</p></div>
+
+  <div class="sub">Key words</div>
+  <div class="boxes">
+    <div class="box"><h3>Selective medium</h3><p>Stops some bacteria from growing so others can.</p><p><i>Ex:</i> MacConkey (bile salts and crystal violet stop gram-positives).</p></div>
+    <div class="box"><h3>Differential medium</h3><p>Everything grows, but different bacteria <b>look different</b> (usually a color change).</p><p><i>Ex:</i> lactose fermenters turn pink on MacConkey.</p></div>
+    <div class="box"><h3>Both</h3><p>MacConkey, EMB, and MSA are all selective AND differential.</p></div>
+    <div class="box"><h3>Hydrolysis</h3><p>Breaking a molecule apart by <b>adding water</b>.</p><p>Starch, casein, gelatin, and urea are all hydrolysis tests.</p></div>
+    <div class="box"><h3>Starch</h3><p>A polysaccharide made of many glucose units, used by plants to store energy.</p></div>
+    <div class="box"><h3>Exoenzyme</h3><p>An enzyme the cell <b>secretes outside</b> itself because the food (starch, casein, gelatin) is too big to bring in.</p></div>
+  </div>
+
+  <div class="sub">Superbowl day reminders</div>
+  <div class="boxes">
+    <div class="box"><h3>Unknowns first</h3><p>Inoculate all your unknowns, then switch to the knowns, so you don't contaminate your unknown.</p></div>
+    <div class="box"><h3>Label every tube</h3><p>Label before you inoculate. Don't mix them up.</p></div>
+    <div class="box"><h3>Contaminated stock?</h3><p>Discard it and make a new slant before you start.</p></div>
+    <div class="box"><h3>For every test, know</h3><p>The <b>purpose</b>, what a <b>positive</b> means, and which bacteria usually have that trait.</p></div>
+    <div class="box"><h3>Go slow</h3><p>Contamination is VERY easy. Be obsessive about sterile technique.</p></div>
+  </div>
+
+  <div class="sub">pH indicators: know the color AND the pH where it flips</div>
+  <div class="indgrid" id="indicators"></div>
+  <p style="margin-top:10px">Acid lowers the pH. Ammonia (NH₃) and other alkaline products <b>raise</b> it. Every color change comes back to one of those two things.</p>
+
+  <div class="sub">Reagents added after incubation</div>
+  <div class="boxes">
+    <div class="box"><h3>Methyl red</h3><p><b>Add:</b> 3 to 4 drops methyl red</p><p><b>Detects:</b> acid (this one IS a pH indicator)</p><p><b>Positive:</b> red</p></div>
+    <div class="box"><h3>Voges-Proskauer</h3><p><b>Add:</b> 18 drops VP1 (α-naphthol), then 18 drops VP2 (KOH), shake</p><p><b>Detects:</b> acetoin</p><p><b>Positive:</b> pink-red (can take a few hours)</p></div>
+    <div class="box"><h3>Indole (tryptophan)</h3><p><b>Add:</b> 10 to 12 drops Kovac's, don't shake</p><p><b>Detects:</b> indole</p><p><b>Positive:</b> red ring on top</p></div>
+    <div class="box"><h3>Nitrate reduction</h3><p><b>Add:</b> 2 to 3 drops Nitrate A + 2 to 3 drops Nitrate B, mix. No color? A pinch of zinc dust, mix.</p><p><b>Detects:</b> nitrite (NO₂⁻)</p><p><b>Positive:</b> red after A + B, or no color after zinc</p></div>
+    <div class="box"><h3>Starch hydrolysis</h3><p><b>Add:</b> Gram's iodine (flood)</p><p><b>Detects:</b> intact starch</p><p><b>Positive:</b> clear zone around growth</p></div>
+    <div class="box"><h3>Catalase</h3><p><b>Add:</b> 3% hydrogen peroxide</p><p><b>Detects:</b> catalase enzyme</p><p><b>Positive:</b> bubbles (O₂)</p></div>
+    <div class="box"><h3>Oxidase</h3><p><b>Add:</b> 1 drop on paper, a loopful of cells, 1 more drop</p><p><b>Detects:</b> cytochrome c oxidase</p><p><b>Positive:</b> purple within 20 to 30 s</p></div>
+  </div>
+
+  <div class="sub">Loop or needle?</div>
+  <div class="boxes">
+    <div class="box"><h3>Needle only</h3><p>Kligler's deep and gelatin deep: stab straight down, pull straight out.</p><p>Simmons citrate: zig-zag across the slant, then stab the butt 2 to 3 times.</p></div>
+    <div class="box"><h3>Loop only</h3><p>Oxidase: put a loopful of growth on the reagent drop on the test strip.</p></div>
+    <div class="box"><h3>Everything else</h3><p>Loop or needle both work. Cells can come from a slant or a broth culture.</p></div>
+  </div>
+</section>
+</div>
 </main>
 </div>
 
@@ -322,19 +321,19 @@ ul.tight li + li{margin-top:4px}
   /* ---------- pH indicators ---------- */
   const IND = [
     {nm:"Phenol red", used:"Durham sugar tubes, urease, Kligler's deep, MSA", lo:5, hi:10, grad:[[5, C.yel], [6.6, C.yel], [7.0, C.orange], [7.6, C.red], [8.2, C.red], [8.8, C.magenta], [10, "#c21f7a"]], ticks:[6.8, 8.1], zones:[[5.9, "yellow: acid"], [7.5, "red: neutral"], [9.1, "pink: alkaline"]]},
-    {nm:"Methyl red", used:"MR (mixed acid) test", lo:3, hi:8, grad:[[3, C.red], [4.4, C.red], [5.3, C.orange], [6.2, C.yel], [8, C.yel]], ticks:[4.4, 6.2], zones:[[3.7, "red: lots of acid"], [5.3, "orange"], [7.1, "yellow: less acid"]]},
-    {nm:"Bromothymol blue", used:"Simmons citrate", lo:5, hi:9, grad:[[5, "#e3d03a"], [6.0, "#cfcf3c"], [6.9, C.green], [7.6, "#2f6fbf"], [9, C.blue]], ticks:["6.0", 7.6], zones:[[5.5, "yellow: acid"], [6.8, "green: neutral"], [8.3, "blue: alkaline"]]},
+    {nm:"Methyl red", used:"MR (mixed acid) test", lo:3, hi:8, grad:[[3, C.red], [5.28, C.red], [5.32, C.yel], [8, C.yel]], ticks:[4.4, 6.2], zones:[[3.8, "red: lots of acid"], [7.1, "yellow: less acid"]], note:"No orange: the MR broth is buffered, so it ends up red or yellow."},
+    {nm:"Bromothymol blue", used:"Simmons citrate", lo:5, hi:9, grad:[[5, "#e3d03a"], [6.0, "#cfcf3c"], [6.9, C.green], [7.6, "#2f6fbf"], [9, C.blue]], ticks:["6.0", 7.6], zones:[[5.5, "yellow: acid"], [6.8, "green: neutral"], [8.3, "blue: alkaline"]], note:"You don't need to know this one for the practicum. It's here so the citrate test makes sense."},
     {nm:"Neutral red", used:"MacConkey agar", lo:5, hi:9, grad:[[5, "#ff2e97"], [6.8, "#f0608a"], [8.0, "#f0c45a"], [9, "#f6df6a"]], ticks:[6.8, "8.0"], zones:[[5.9, "pink-red: acid"], [8.5, "pale: no acid"]]}
   ];
   $("indicators").innerHTML = IND.map(I => {
     const P = v => ((v - I.lo) / (I.hi - I.lo) * 100).toFixed(1) + "%";
     const g = `linear-gradient(90deg, ${I.grad.map(([v, c]) => `${c} ${P(v)}`).join(", ")})`;
-    return `<div class="ind"><span class="nm">${I.nm}</span> <span class="used">· used in ${I.used}</span>
+    return `<div class="box ind"><h3>${I.nm}</h3><span class="used">Used in ${I.used}</span>
       <div class="bar" style="background:${g}" role="img" aria-label="${I.nm}: ${I.zones.map(z => z[1]).join(", ")}; color changes at pH ${I.ticks.join(" and ")}">
       ${I.zones.map(([v, t]) => `<span class="z" style="left:${P(v)}">${t}</span>`).join("")}
       ${I.ticks.map(v => `<span class="tk" style="left:${P(v)}"></span><span class="tl" style="left:${P(v)}">pH ${v}</span>`).join("")}
-      </div></div>`;
-  }).join("") + `<p style="margin-top:6px">Acid lowers the pH. Ammonia (NH₃) and other alkaline products <b>raise</b> it. Every color change below comes back to one of those two things.</p>`;
+      </div>${I.note ? `<p class="note">${I.note}</p>` : ""}</div>`;
+  }).join("");
 
   /* ---------- organism names ---------- */
   const tb = `<span class="tb">textbook example</span>`;
@@ -348,8 +347,8 @@ ul.tight li + li{margin-top:4px}
     {id:"durham", nm:"Durham sugar tube fermentation", q:"Can it ferment this sugar? Does it make gas?",
      ask:"Can this organism <b>ferment one specific sugar</b> (acid), and does its fermentation make <b>gas</b>?",
      facts:[["Medium", "Phenol red broth + one sugar at 0.5% (glucose, lactose, mannitol, mannose, or maltose) + an upside-down Durham tube"], ["Inoculate", "1 loop of bacteria per tube"], ["Before inoculating", "Red (neutral). Check there's no bubble already in the Durham tube."], ["Indicator", PR]],
-     eqs:[["glucose → 2 pyruvate", "glycolysis"], ["pyruvate → acids (lactic, acetic, formic…)", "acid drops the pH to 6.8 or below → yellow"], ["formic acid → CO₂ + H₂", "the gas that fills the Durham tube"], ["lactose + H₂O → glucose + galactose", "β-galactosidase, needed before lactose can be fermented"]],
-     why:"Fermentation acids drop the pH to 6.8 or below, so phenol red turns <b>yellow</b>. If the pathway also makes gas (CO₂ and H₂), it rises and gets trapped in the Durham tube as a <b>bubble</b>. Color = acid, bubble = gas: two separate results from one tube. If the organism can't ferment the sugar, it eats peptones instead, which releases ammonia, so the broth stays red or (above pH 8.1) turns <b>hot pink</b>.",
+     eqs:[["sugar → 2 pyruvate", "glycolysis"], ["pyruvate → lactic acid", "lactic acid fermentation: acid drops the pH to 6.8 or below → yellow"], ["pyruvate → ethanol + CO₂", "alcohol fermentation: CO₂ gas → bubble"]],
+     why:"<b>Lactic acid</b> from fermentation drops the pH to 6.8 or below, so phenol red turns <b>yellow</b>. <b>Alcohol fermentation</b> makes ethanol and <b>CO₂</b>. The CO₂ gas rises and gets trapped in the upside-down Durham tube as a <b>bubble</b>. Color = acid, bubble = gas: two separate results from one tube. If the organism can't ferment the sugar, it eats peptones instead, which releases ammonia, so the broth stays red or (above pH 8.1) turns <b>hot pink</b>.",
      reads:[["tube", {fill:C.yel, durham:true, gas:true}, "A/G", "acid + gas"], ["tube", {fill:C.yel, durham:true}, "A", "acid, no gas"], ["tube", {fill:C.red, durham:true}, "−", "no fermentation"], ["tube", {fill:C.magenta, durham:true}, "− (alkaline)", "used peptones"]],
      pos:[O.ec, "Glucose and lactose: yellow + bubble (A/G)."], neg:[O.pa, "Doesn't ferment sugars at all (it's an oxidizer). Stays red or turns pink."],
      extra:`${O.sa} ferments glucose to acid with <b>no gas</b> (yellow, no bubble). ${O.pm} ferments glucose but <b>not lactose</b>.`,
@@ -359,10 +358,11 @@ ul.tight li + li{margin-top:4px}
 
     {id:"mr", nm:"Methyl red (mixed acid fermentation)", q:"Does it make LOTS of stable acid from glucose?",
      ask:"Does this organism ferment glucose by the <b>mixed acid pathway</b>, making so much stable acid that the pH drops to <b>4.4 or lower</b>?",
-     facts:[["Medium", "MR-VP broth (glucose + peptone + a phosphate buffer)"], ["Inoculate", "1 loop of bacteria per tube. Incubate at least 48 hours, then split into two tubes (one for MR, one for VP)."], ["Indicator", "3 to 4 drops of methyl red, added AFTER incubation"], ["Read", "Right away: the color develops immediately"]],
-     eqs:[["glucose → 2 pyruvate", "glycolysis"], ["pyruvate → lactic + acetic + succinic + formic acids + CO₂ + H₂", "mixed acid fermentation: pH ≤ 4.4"]],
+     facts:[["Medium", "MR-VP broth (glucose + peptone + a phosphate buffer)"], ["Inoculate", "1 loop of bacteria per tube. Incubate at least 48 hours, then split into two tubes (one for MR, one for VP)."], ["Indicator", "3 to 4 drops of methyl red, added AFTER incubation"], ["Read", "Right away: the color develops immediately. It's red or yellow. The broth is buffered, so don't expect orange."]],
+     eqs:[["glucose → 2 pyruvate", "glycolysis"], ["pyruvate → lactic + acetic + formic acids", "mixed acid fermentation: pH ≤ 4.4"]],
+     eqnote:"You don't need to know these reactions. Just know: mixed acid fermentation makes lots of stable acid, so the tube is red.",
      why:"The broth has a <b>buffer</b> that soaks up small amounts of acid. Only a mixed acid fermenter makes enough stable acid to overpower the buffer and push the pH to 4.4 or lower, where methyl red stays <b>red</b>. Organisms using the butanediol pathway (VP +) make neutral products, so the pH stays above 6.2 and methyl red turns <b>yellow</b>.",
-     reads:[["tube", {fill:C.red}, "MR +", "red"], ["tube", {fill:C.orange}, "?", "orange: incubate longer"], ["tube", {fill:C.yel}, "MR −", "yellow"]],
+     reads:[["tube", {fill:C.red}, "MR +", "red"], ["tube", {fill:C.yel}, "MR −", "yellow"]],
      pos:[O.ec, "Red."], neg:[O.ea, "Yellow. It uses the butanediol pathway instead (VP +)."],
      extra:`${O.pm} is also MR +. ${O.pa} is MR − because it doesn't ferment glucose at all.`,
      fp:["Reading before 48 hours: VP + organisms make some acid early, before they switch to neutral products"], fn:["Too little growth or too short an incubation"],
@@ -372,10 +372,10 @@ ul.tight li + li{margin-top:4px}
     {id:"vp", nm:"Voges-Proskauer (VP)", q:"Does it use the butanediol pathway (acetoin)?",
      ask:"Does this organism use the <b>2,3-butanediol pathway</b> for fermentation? In other words, does it convert pyruvate into <b>acetoin</b>?",
      facts:[["Medium", "The same MR-VP broth (the second tube)"], ["Reagents", "18 drops VP1 (α-naphthol), then 18 drops VP2 (KOH). Shake."], ["Read", "The color can take a few hours to develop. Be patient: reading too early gives a false negative."], ["Indicator", "None. The color is a chemical reaction with acetoin."], ["Why shake", "Adds oxygen, which the color reaction needs"]],
-     eqs:[["2 pyruvate → acetolactate + CO₂", ""], ["acetolactate → acetoin + CO₂", "acetoin is what VP detects"], ["acetoin → 2,3-butanediol", "neutral product, so the pH stays near 7"], ["acetoin + O₂ + KOH → diacetyl → red complex", "α-naphthol speeds up and deepens the color"]],
-     why:"KOH and oxygen (from shaking) oxidize acetoin to <b>diacetyl</b>. Diacetyl reacts with parts of the peptone in the broth to make a <b>pink-red</b> color. α-naphthol makes the reaction faster and stronger. No acetoin = no red, and the tube looks copper or yellow-brown from the reagents.",
-     reads:[["tube", {fill:"#d0455d"}, "VP +", "pink-red"], ["tube", {fill:C.copper}, "VP −", "copper/brown"]],
-     pos:[O.ea, "Pink-red."], neg:[O.ec, "No red. It's MR + instead."],
+     eqs:[["glucose → acetoin", "2,3-butanediol pathway. Acetoin is what the VP reagents detect."]],
+     why:"KOH and oxygen (from shaking) oxidize acetoin to <b>diacetyl</b>. Diacetyl reacts with parts of the peptone in the broth to make a <b>pink-red</b> color. α-naphthol makes the reaction faster and stronger. No acetoin = no red, and the tube stays <b>yellow</b>.",
+     reads:[["tube", {fill:"#d0455d"}, "VP +", "pink-red"], ["tube", {fill:C.yel}, "VP −", "yellow"]],
+     pos:[O.ea, "Pink-red."], neg:[O.ec, "Stays yellow. It's MR + instead."],
      fp:[], fn:["Reading too early (it may need a few hours)", "Not shaking (no oxygen for the reaction)", "Adding the reagents in the wrong order or the wrong amounts"],
      ctl:"E. aerogenes",
      conn:"VP + organisms are usually MR −. They also tend to be citrate + (<i>Enterobacter</i>)."},
@@ -388,7 +388,7 @@ ul.tight li + li{margin-top:4px}
      reads:[["tube", {fill:C.yel, deep:true, black:true}, "H₂S +", "black"], ["tube", {fill:C.yel, deep:true}, "H₂S −", "yellow only: fermented, no H₂S"], ["tube", {fill:C.red, deep:true}, "H₂S −", "red: no fermentation"]],
      pos:[O.pm, "Black precipitate."], neg:[O.ec, "Yellow (it fermented the sugars), no black."],
      extra:`${O.pa} leaves the deep <b>red</b>: no fermentation and no H₂S.`,
-     fp:["Reading the dark color of a very thick stab line as black"], fn:["Stab not deep enough", "Reading too early"],
+     fp:[], fn:["Stab not deep enough", "Reading too early"],
      ctl:"P. mirabilis",
      conn:"A yellow Kligler's deep should agree with a yellow <b>glucose Durham tube</b>."},
 
@@ -450,7 +450,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"citrate", nm:"Citrate utilization (Simmons citrate)", q:"Can it live on citrate as its only carbon source?",
      ask:"Can this organism use <b>sodium citrate as its only carbon source</b>?",
-     facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "<b>Needle only</b>: 1 to 2 needles of bacteria. <b>Zig-zag</b> across the slant surface, then <b>stab</b> the butt 2 to 3 times."], ["Indicator", "Bromothymol blue"], ["Read", "24 to 48 hours (some need longer)"]],
+     facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "<b>Needle only</b>: 1 to 2 needles of bacteria. <b>Zig-zag</b> across the slant surface, then <b>stab</b> the butt 2 to 3 times."], ["Indicator", "Bromothymol blue: green when neutral, blue when alkaline. (You don't need to know this indicator for the practicum.)"], ["Read", "24 to 48 hours (some need longer)"]],
      eqs:[["citrate → oxaloacetate + acetate", "citrate lyase (after citrate permease brings it in)"], ["oxaloacetate → pyruvate + CO₂", ""], ["CO₂ + Na⁺ + H₂O → sodium carbonate (alkaline)", "raises the pH"], ["NH₄⁺ → NH₃", "using the ammonium salts also raises the pH"]],
      why:"An organism with <b>citrate permease</b> can bring citrate in and live on it. Using citrate and the ammonium salts makes <b>alkaline</b> products, so the pH rises above 7.6 and bromothymol blue turns <b>Prussian blue</b>. No permease = no food = no growth, and the slant stays <b>green</b>. Growth on the slant counts as positive even before it turns fully blue.",
      reads:[["tube", {fill:C.blue, slant:true, streak:"#9fb6e8"}, "+", "blue + growth"], ["tube", {fill:C.green, slant:true}, "−", "green, no growth"]],
@@ -573,8 +573,8 @@ ul.tight li + li{margin-top:4px}
   function card(t){
     let h = `<details class="test" id="t-${t.id}"><summary><div class="sumtxt"><div class="nm">${t.nm}</div><div class="q">${t.q}</div></div><span class="chev" aria-hidden="true">›</span></summary><div class="body">`;
     h += `<div class="block"><h4>The question it answers</h4><p class="ask">${t.ask}</p></div>`;
-    if (t.facts) h += `<div class="facts">${t.facts.map(([k, v]) => `<div class="fact"><b>${k}</b>${v}</div>`).join("")}</div>`;
-    if (t.eqs && t.eqs.length) h += `<div class="block"><h4>The reaction (practice drawing it)</h4><div class="eqs">${t.eqs.map(([e, n]) => `<div class="eq"><span class="e">${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
+    if (t.facts) h += `<dl class="facts">${t.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+    if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqnote ? "The reaction" : "The reaction (practice drawing it)"}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n]) => `<div class="eq"><span class="e">${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
     h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
     if (t.reads && t.reads.length) h += `<div class="block"><h4>How to read it</h4><div class="reads">${t.reads.map(readHTML).join("")}</div></div>`;
     if (t.pos) h += `<div class="block"><h4>Examples</h4><div class="ex"><div class="exb p"><span class="lab">Positive: ${t.pos[0]}</span>${t.pos[1]}${t.ctl ? `<span style="display:block; margin-top:6px; font-size:14.5px"><b>Class positive control:</b> <i>${t.ctl}</i></span>` : ""}</div><div class="exb n"><span class="lab">Negative: ${t.neg[0]}</span>${t.neg[1]}</div></div>${t.extra ? `<p style="margin-top:8px; font-size:16px">${t.extra}</p>` : ""}</div>`;
@@ -591,7 +591,21 @@ ul.tight li + li{margin-top:4px}
     const open = b.dataset.all === "open"; document.querySelectorAll("#tests details.test").forEach(d => d.open = open);
   }));
   /* open a card when its link is followed (e.g. #t-nitrate) */
-  function openHash(){ const el = location.hash && document.querySelector(location.hash); if (el && el.tagName === "DETAILS"){ el.open = true; el.scrollIntoView(); } }
+  const tabBtns = [...document.querySelectorAll('[role="tab"]')];
+  function showTab(btn, focus){
+    tabBtns.forEach(b => { const on = b === btn; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $(b.getAttribute("aria-controls")).hidden = !on; });
+    if (focus) btn.focus();
+  }
+  tabBtns.forEach((b, i) => {
+    b.addEventListener("click", () => { showTab(b); history.replaceState(null, "", b.id === "tabbtn-cheat" ? "#cheat" : location.pathname + location.search); });
+    b.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) showTab(tabBtns[(i + d + tabBtns.length) % tabBtns.length], true); });
+  });
+  function openHash(){
+    const el = location.hash && document.querySelector(location.hash); if (!el) return;
+    const panel = el.closest('[role="tabpanel"]'); if (panel) showTab($(panel.getAttribute("aria-labelledby")));
+    if (el.tagName === "DETAILS") el.open = true;
+    el.scrollIntoView();
+  }
   addEventListener("hashchange", openHash); openHash();
 
   /* ---------- growth patterns ---------- */
@@ -669,7 +683,6 @@ ul.tight li + li{margin-top:4px}
     ["Unwashed thumb: 200 colonies. After lotion: 50. Percent reduction?", ["75%", "25%", "50%", "150%"], "(200 − 50) ÷ 200 × 100 = 75%."],
     ["Bead lab: what does 'sterile water 5' (sterile bead, sterile water) prove?", ["The beads, water, broth, and technique were sterile (negative control)", "The germicide works", "The bacteria were alive", "Nothing"], "It should NOT grow. Growth there means contamination."],
     ["Which is more effective: scrubbing with an alcohol pad or dipping in alcohol?", ["Scrubbing: mechanical removal plus better contact", "Dipping: more alcohol", "They're the same", "Neither works"], "Friction physically lifts bacteria off, and the alcohol reaches every surface."],
-    ["How do you discard used culture tubes?", ["Remove all tape, then put them in the discard racks under the hood", "Red biohazard bag", "General trash", "Sharps bin"], "GCC rule: tape off, discard racks under the hood."],
     ["What is hydrolysis?", ["Breaking down molecules by adding water", "Breaking down molecules with light", "Removing oxygen", "Joining molecules with water"], "Hydro = water, lysis = splitting."],
     ["What is a differential medium?", ["One where different bacteria look different (often by color)", "One that stops some bacteria from growing", "One with no nutrients", "One used only for anaerobes"], "Selective = who grows. Differential = how they look."]
   ];
