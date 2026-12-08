@@ -625,14 +625,16 @@ ul.tight li + li{margin-top:4px}
      facts:[["Setup", "Swab a full lawn on Mueller-Hinton agar, press antibiotic disks on, incubate"], ["Measure", "The <b>diameter</b> of the clear zone in <b>mm</b>, straight across through the middle of the disk, from the back of the plate"], ["Interpret", "Find the row for <b>that antibiotic AND that type of organism</b> on the chart, then compare"], ["No zone", "Record the disk diameter (6 mm): resistant"]],
      eqs:[],
      why:"The antibiotic diffuses out of the disk. Where it's strong enough to stop growth, you get a clear <b>zone of inhibition</b>. A bigger zone usually means more sensitive, but you can't compare raw sizes between different drugs: always use the chart, because each drug diffuses differently.",
-     reads:[["plate", {agar:"#e9d9a6", clear:"#f6eed3"}, "Big zone", "check chart: likely S"], ["plate", {agar:"#e9d9a6"}, "No zone", "R"]],
+     icon:["plate", {agar:"#e9d9a6", clear:"#f6eed3"}],
+     reads:[],
+     listBoxes:true,
      list:[
-       ["Same zone, different answer", "A 20 mm ampicillin zone is <b>S</b> for a gram-negative enteric (S ≥ 17) but <b>R</b> for a staphylococcus (R ≤ 28). Always use the row for <b>that drug AND that type of organism</b>."],
-       ["Why gram + are more sensitive to penicillins", "Penicillins block the building of <b>peptidoglycan</b>. Gram-positives have a thick peptidoglycan wall right on the outside. Gram-negatives have an <b>outer membrane</b> that keeps many penicillins from reaching their thin peptidoglycan, and some carry β-lactamase enzymes that destroy penicillin."],
-       ["Genera have patterns", O.pa + " is resistant to many drugs (tight outer membrane, efflux pumps, β-lactamase). Many " + O.sa + " strains make penicillinase."],
-       ["Broad spectrum", "Works on <b>both</b> gram + and gram −. Examples: tetracycline, chloramphenicol, ciprofloxacin, gentamicin. <b>Narrow</b> spectrum example: penicillin G (mostly gram +)."],
-       ["Causes of resistance", "Overusing antibiotics, wrong doses or not finishing a course, horizontal gene transfer between bacteria, and mutations. (Humans don't become resistant: bacteria do.)"],
-       ["Which drug for our organisms?", "Use <b>your class plates</b>: the drug with an S result for that organism works. Check every organism against the right row of the chart."]
+       ["Same zone, different answer", "20 mm of ampicillin is <b>S</b> for a gram-negative enteric but <b>R</b> for a staphylococcus. Use the right row!"],
+       ["Gram + and penicillins", "Penicillins block <b>peptidoglycan</b> building. Gram + have a thick, exposed wall. Gram − have an <b>outer membrane</b> that keeps many penicillins out."],
+       ["Genera have patterns", O.pa + " resists many drugs. Many " + O.sa + " strains make penicillinase."],
+       ["Broad spectrum", "Works on <b>both</b> gram + and gram −. Ex: tetracycline, chloramphenicol, ciprofloxacin, gentamicin."],
+       ["Causes of resistance", "Overuse, wrong doses or unfinished courses, horizontal gene transfer, and mutations. Bacteria become resistant, not people."],
+       ["Which drug works?", "Check <b>your class plates</b>: an S result for that organism means the drug works."]
      ]},
 
     {id:"germ", nm:"Germicides, alcohol, and handwashing", q:"Which treatment kills the most bacteria?",
@@ -876,12 +878,13 @@ ul.tight li + li{margin-top:4px}
     if (t.whyBoxes) h += `<div class="block"><h4>Why it works</h4><div class="boxes">${t.whyBoxes.map(([a, b]) => `<div class="box"><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div>`;
     else h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
     if (t.ind) h += indBar(t.ind);
-    if (t.id === "kb") h += `<div class="block"><h4>The ampicillin chart (zone diameter in mm)</h4><div class="tablewrap"><table class="chart" id="ampChart"><thead><tr><th>Organism type</th><th>R</th><th>I</th><th>S</th></tr></thead><tbody>${AMP.map((r, i) => `<tr data-row="${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div><div class="block"><h4>Practice: measure the zone, then call it</h4>${kbHTML()}</div>`;
     if (t.id === "nitrate") h += `<div class="block"><h4>How to read it: step through it</h4>${nitrateStepHTML()}<p style="margin:12px 0 8px; font-weight:700">The whole decision, at a glance:</p><div class="tflowwrap">${nitrateTreeSVG()}</div></div>`;
     else if (t.reads && t.reads.length) h += `<div class="block"><h4>How to read it</h4><div class="reads">${t.reads.map(readHTML).join("")}</div></div>`;
+    if (t.id === "kb") h += `<div class="block"><h4>The ampicillin chart (zone diameter in mm)</h4><div class="tablewrap"><table class="chart" id="ampChart"><thead><tr><th>Organism type</th><th>R</th><th>I</th><th>S</th></tr></thead><tbody>${AMP.map((r, i) => `<tr data-row="${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div><div class="block"><h4>Practice: measure the zone, then call it</h4>${kbHTML()}</div>`;
     if (t.pos) h += `<div class="block"><h4>Examples</h4><div class="ex"><div class="exb p"><span class="lab">Positive: ${t.pos[0]}</span>${t.pos[1]}${t.ctl ? `<span style="display:block; margin-top:6px; font-size:14.5px"><b>Class positive control:</b> <i>${t.ctl}</i></span>` : ""}</div><div class="exb n"><span class="lab">Negative: ${t.neg[0]}</span>${t.neg[1]}</div></div>${t.extra ? `<p style="margin-top:8px; font-size:16px">${t.extra}</p>` : ""}</div>`;
     if (t.exlist) h += `<div class="block"><h4>Examples</h4><div class="tablewrap"><table><tbody>${t.exlist.map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
-    if (t.list) h += `<div class="block"><div class="tablewrap"><table><tbody>${t.list.map(([a, b]) => `<tr><td style="min-width:140px"><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
+    if (t.list && t.listBoxes) h += `<div class="block"><div class="boxes">${t.list.map(([a, b]) => `<div class="box"><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div>`;
+    else if (t.list) h += `<div class="block"><div class="tablewrap"><table><tbody>${t.list.map(([a, b]) => `<tr><td style="min-width:140px"><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
     if ((t.fp && t.fp.length) || (t.fn && t.fn.length)) h += `<div class="fx">${t.fp && t.fp.length ? `<div><b>${t.fxl ? t.fxl[0] : "False positive if…"}</b><ul>${t.fp.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}${t.fn && t.fn.length ? `<div><b>${t.fxl ? t.fxl[1] : "False negative if…"}</b><ul>${t.fn.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>`;
     if (t.conn) h += `<p class="conn"><b>Connects to:</b> ${t.conn}</p>`;
     return h + `</div></details>`;
