@@ -224,12 +224,12 @@ ul.tight li + li{margin-top:4px}
         <tr><td>Kligler's iron agar deep, nutrient gelatin deep</td><td><b>Needle</b></td><td>1 needle per tube. Stab straight down, pull straight out.</td></tr>
         <tr><td>Simmons citrate slant</td><td><b>Needle</b></td><td>1 to 2 needles of bacteria. Zig-zag across the slant surface, then stab the butt 2 to 3 times.</td></tr>
         <tr><td>Plates: starch, casein (skim milk), MacConkey, EMB, MSA</td><td><b>Loop</b></td><td>1 loop, one single streak (several organisms can share a starch or casein plate)</td></tr>
-        <tr><td>Catalase</td><td><b>Needle</b></td><td>1 needle pull from a slant culture onto a slant. After incubation, add 3% H₂O₂ to the tube.</td></tr>
-        <tr><td>Oxidase</td><td><b>Needle</b>, then <b>loop</b></td><td>1 needle pull from a liquid culture onto a plate. To test: 1 drop of reagent on paper, a loopful of growth on the drop, 1 more drop.</td></tr>
+        <tr><td>Catalase</td><td><b>Loop</b></td><td>1 loop of bacteria onto a slant (from a slant culture). After incubation, add 3% H₂O₂ to the tube.</td></tr>
+        <tr><td>Oxidase</td><td><b>Loop</b></td><td>1 loop of bacteria onto a plate (from a liquid culture). To test: 1 drop of reagent on paper, a loopful of growth on the drop, 1 more drop.</td></tr>
         <tr><td>Kirby-Bauer</td><td><b>Swab</b></td><td>Lawn the whole plate in three directions</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:10px">A deep needs a <b>needle</b>: a loop tears up the agar and drags air down the stab line.</p>
+    <p style="margin-top:10px"><b>Needle = only Kligler's, gelatinase, and Simmons citrate.</b> Everything else is a loop. A deep needs a needle: a loop tears up the agar and drags air down the stab line.</p>
   </div>
 </section>
 
@@ -402,18 +402,18 @@ ul.tight li + li{margin-top:4px}
 
     {id:"catalase", nm:"Catalase", q:"Can it break down hydrogen peroxide?",
      ask:"Can this organism break down <b>hydrogen peroxide</b> (H₂O₂), a toxic byproduct of aerobic respiration? In other words, does it go through <b>aerobic respiration</b>?",
-     facts:[["Grow", "1 needle pull of bacteria onto a slant (from a slant culture)"], ["Add", "3% H₂O₂ into the tube, onto the growth"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
+     facts:[["Grow", "1 loop of bacteria onto a slant (from a slant culture)"], ["Add", "3% H₂O₂ into the tube, onto the growth"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
      eqs:[["2 H₂O₂ → 2 H₂O + O₂", "catalase. The O₂ is the bubbles."]],
      why:"Using oxygen makes small amounts of H₂O₂ inside the cell, which is toxic. Organisms that live with oxygen usually make catalase to clear it. When you drip peroxide on the growth, catalase splits it instantly and the released <b>O₂ fizzes</b>.",
      reads:[["tube", {fill:"#ecdcab", slant:true, bubbles:true, streak:"#c9b98f"}, "+", "bubbles"], ["tube", {fill:"#ecdcab", slant:true, streak:"#c9b98f"}, "−", "no bubbles"]],
      pos:[O.sa, "Instant bubbling. All of our organisms are catalase +."], neg:[O.sp, "No bubbles. This is how you tell <i>Streptococcus</i> (−) from <i>Staphylococcus</i> (+)."],
-     fp:["Taking cells from blood agar (red blood cells have their own catalase)", "A dirty or rusty metal tool: iron can break down H₂O₂ and make bubbles"], fn:["Old culture (dead cells)", "Old peroxide that has already broken down"],
+     fp:["Taking cells from blood agar (red blood cells have their own catalase)", "A dirty or rusty loop: iron can break down H₂O₂ and make bubbles"], fn:["Old culture (dead cells)", "Old peroxide that has already broken down"],
      ctl:"S. aureus",
      conn:"<b>Cross-reference with your FTM tube.</b> Catalase + fits organisms that grow with oxygen: obligate aerobes and facultative anaerobes. Obligate anaerobes are usually catalase −."},
 
     {id:"oxidase", nm:"Oxidase", q:"Does it have cytochrome c oxidase?",
      ask:"Does this organism have <b>cytochrome c oxidase</b> (Complex IV), the enzyme that hands electrons to O₂? In other words, can it use <b>oxygen as a final electron acceptor</b> (aerobic respiration)?",
-     facts:[["Grow", "1 needle pull of bacteria onto a plate (from a liquid culture)"], ["Test", "1. Put 1 drop of oxidase reagent on the paper. 2. Put 1 loopful of the organism on the drop. 3. Add 1 more drop."], ["Read", "Wait 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
+     facts:[["Grow", "1 loop of bacteria onto a plate (from a liquid culture)"], ["Test", "1. Put 1 drop of oxidase reagent on the paper. 2. Put 1 loopful of the organism on the drop. 3. Add 1 more drop."], ["Read", "Wait 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
      eqs:[["O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O", "cytochrome c oxidase"], ["reagent (colorless) → reagent (purple)", "the reagent turns purple when its electrons are pulled off (oxidized)"]],
      why:"The reagent acts like an electron donor. If the cell has cytochrome c oxidase, electrons get pulled from the reagent into the chain and on to oxygen. The reagent is colorless when it has its electrons and <b>dark purple</b> once it loses them.",
      reads:[["strip", C.purple, "+", "purple in ≤ 30 s"], ["strip", "#efe7cf", "−", "no change"]],
@@ -536,7 +536,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"gel", nm:"Gelatinase", q:"Can it liquefy gelatin?",
      ask:"Does this organism secrete <b>gelatinase</b>, a protease that breaks down gelatin?",
-     facts:[["Medium", "Nutrient gelatin deep"], ["Inoculate", "Needle stab"], ["Incubate", "Then chill (fridge or ice) for about 15 to 30 min before reading"], ["Controls", "Positive: " + O.pa + ". Negative: " + O.ec + ". Plus an uninoculated tube."]],
+     facts:[["Medium", "Nutrient gelatin deep"], ["Inoculate", "1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Incubate", "Then chill (fridge or ice) for about 15 to 30 min before reading"], ["Controls", "Positive: " + O.pa + ". Negative: " + O.ec + ". Plus an uninoculated tube."]],
      eqs:[["gelatin + H₂O → polypeptides → amino acids", "gelatinase (hydrolysis)"]],
      why:"Gelatin is a protein that is <b>solid when cold</b> and <b>melts when warm</b> (it's liquid at 37°C no matter what). So you <b>must chill</b> it before reading. After chilling: still <b>liquid = positive</b> (the gelatin was digested and can't set again). <b>Solid = negative</b>. The uninoculated tube should be solid after chilling, which proves your chill worked.",
      reads:[["tube", {fill:"#f3e6bd", deep:true}, "+", "liquid after chilling"], ["tube", {fill:"#d9c27a", deep:true}, "−", "solid after chilling"]],
