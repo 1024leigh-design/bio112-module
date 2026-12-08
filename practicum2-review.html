@@ -111,6 +111,28 @@ details[open] > summary .chev{transform:rotate(90deg)}
 .note{background:var(--warn-soft); border-radius:10px; padding:10px 12px; font-size:16px}
 ul.tight{margin:6px 0 0; padding-left:22px}
 ul.tight li + li{margin-top:4px}
+/* nitrate step-through (from MSMU) */
+.tflowwrap{background:#f7f8fb; border-radius:14px; padding:8px; overflow-x:auto}
+.tflow{display:block; width:100%; height:auto}
+.nstep{background:var(--surface-2); border:1px solid var(--line); border-radius:18px; padding:12px}
+.nstep .nq{background:var(--warn-soft); border-radius:14px; padding:10px 14px; text-align:center; font-weight:700; color:var(--warn); margin:0 0 10px}
+.nstep .nrow{display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:center; margin:0 0 8px}
+.nstep .nlab{font:600 12.5px var(--f-mono); text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-right:4px}
+.nstep .nbody{display:grid; grid-template-columns:minmax(0,230px) minmax(0,1fr); gap:14px; align-items:start}
+.nstep #nTube{background:#f7f8fb; border-radius:14px}
+.nstep .nbody svg{display:block; width:100%; height:auto}
+.nstep .ntitle{font-weight:800; font-size:18px; margin:0 0 6px}
+.nstep .ntext{margin:0; font-size:16.5px}
+.nstep .nres{margin-top:10px; border-radius:12px; padding:8px 12px; font-weight:800; text-align:center}
+.nstep .nres.pos{background:var(--pos-soft); color:var(--pos)} .nstep .nres.neg{background:var(--neg-soft); color:var(--neg)} .nstep .nres.wait{background:var(--surface); color:var(--muted)}
+.nstep .nlegend{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; font-size:14px; color:var(--muted); margin-top:10px}
+.nstep .nlegend span{display:inline-flex; align-items:center; gap:5px}
+.nstep .nlegend i{display:inline-block; width:30px; height:16px; border-radius:8px}
+.nchip{border:2px solid var(--line); background:var(--surface); border-radius:999px; padding:5px 12px; font:700 15px var(--f-body); cursor:pointer; color:var(--ink)}
+.nchip.on{border-color:var(--arrow); background:var(--arrow-soft)}
+.nchip.done{border-color:var(--pos); background:var(--pos-soft); color:var(--pos)}
+.btn[disabled]{opacity:.45; cursor:default}
+@media (max-width:640px){ .nstep .nbody{grid-template-columns:1fr} .nstep #nTube{max-width:230px; width:100%; margin:0 auto} }
 /* organism grid */
 .ogrid td, .ogrid th{text-align:center; white-space:nowrap}
 .ogrid td:first-child, .ogrid th:first-child{text-align:left; white-space:normal}
@@ -558,6 +580,99 @@ ul.tight li + li{margin-top:4px}
      ]}
   ];
 
+  /* ---------- nitrate: interactive step-through + decision tree (adapted from the MSMU biochem tests page) ---------- */
+  const f1 = n => Math.round(n * 10) / 10;
+  const ahead = (x, y, ang) => { const h = 8; return `<path d="M${f1(x)},${f1(y)} L${f1(x - h * Math.cos(ang - .42))},${f1(y - h * Math.sin(ang - .42))} L${f1(x - h * Math.cos(ang + .42))},${f1(y - h * Math.sin(ang + .42))} Z" fill="#8a93a3"/>`; };
+  /* nitrate: a branching decision tree */
+  function nitrateTreeSVG(){
+    const W = 660, tube = (cx, cy, fill) => { const w = 22, h = 54, l = cx - w / 2, r = cx + w / 2, top = cy - h / 2, b = cy + h / 2;
+      return `<path d="M${l},${top} L${l},${b - 11} A11,11 0 0 0 ${r},${b - 11} L${r},${top} Z" fill="${fill}" stroke="#8b93a3" stroke-width="2"/><rect x="${l - 2}" y="${top - 3}" width="${w + 4}" height="5" rx="2" fill="#cdd3dd"/>`; };
+    const arrow = (x1, y1, x2, y2) => { const ang = Math.atan2(y2 - y1, x2 - x1); return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2 - 7 * Math.cos(ang))}" y2="${f1(y2 - 7 * Math.sin(ang))}" stroke="#8a93a3" stroke-width="2.5"/>${ahead(x2, y2, ang)}`; };
+    const tag = (cx, y, txt, col) => `<text x="${f1(cx)}" y="${f1(y)}" font-size="12.5" font-weight="800" fill="${col}" text-anchor="middle">${txt}</text>`;
+    const note = (cx, y, txt) => `<text x="${f1(cx)}" y="${f1(y)}" font-size="11" fill="#5a6376" text-anchor="middle">${txt}</text>`;
+    /* branch labels sit on top of their arrows, so each gets a chip in the panel colour to sit in */
+    const blabel = (cx, y, txt, col) => { const w = txt.length * 6.3 + 16;
+      return `<rect x="${f1(cx - w / 2)}" y="${f1(y - 12)}" width="${f1(w)}" height="17" rx="8" fill="#f7f8fb"/><text x="${f1(cx)}" y="${f1(y)}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle">${txt}</text>`; };
+    let s = `<svg viewBox="0 0 ${W} 400" class="tflow" style="min-width:600px" role="img" aria-label="Nitrate decision tree">`;
+    s += tube(300, 44, "#efe3c0") + note(300, 80, "grew in nitrate broth");
+    s += `<text x="300" y="104" font-size="12" font-weight="700" fill="#343b4a" text-anchor="middle">① add Nitrate A + B</text>`;
+    s += arrow(255, 118, 165, 150) + arrow(345, 118, 435, 150);
+    s += blabel(207, 138, "RED", "#b83a34") + blabel(397, 138, "no color", "#5a6376");
+    /* left: red = positive */
+    s += tube(150, 182, "#d9443a") + tag(150, 228, "POSITIVE", "#1b7f4e") + note(150, 246, "nitrite is present");
+    /* right: clear → add zinc */
+    s += tube(450, 182, "#f3ecd2");
+    s += `<text x="450" y="230" font-size="12" font-weight="700" fill="#343b4a" text-anchor="middle">② add zinc dust</text>`;
+    s += arrow(410, 244, 345, 282) + arrow(490, 244, 560, 282);
+    s += blabel(372, 266, "turns RED", "#b83a34") + blabel(528, 266, "stays clear", "#5a6376");
+    s += tube(330, 314, "#d9443a") + tag(330, 360, "NEGATIVE", "#b83a34") + note(330, 378, "nitrate never reduced");
+    s += tube(560, 314, "#f3ecd2") + tag(560, 360, "POSITIVE", "#1b7f4e") + note(560, 378, "reduced to N₂ gas");
+    return s + `</svg>`;
+  }
+  /* ---------- nitrate: click through the molecules ---------- */
+  const NSC = {
+    ecoli:{org:"E. coli", did:"nitrite"}, paer:{org:"P. aeruginosa", did:"gas"}, mlut:{org:"M. luteus", did:"none", tb:true}};
+  const NSTEPS = ["Nitrate broth", "After incubation", "Add Nitrate A + B", "Add zinc"];
+  const MOL = {no3:["NO₃⁻", "#3f7bd1", "#fff"], no2:["NO₂⁻", "#e0a020", "#1d2433"], dye:["red dye", "#c62828", "#fff"], ab:["A + B", "#8b93a3", "#fff"]};
+  function nTubeSVG(sc, st){
+    const did = NSC[sc].did, red = (st >= 2 && did === "nitrite") || (st >= 3 && did === "none");
+    let mols = [], gas = false, zinc = st >= 3 && did !== "nitrite";
+    if (st === 0) mols = Array(6).fill("no3");
+    else if (st === 1) mols = did === "nitrite" ? Array(6).fill("no2") : did === "gas" ? [] : Array(6).fill("no3");
+    else if (st === 2) mols = did === "nitrite" ? Array(6).fill("dye") : did === "gas" ? Array(3).fill("ab") : Array(6).fill("no3").concat(Array(3).fill("ab"));
+    else mols = did === "nitrite" ? Array(6).fill("dye") : did === "gas" ? Array(3).fill("ab") : Array(6).fill("dye");
+    gas = did === "gas" && st >= 1;
+    const l = 48, r = 182, top = 40, bot = 300, liq = 92, cid = "nt" + Math.random().toString(36).slice(2, 7);
+    let s = `<clipPath id="${cid}"><path d="M${l + 3},${top} L${l + 3},${bot - 52} A52,52 0 0 0 ${r - 3},${bot - 52} L${r - 3},${top} Z"/></clipPath><g clip-path="url(#${cid})"><rect x="${l}" y="${liq}" width="${r - l}" height="${bot}" fill="${red ? "#d9443a" : "#f3ecd2"}"/>`;
+    mols.forEach((m, i) => { const [lab, bg, fg] = MOL[m], x = 87 + (i % 2) * 56, y = liq + 26 + Math.floor(i / 2) * 44; s += `<rect x="${x - 26}" y="${y - 12}" width="52" height="24" rx="12" fill="${bg}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + 5}" font-size="12" font-weight="800" fill="${fg}" text-anchor="middle">${lab}</text>`; });
+    if (zinc) s += Array.from({length:14}, (_, i) => `<circle cx="${78 + (i * 37) % 76}" cy="${bot - 14 - (i % 3) * 7}" r="3.2" fill="#8b93a3"/>`).join("");
+    s += `</g>`;
+    if (gas) [[96, 70], [130, 54], [112, 30]].forEach(([x, y], i) => { s += `<circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="#6fa8cc" stroke-width="1.6"/><text x="${x}" y="${y + 4}" font-size="11" font-weight="800" fill="#2f6f9e" text-anchor="middle">N₂</text>`; });
+    s += `<path d="M${l},${top} L${l},${bot - 55} A55,55 0 0 0 ${r},${bot - 55} L${r},${top}" fill="none" stroke="#8b93a3" stroke-width="3.5"/>`;
+    if (zinc) s += `<text x="115" y="${bot + 22}" font-size="12" font-weight="700" fill="#5a6376" text-anchor="middle">zinc dust</text>`;
+    return `<svg viewBox="0 0 230 ${bot + 30}" role="img" aria-label="Nitrate broth: ${NSTEPS[st]}">${s}</svg>`;
+  }
+  function nText(sc, st){
+    const did = NSC[sc].did, o = `<i>${NSC[sc].org}</i>`;
+    if (st === 0) return ["The tube is full of nitrate (NO₃⁻)", `Nitrate broth, inoculated with ${o}. Every tube starts the same: plenty of <b>nitrate</b>.`, null];
+    if (st === 1) return did === "nitrite" ? ["The bacteria turned NO₃⁻ into NO₂⁻", `${o} used nitrate as its final electron acceptor (anaerobic respiration). Nitrate reductase turned the NO₃⁻ into <b>nitrite (NO₂⁻)</b>. <b>But the tube still looks the same!</b> You can't see nitrite. That's why you add reagents.`, ["wait", "No visible change yet"]]
+      : did === "gas" ? ["The bacteria went all the way past NO₂⁻", `${o} reduced nitrate to nitrite, then kept going: the nitrite became <b>nitrogen gas (N₂)</b>, which left the broth. Now there's <b>no NO₃⁻ and no NO₂⁻</b>. The tube still looks the same.`, ["wait", "No visible change yet"]]
+      : ["Nothing happened to the NO₃⁻", `${o} can't reduce nitrate, so the <b>NO₃⁻ is all still there</b>. The tube looks exactly like the other two.`, ["wait", "No visible change yet"]];
+    if (st === 2) return did === "nitrite" ? ["A + B grab the NO₂⁻ and make red dye", `Nitrate A (sulfanilic acid) and Nitrate B (α-naphthylamine) react <b>only with nitrite</b>. There's lots of NO₂⁻, so it becomes a <b>red dye</b>. Red = nitrite is here = the bacteria reduced nitrate. <b>Stop here. No zinc.</b>`, ["pos", "RED: POSITIVE (nitrate reduced to nitrite)"]]
+      : ["A + B find no NO₂⁻, so no color", `A + B can only react with nitrite, and there's none here, so the tube stays colorless. That's <b>ambiguous</b>: ${did === "gas" ? "was the nitrate used up, or never touched?" : "was the nitrate never touched, or used up completely?"} Zinc will tell you.`, ["wait", "No color: not done yet, add zinc"]];
+    return did === "nitrite" ? ["You don't add zinc to this one", `This tube already turned red after A + B, so it's finished: <b>positive</b>. Zinc is only for tubes with <b>no color</b> after A + B.`, ["pos", "Already RED: POSITIVE, no zinc needed"]]
+      : did === "gas" ? ["Zinc finds no NO₃⁻ to work on, so still no color", `Zinc does the bacteria's job chemically: it turns any leftover <b>NO₃⁻ into NO₂⁻</b>. But there's no nitrate left, because ${o} already reduced it all the way to N₂ gas. Nothing for zinc to change, so <b>no color</b>.`, ["pos", "Still NO COLOR: POSITIVE (reduced past nitrite)"]]
+      : ["Zinc turns the leftover NO₃⁻ into NO₂⁻, so now it's red", `Zinc turns leftover <b>NO₃⁻ into NO₂⁻</b>. The A + B already in the tube grab that new nitrite and make red dye. So the red came from <b>zinc, not the bacteria</b>. It proves the nitrate was still there, untouched.`, ["neg", "RED after zinc: NEGATIVE (nitrate never reduced)"]];
+  }
+  function nitrateStepHTML(){
+    return `<div class="nstep" id="nStep"><div class="nq">The only question A + B ask: is there NO₂⁻ in the tube <u>right now</u>?</div>
+      <div class="nrow"><span class="nlab">Organism</span>${Object.keys(NSC).map((k, i) => `<button type="button" class="nchip ${i === 0 ? "on" : ""}" data-nsc="${k}"><i>${NSC[k].org}</i>${NSC[k].tb ? " (textbook)" : ""}</button>`).join("")}</div>
+      <div class="nrow" id="nSteps"></div>
+      <div class="nbody"><div id="nTube"></div><div><p class="ntitle" id="nTitle"></p><p class="ntext" id="nText"></p><div id="nRes"></div><div class="nrow" style="justify-content:flex-start;margin-top:10px"><button class="btn" type="button" id="nBack">← Back</button><button class="btn" type="button" id="nNext">Next step →</button></div></div></div>
+      <div class="nlegend">${Object.keys(MOL).map(k => `<span><i style="background:${MOL[k][1]}"></i>${MOL[k][0]}${k === "ab" ? " (no NO₂⁻ to react with)" : ""}</span>`).join("")}<span><i style="background:#fff;border:1.5px solid #6fa8cc"></i>N₂ gas</span></div></div>`;
+  }
+  function bindNitrateStep(){
+    const box = $("nStep"); if (!box) return;
+    let sc = "ecoli", st = 0;
+    const draw = () => {
+      $("nTube").innerHTML = nTubeSVG(sc, st);
+      const [h, txt, res] = nText(sc, st);
+      $("nTitle").textContent = `${st + 1}. ${NSTEPS[st]}: ${h}`; $("nText").innerHTML = txt;
+      $("nRes").innerHTML = res ? `<div class="nres ${res[0]}">${res[1]}</div>` : "";
+      $("nSteps").innerHTML = NSTEPS.map((n, i) => `<button type="button" class="nchip ${i === st ? "on" : i < st ? "done" : ""}" data-nst="${i}">${i + 1}. ${n}</button>`).join("");
+      $("nBack").disabled = st === 0; $("nNext").textContent = st === 3 ? "Try another organism ↺" : "Next step →";
+      box.querySelectorAll("[data-nsc]").forEach(b => b.classList.toggle("on", b.dataset.nsc === sc));
+    };
+    box.onclick = e => {
+      const a = e.target.closest("[data-nsc]"); if (a){ sc = a.dataset.nsc; st = 0; draw(); return; }
+      const b = e.target.closest("[data-nst]"); if (b){ st = +b.dataset.nst; draw(); return; }
+      if (e.target.closest("#nNext")){ if (st < 3) st++; else { const ks = Object.keys(NSC); sc = ks[(ks.indexOf(sc) + 1) % ks.length]; st = 0; } draw(); }
+      if (e.target.closest("#nBack") && st > 0){ st--; draw(); }
+    };
+    draw();
+  }
+
+
   /* ---------- render cards ---------- */
   const readHTML = r => `<div class="read">${r[0] === "strip" ? strip(r[1]) : pic[r[0]](r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`;
   function card(t){
@@ -567,7 +682,8 @@ ul.tight li + li{margin-top:4px}
     if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqnote ? "The reaction" : "The reaction (practice drawing it)"}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n]) => `<div class="eq"><span class="e">${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
     h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
     if (t.ind) h += indBar(t.ind);
-    if (t.reads && t.reads.length) h += `<div class="block"><h4>How to read it</h4><div class="reads">${t.reads.map(readHTML).join("")}</div></div>`;
+    if (t.id === "nitrate") h += `<div class="block"><h4>How to read it: step through it</h4>${nitrateStepHTML()}<p style="margin:12px 0 8px; font-weight:700">The whole decision, at a glance:</p><div class="tflowwrap">${nitrateTreeSVG()}</div></div>`;
+    else if (t.reads && t.reads.length) h += `<div class="block"><h4>How to read it</h4><div class="reads">${t.reads.map(readHTML).join("")}</div></div>`;
     if (t.pos) h += `<div class="block"><h4>Examples</h4><div class="ex"><div class="exb p"><span class="lab">Positive: ${t.pos[0]}</span>${t.pos[1]}${t.ctl ? `<span style="display:block; margin-top:6px; font-size:14.5px"><b>Class positive control:</b> <i>${t.ctl}</i></span>` : ""}</div><div class="exb n"><span class="lab">Negative: ${t.neg[0]}</span>${t.neg[1]}</div></div>${t.extra ? `<p style="margin-top:8px; font-size:16px">${t.extra}</p>` : ""}</div>`;
     if (t.exlist) h += `<div class="block"><h4>Examples</h4><div class="tablewrap"><table><tbody>${t.exlist.map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
     if (t.list) h += `<div class="block"><div class="tablewrap"><table><tbody>${t.list.map(([a, b]) => `<tr><td style="min-width:140px"><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
@@ -578,6 +694,7 @@ ul.tight li + li{margin-top:4px}
   const groups = [["Fermentation (sugars and acid)", ["durham", "mr", "vp", "kia"]], ["Bio-oxidations (oxygen and electron acceptors)", ["catalase", "oxidase", "nitrate"]], ["Hydrolysis and amino acids", ["starch", "casein", "urease", "indole"]], ["Carbon source", ["citrate"]], ["Selective and differential plates", ["macconkey", "emb", "msa"]]];
   $("tests").innerHTML = groups.map(([g, ids]) => `<div class="sub">${g}</div>` + ids.map(id => card(TESTS.find(t => t.id === id))).join("")).join("");
   $("moretests").innerHTML = MORE.map(card).join("");
+  bindNitrateStep();
   document.querySelectorAll("[data-all]").forEach(b => b.addEventListener("click", () => {
     const open = b.dataset.all === "open"; document.querySelectorAll("#tests details.test").forEach(d => d.open = open);
   }));
