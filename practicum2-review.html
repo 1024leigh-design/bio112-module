@@ -216,21 +216,12 @@ ul.tight li + li{margin-top:4px}
   </div>
 
   <div class="sub">Loop or needle?</div>
-  <div class="panel tablewrap">
-    <p style="margin-bottom:10px"><b>Needle ONLY:</b> Kligler's, gelatinase, and Simmons citrate. <b>Everything else can use either</b> a loop or a needle.</p>
-    <table>
-      <thead><tr><th>Test</th><th>Tool</th><th>How</th></tr></thead>
-      <tbody>
-        <tr><td>Kligler's iron agar deep, nutrient gelatin deep</td><td><b>Needle only</b></td><td>1 needle per tube. Stab straight down, pull straight out.</td></tr>
-        <tr><td>Simmons citrate slant</td><td><b>Needle only</b></td><td>1 to 2 needles of bacteria. Zig-zag across the slant surface, then stab the butt 2 to 3 times.</td></tr>
-        <tr><td>Broths: Durham sugar tubes, MR-VP, urea, tryptone (tryptophan), nitrate, FTM</td><td>Loop or needle</td><td>1 loop per tube in our slides. Cells can come from a broth OR a slant culture.</td></tr>
-        <tr><td>Plates: starch, casein (skim milk), MacConkey, EMB, MSA</td><td>Loop or needle</td><td>One single streak (several organisms can share a starch or casein plate)</td></tr>
-        <tr><td>Catalase</td><td>Loop or needle</td><td>Grow it on a slant. After incubation, add 3% H₂O₂ to the tube.</td></tr>
-        <tr><td>Oxidase</td><td>Loop or needle</td><td>Grow it on a plate. To test: 1 drop of reagent on paper, a loopful of growth on the drop, 1 more drop.</td></tr>
-        <tr><td>Kirby-Bauer</td><td><b>Swab</b></td><td>Lawn the whole plate in three directions</td></tr>
-      </tbody>
-    </table>
-    <p style="margin-top:10px">Why a needle for deeps? A loop tears up the agar and drags air down the stab line.</p>
+  <div class="panel">
+    <ul class="tight">
+      <li><b>Needle only:</b> Kligler's deep and gelatin deep (stab straight down, pull straight out), and Simmons citrate (zig-zag across the slant, then stab the butt 2 to 3 times).</li>
+      <li><b>Loop only:</b> oxidase, to put a loopful of growth on the reagent drop on the test strip.</li>
+      <li><b>Everything else:</b> loop or needle both work, and the cells can come from a slant or a broth culture.</li>
+    </ul>
   </div>
 </section>
 
@@ -403,7 +394,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"catalase", nm:"Catalase", q:"Can it break down hydrogen peroxide?",
      ask:"Can this organism break down <b>hydrogen peroxide</b> (H₂O₂), a toxic byproduct of aerobic respiration? In other words, does it go through <b>aerobic respiration</b>?",
-     facts:[["Grow", "Loop or needle of bacteria onto a slant (from a slant culture)"], ["Add", "3% H₂O₂ into the tube, onto the growth"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
+     facts:[["Grow", "Grow it on a slant"], ["Add", "3% H₂O₂ into the tube, onto the growth"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
      eqs:[["2 H₂O₂ → 2 H₂O + O₂", "catalase. The O₂ is the bubbles."]],
      why:"Using oxygen makes small amounts of H₂O₂ inside the cell, which is toxic. Organisms that live with oxygen usually make catalase to clear it. When you drip peroxide on the growth, catalase splits it instantly and the released <b>O₂ fizzes</b>.",
      reads:[["tube", {fill:"#ecdcab", slant:true, bubbles:true, streak:"#c9b98f"}, "+", "bubbles"], ["tube", {fill:"#ecdcab", slant:true, streak:"#c9b98f"}, "−", "no bubbles"]],
@@ -414,7 +405,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"oxidase", nm:"Oxidase", q:"Does it have cytochrome c oxidase?",
      ask:"Does this organism have <b>cytochrome c oxidase</b> (Complex IV), the enzyme that hands electrons to O₂? In other words, can it use <b>oxygen as a final electron acceptor</b> (aerobic respiration)?",
-     facts:[["Grow", "Loop or needle of bacteria onto a plate (from a liquid culture)"], ["Test", "1. Put 1 drop of oxidase reagent on the paper. 2. Put 1 loopful of the organism on the drop. 3. Add 1 more drop."], ["Read", "Wait 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
+     facts:[["Grow", "Grow it on a plate"], ["Test", "1. Put 1 drop of oxidase reagent on the paper. 2. Put 1 <b>loopful</b> of the organism on the drop (loop only). 3. Add 1 more drop."], ["Read", "Wait 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
      eqs:[["O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O", "cytochrome c oxidase"], ["reagent (colorless) → reagent (purple)", "the reagent turns purple when its electrons are pulled off (oxidized)"]],
      why:"The reagent acts like an electron donor. If the cell has cytochrome c oxidase, electrons get pulled from the reagent into the chain and on to oxygen. The reagent is colorless when it has its electrons and <b>dark purple</b> once it loses them.",
      reads:[["strip", C.purple, "+", "purple in ≤ 30 s"], ["strip", "#efe7cf", "−", "no change"]],
