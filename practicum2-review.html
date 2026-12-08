@@ -150,7 +150,8 @@ ul.tight li + li{margin-top:4px}
     <a href="#superbowl">Superbowl tests</a>
     <a href="#more">FTM, gelatin, Kirby-Bauer, germicides</a>
     <a href="#growth">Growth patterns</a>
-    <a href="#grid">Our 4 organisms</a>
+    <a href="#grid">Our organisms</a>
+    <a href="germicides.html">Germicides virtual lab</a>
     <a href="#quiz">Practice quiz</a>
   </nav>
 </div>
@@ -203,15 +204,17 @@ ul.tight li + li{margin-top:4px}
     </table>
   </div>
 
-  <div class="sub">Loop or needle? Broth, slant, deep, or plate?</div>
+  <div class="sub">Loop or needle?</div>
   <div class="panel tablewrap">
     <table>
-      <thead><tr><th>Medium</th><th>Tool</th><th>Tests</th></tr></thead>
+      <thead><tr><th>Test</th><th>Tool</th><th>How</th></tr></thead>
       <tbody>
-        <tr><td>Broth</td><td>Loop</td><td>Durham sugar tubes, MR-VP broth, urea broth, tryptone broth, nitrate broth, FTM</td></tr>
-        <tr><td>Deep (stab)</td><td>Needle, straight down and straight out</td><td>Kligler's iron agar deep, nutrient gelatin deep</td></tr>
-        <tr><td>Slant</td><td>Loop or needle, light streak up the slant</td><td>Simmons citrate (use a <b>light</b> inoculum)</td></tr>
-        <tr><td>Plate</td><td>Loop</td><td>Starch, casein (skim milk), MacConkey, EMB, MSA, Kirby-Bauer (lawn with a swab)</td></tr>
+        <tr><td>Broths: Durham sugar tubes, MR-VP, urea, tryptone (tryptophan), nitrate, FTM</td><td><b>Loop</b></td><td>Pick up cells from a broth OR a slant culture, then swirl into the broth</td></tr>
+        <tr><td>Kligler's iron agar deep, nutrient gelatin deep</td><td><b>Needle</b></td><td>Stab straight down, pull straight out</td></tr>
+        <tr><td>Simmons citrate slant</td><td><b>Needle</b></td><td>Stab the butt, then streak up the slant. Keep it light.</td></tr>
+        <tr><td>Plates: starch, casein (skim milk), MacConkey, EMB, MSA</td><td><b>Loop</b></td><td>One single straight line (several organisms can share a plate)</td></tr>
+        <tr><td>Catalase, oxidase</td><td><b>Loop</b></td><td>Catalase: drip H₂O₂ on growth. Oxidase: smear growth on the strip, add reagent.</td></tr>
+        <tr><td>Kirby-Bauer</td><td><b>Swab</b></td><td>Lawn the whole plate in three directions</td></tr>
       </tbody>
     </table>
     <p style="margin-top:10px">A deep needs a <b>needle</b>: a loop tears up the agar and drags air down the stab line.</p>
@@ -250,7 +253,7 @@ ul.tight li + li{margin-top:4px}
 
 <!-- ================= ORGANISM GRID ================= -->
 <section id="grid" aria-labelledby="h-grid">
-  <div class="sec-title"><h2 id="h-grid">Our 4 organisms, every test</h2><p>Use this to check for congruency</p></div>
+  <div class="sec-title"><h2 id="h-grid">Our organisms, every test</h2><p>Use this to check for congruency</p></div>
   <div class="panel tablewrap">
     <table class="ogrid" id="ogrid"></table>
     <p style="margin-top:10px; font-size:15px; color:var(--muted)">+ = positive, − = negative, "varies" = depends on the strain. If your tube disagreed with this chart, figure out whether it was a false positive or false negative.</p>
@@ -382,22 +385,22 @@ ul.tight li + li{margin-top:4px}
 
     {id:"catalase", nm:"Catalase", q:"Can it break down hydrogen peroxide?",
      ask:"Does this organism make <b>catalase</b>, the enzyme that destroys toxic hydrogen peroxide (H₂O₂)?",
-     facts:[["Use", "Growth from a slant or plate (not blood agar)"], ["Add", "A few drops of 3% H₂O₂"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
+     facts:[["Use", "A loop of growth from a slant or plate (not blood agar)"], ["Add", "A few drops of 3% H₂O₂"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
      eqs:[["2 H₂O₂ → 2 H₂O + O₂", "catalase. The O₂ is the bubbles."]],
      why:"Using oxygen makes small amounts of H₂O₂ inside the cell, which is toxic. Organisms that live with oxygen usually make catalase to clear it. When you drip peroxide on the growth, catalase splits it instantly and the released <b>O₂ fizzes</b>.",
      reads:[["tube", {fill:"#ecdcab", slant:true, bubbles:true, streak:"#c9b98f"}, "+", "bubbles"], ["tube", {fill:"#ecdcab", slant:true, streak:"#c9b98f"}, "−", "no bubbles"]],
-     pos:[O.sa, "Instant bubbling. All 4 of our organisms are catalase +."], neg:[O.sp, "No bubbles. This is how you tell <i>Streptococcus</i> (−) from <i>Staphylococcus</i> (+)."],
-     fp:["Taking cells from blood agar (red blood cells have their own catalase)", "A metal loop: iron can break down H₂O₂ and make bubbles"], fn:["Old culture (dead cells)", "Old peroxide that has already broken down"],
+     pos:[O.sa, "Instant bubbling. All of our organisms are catalase +."], neg:[O.sp, "No bubbles. This is how you tell <i>Streptococcus</i> (−) from <i>Staphylococcus</i> (+)."],
+     fp:["Taking cells from blood agar (red blood cells have their own catalase)", "A dirty or rusty loop: iron can break down H₂O₂ and make bubbles"], fn:["Old culture (dead cells)", "Old peroxide that has already broken down"],
      conn:"Catalase + fits organisms that grow with oxygen: obligate aerobes and facultative anaerobes in FTM. Obligate anaerobes are usually catalase −."},
 
     {id:"oxidase", nm:"Oxidase", q:"Does it have cytochrome c oxidase?",
      ask:"Does this organism have <b>cytochrome c oxidase</b> (Complex IV), the enzyme at the end of the electron transport chain that hands electrons to O₂?",
-     facts:[["Use", "Growth smeared on an oxidase strip with a wooden stick or platinum loop"], ["Add", "Oxidase reagent (a phenylenediamine redox dye)"], ["Read", "Within 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
+     facts:[["Use", "A loop of growth smeared on an oxidase strip"], ["Add", "Oxidase reagent (a phenylenediamine redox dye)"], ["Read", "Within 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
      eqs:[["O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O", "cytochrome c oxidase"], ["reagent (colorless) → reagent (purple)", "the reagent turns purple when its electrons are pulled off (oxidized)"]],
      why:"The reagent acts like an electron donor. If the cell has cytochrome c oxidase, electrons get pulled from the reagent into the chain and on to oxygen. The reagent is colorless when it has its electrons and <b>dark purple</b> once it loses them.",
      reads:[["strip", C.purple, "+", "purple in ≤ 30 s"], ["strip", "#efe7cf", "−", "no change"]],
      pos:[O.pa, "Purple within seconds."], neg:[O.ec, "No color. Enterics (<i>E. coli</i>, <i>Proteus</i>) are oxidase −."],
-     fp:["Reading after 30 seconds: the reagent slowly turns purple in air on its own", "Using a nichrome (metal) loop", "Old reagent"], fn:["Old culture", "Too little growth on the strip"],
+     fp:["Reading after 30 seconds: the reagent slowly turns purple in air on its own", "A dirty or rusty loop (iron can turn the reagent purple)", "Old reagent"], fn:["Old culture", "Too little growth on the strip"],
      conn:"Oxidase + means it uses O₂ as its final electron acceptor. <i>P. aeruginosa</i> (oxidase +) grows at the top of FTM."},
 
     {id:"nitrate", nm:"Nitrate reduction", q:"Can it use nitrate instead of oxygen?",
@@ -432,11 +435,11 @@ ul.tight li + li{margin-top:4px}
 
     {id:"citrate", nm:"Citrate utilization (Simmons citrate)", q:"Can it live on citrate as its only carbon source?",
      ask:"Can this organism use <b>citrate as its only carbon source</b>?",
-     facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "<b>Light</b> streak up the slant with a needle or loop. Best from a slant or plate, not a broth."], ["Indicator", "Bromothymol blue"], ["Read", "24 to 48 hours (some need longer)"]],
+     facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "<b>Needle</b>: stab the butt, then streak up the slant. Use a <b>light</b> inoculum."], ["Indicator", "Bromothymol blue"], ["Read", "24 to 48 hours (some need longer)"]],
      eqs:[["citrate → oxaloacetate + acetate", "citrate lyase (after citrate permease brings it in)"], ["oxaloacetate → pyruvate + CO₂", ""], ["CO₂ + Na⁺ + H₂O → sodium carbonate (alkaline)", "raises the pH"], ["NH₄⁺ → NH₃", "using the ammonium salts also raises the pH"]],
      why:"An organism with <b>citrate permease</b> can bring citrate in and live on it. Using citrate and the ammonium salts makes <b>alkaline</b> products, so the pH rises above 7.6 and bromothymol blue turns <b>Prussian blue</b>. No permease = no food = no growth, and the slant stays <b>green</b>. Growth on the slant counts as positive even before it turns fully blue.",
      reads:[["tube", {fill:C.blue, slant:true, streak:"#9fb6e8"}, "+", "blue + growth"], ["tube", {fill:C.green, slant:true}, "−", "green, no growth"]],
-     pos:[O.pa, "Blue, growth on the slant. (" + "<i>Enterobacter</i> is also citrate +.)"], neg:[O.ec, "Stays green."],
+     pos:[O.ea, "Blue, growth on the slant. (" + "<i>P. aeruginosa</i> is also citrate +.)"], neg:[O.ec, "Stays green."],
      fp:["Heavy inoculum, or carrying over broth: the extra nutrients let cells grow without using citrate"], fn:["Reading too early (some organisms take several days)"],
      conn:"The only <b>blue</b> indicator on Superbowl day. Blue = alkaline."},
 
@@ -462,28 +465,28 @@ ul.tight li + li{margin-top:4px}
 
     {id:"macconkey", nm:"MacConkey agar", q:"Is it gram-negative? Does it ferment lactose?",
      ask:"One plate, two questions: does it <b>grow</b> (gram-negative), and does it <b>ferment lactose</b> (pink)?",
-     facts:[["Selective", "Bile salts + crystal violet stop gram-positives"], ["Differential", "Lactose + neutral red"], ["Inoculate", "Loop"], ["Indicator", "Neutral red"]],
+     facts:[["Selective", "Bile salts + crystal violet stop gram-positives"], ["Differential", "Lactose + neutral red"], ["Inoculate", "Loop, single line"], ["Indicator", "Neutral red"]],
      eqs:[["lactose + H₂O → glucose + galactose", "β-galactosidase"], ["sugars → acid → neutral red turns pink-red", "the readout"]],
      why:"Gram-positives can't grow, so <b>any growth</b> means gram-negative. A lactose fermenter makes acid, the pH drops below 6.8, and neutral red turns the colonies <b>pink-red</b> (sometimes with a pink haze of precipitated bile around them). A non-fermenter grows but stays <b>pale/colorless</b>.",
      reads:[["plate", {agar:"#e39ab4", col:"#ff2e97", halo:"#ff6fb8"}, "Lac +", "pink"], ["plate", {agar:"#e39ab4", col:"#f6df6a"}, "Lac −", "pale"], ["plate", {agar:"#e39ab4", none:true}, "No growth", "gram +"]],
-     pos:[O.ec, "Grows, pink colonies: gram-negative lactose fermenter."], neg:[O.sa + " and " + O.pm, "<i>S. aureus</i>: no growth (gram +). <i>P. mirabilis</i>: grows, pale (gram −, can't ferment lactose)."],
+     pos:[O.ea + " and " + O.ec, "Grow, pink colonies: gram-negative lactose fermenters. <i>E. aerogenes</i> colonies are often big and mucoid (slimy)."], neg:[O.sa + " and " + O.pm, "<i>S. aureus</i>: no growth (gram +). <i>P. mirabilis</i>: grows, pale (gram −, can't ferment lactose)."],
      extra:`${O.pa} also grows pale. MacConkey also stops <i>Proteus</i> from swarming.`,
      fp:[], fn:["Reading too early: slow lactose fermenters can look pale at first"],
      conn:"Should agree with the <b>lactose Durham tube</b> and <b>EMB</b>."},
 
     {id:"emb", nm:"EMB agar", q:"How strongly does it ferment lactose?",
      ask:"Is this a gram-negative coliform, and how <b>strongly</b> does it ferment lactose?",
-     facts:[["Selective", "Eosin Y + methylene blue dyes slow down gram-positives"], ["Differential", "Same dyes change color with acid from lactose"], ["Inoculate", "Loop"]],
+     facts:[["Selective", "Eosin Y + methylene blue dyes slow down gram-positives"], ["Differential", "Same dyes change color with acid from lactose"], ["Inoculate", "Loop, single line"]],
      eqs:[["lactose + H₂O → glucose + galactose", "β-galactosidase"], ["lots of acid → dyes precipitate → green metallic sheen", "strong, fast fermenter"]],
      why:"A little acid makes pink-purple colonies. A <b>lot</b> of acid makes the dyes precipitate on the colony, giving dark colonies with a <b>green metallic sheen</b>. Non-fermenters stay colorless.",
      reads:[["plate", {agar:"#6c4a7e", col:"#1f2f28", sheen:true}, "Strong +", "green sheen"], ["plate", {agar:"#6c4a7e", col:"#c98aa0"}, "Weak +", "pink-purple"], ["plate", {agar:"#6c4a7e", col:"#efe7d6"}, "Lac −", "colorless"]],
-     pos:[O.ec, "Dark with a green metallic sheen."], neg:[O.pm, "Grows, colorless."],
+     pos:[O.ea + " and " + O.ec, "<i>E. aerogenes</i>: big, mucoid, pink-purple colonies, usually no sheen (weaker fermenter). <i>E. coli</i>: dark with a green metallic sheen (strong fermenter)."], neg:[O.pm, "Grows, colorless."],
      fp:[], fn:[],
      conn:"Should agree with MacConkey and the lactose Durham tube."},
 
     {id:"msa", nm:"Mannitol salt agar (MSA)", q:"Is it salt tolerant? Does it ferment mannitol?",
      ask:"Does it tolerate <b>high salt</b> (grows at all), and does it <b>ferment mannitol</b> (yellow)?",
-     facts:[["Selective", "7.5% NaCl: mostly <i>Staphylococcus</i> grows"], ["Differential", "Mannitol + phenol red"], ["Inoculate", "Loop"], ["Indicator", "Phenol red"]],
+     facts:[["Selective", "7.5% NaCl: mostly <i>Staphylococcus</i> grows"], ["Differential", "Mannitol + phenol red"], ["Inoculate", "Loop, single line"], ["Indicator", "Phenol red"]],
      eqs:[["mannitol → fructose-6-phosphate → glycolysis → acid", "acid drops the pH below 6.8 → yellow"]],
      why:"Think of MSA as a mannitol Durham tube poured into a plate, with salt added. Fermenting mannitol makes acid, and phenol red turns the agar around the colonies <b>yellow</b>. A salt-tolerant non-fermenter grows but the agar stays <b>red/pink</b>.",
      reads:[["plate", {agar:"#ef9a8c", col:C.yel, halo:C.yel}, "Man +", "yellow"], ["plate", {agar:"#ef9a8c", col:"#f6e8e0"}, "Man −", "red agar"], ["plate", {agar:"#ef9a8c", none:true}, "No growth", "salt-sensitive"]],
@@ -529,10 +532,10 @@ ul.tight li + li{margin-top:4px}
      ]},
 
     {id:"germ", nm:"Germicides, alcohol, and handwashing", q:"Which treatment kills the most bacteria?",
-     ask:"How well do different <b>germicides</b> and concentrations reduce bacteria, and how do we know the test worked?",
+     ask:"How well do different <b>germicides</b> and concentrations reduce bacteria, and how do we know the test worked? <a href=\"germicides.html\">Walk through the full bead experiment in the Germicides virtual lab →</a>",
      facts:[["Disinfectant", "Germicide for surfaces (tables, floors, sinks). Ex: bleach, Lysol."], ["Antiseptic", "Germicide for living tissue (skin). Ex: alcohol, hydrogen peroxide."], ["Best alcohol for skin", "<b>70%</b>"], ["Read the bead tubes", "Turbid broth = growth (G). Clear = no growth (NG)."]],
      eqs:[["% reduction = (before − after) ÷ before × 100", "use colony counts"]],
-     why:"<b>Why 70% alcohol beats 90 to 100%:</b> alcohol kills by denaturing proteins and dissolving membranes, and it needs <b>water</b> to do that and to soak into the cell. Very strong alcohol coagulates the outside proteins instantly (a protective crust) and evaporates too fast. Much weaker alcohol (like 50% or less) is too dilute. <br><br><b>Scrubbing beats dipping:</b> scrubbing adds <b>mechanical removal</b> (friction lifts bacteria, oils, and dead skin) and keeps the alcohol in contact with every surface. Dipping only kills what it touches briefly. <br><br><b>Immediate vs. delayed:</b> compare % reduction at each time point. Alcohol works fast but evaporates, so there's no lasting effect. Bacteria climbing back up 30 min later come from deeper skin layers (resident flora) or from touching things. A product that keeps a high % reduction later has a <b>lasting (residual)</b> effect.",
+     why:"<b>Why 70% alcohol beats 90 to 100%:</b> alcohol kills by denaturing proteins and dissolving membranes, and it needs <b>water</b> to do that and to soak into the cell. Very strong alcohol coagulates the outside proteins instantly (a protective crust) and evaporates too fast. Weaker alcohol works more slowly and less reliably. <br><br><b>Scrubbing beats dipping:</b> scrubbing adds <b>mechanical removal</b> (friction lifts bacteria, oils, and dead skin) and keeps the alcohol in contact with every surface. Dipping only kills what it touches briefly. <br><br><b>Immediate vs. delayed:</b> compare % reduction at each time point. Alcohol works fast but evaporates, so there's no lasting effect. Bacteria climbing back up 30 min later come from deeper skin layers (resident flora) or from touching things. A product that keeps a high % reduction later has a <b>lasting (residual)</b> effect.",
      reads:[],
      list:[
        ["Worked example", "Unwashed thumb: 200 colonies. Right after lotion: 30. % reduction = (200 − 30) ÷ 200 × 100 = <b>85%</b>. After 30 min: 120 colonies → (200 − 120) ÷ 200 × 100 = <b>40%</b>. The lotion works best <b>right after drying</b>."],
@@ -608,7 +611,9 @@ ul.tight li + li{margin-top:4px}
     ["MacConkey", "pink", "no growth", "pale", "pale"], ["EMB", "green sheen", "little or no growth", "colorless", "colorless"], ["MSA", "no growth", "yellow", "no growth", "no growth"],
     ["FTM", "facultative", "facultative", "facultative", "aerobe (top)"], ["Gelatinase", N, P, P, P]
   ];
-  $("ogrid").innerHTML = `<thead><tr><th>Test</th><th><i>E. coli</i></th><th><i>S. aureus</i></th><th><i>P. mirabilis</i></th><th><i>P. aeruginosa</i></th></tr></thead><tbody>` +
+  const EA = ["A/G", "A/G", N, P, "yellow, no black", P, N, "+ (to nitrite)", N, N, N, N, P, "pink, mucoid", "pink-purple, mucoid", "no growth", "facultative", N];
+  ROWS.forEach((row, i) => row.push(EA[i]));
+  $("ogrid").innerHTML = `<thead><tr><th>Test</th><th><i>E. coli</i></th><th><i>S. aureus</i></th><th><i>P. mirabilis</i></th><th><i>P. aeruginosa</i></th><th><i>E. aerogenes</i></th></tr></thead><tbody>` +
     ROWS.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("") + `</tbody>`;
 
   /* ---------- quiz ---------- */
@@ -637,7 +642,7 @@ ul.tight li + li{margin-top:4px}
     ["Pink colonies on MacConkey mean:", ["Gram-negative AND lactose fermenter", "Gram-positive", "Gram-negative, no lactose fermentation", "Catalase +"], "It grew (gram −) and made acid from lactose (neutral red turns pink)."],
     ["Your lactose Durham tube is yellow. What should MacConkey show?", ["Pink colonies", "Pale colonies", "No growth", "Green sheen only on MSA"], "Both measure lactose fermentation. They should agree."],
     ["Why must gelatin tubes be chilled before reading?", ["Gelatin is liquid when warm no matter what; only chilled undigested gelatin re-solidifies", "Cold kills the bacteria", "Cold activates gelatinase", "To make the color show"], "Liquid after chilling = positive."],
-    ["Which tests need a needle (stab)?", ["Kligler's iron agar deep and gelatin deep", "Durham tube and MR-VP", "Starch and casein plates", "Nitrate broth"], "Deeps get a straight stab with a needle."],
+    ["Which tests use a needle?", ["Kligler's deep, gelatin deep, and Simmons citrate", "Durham tube and MR-VP", "Starch and casein plates", "Catalase and oxidase"], "Deeps get a straight stab. Simmons citrate gets a stab into the butt, then a streak up the slant."],
     ["Ampicillin chart: R ≤ 13, I 14 to 16, S ≥ 17 mm. Zone = 12 mm. The organism is:", ["Resistant", "Intermediate", "Sensitive", "Can't tell"], "12 is at or below 13: resistant."],
     ["Why are gram-positives usually more sensitive to penicillins?", ["Their peptidoglycan is thick and exposed, with no outer membrane", "They have more ribosomes", "They lack peptidoglycan", "They have an outer membrane"], "Penicillins block peptidoglycan building. The gram − outer membrane keeps them out."],
     ["Which is NOT a cause of antibiotic resistance?", ["Humans becoming resistant to antibiotics", "Overuse of antibiotics", "Horizontal gene transfer", "Mutations"], "Bacteria become resistant, not people."],

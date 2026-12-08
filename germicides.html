@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical Germicides Virtual Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Chemical germicides virtual lab. Tokens match index.html and practicum2-review.html. */
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --surface-2:#e8eef4; --ink:#14223a; --muted:#53657b; --line:#d3dde7;
+  --arrow:#1683cc; --arrow-soft:#dcecf9; --pos:#1b7f4e; --pos-soft:#e1f3e9; --neg:#b3372f; --neg-soft:#fbe6e3;
+  --warn:#8a5a00; --warn-soft:#fff3d9; --eq:#f3effd; --eq-edge:#6b4bb8;
+  --f-display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --f-mono:'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d151f; --surface:#152232; --surface-2:#1c2c3e; --ink:#e7eef7; --muted:#a0b3c7; --line:#2b3e53;
+    --arrow:#4aa9ee; --arrow-soft:#173450; --pos:#5fd39a; --pos-soft:#15352a; --neg:#f2877d; --neg-soft:#3a1f1d;
+    --warn:#f3c467; --warn-soft:#3a2e14; --eq:#221d38; --eq-edge:#a68ef0;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:18px; line-height:1.55}
+.wrap{max-width:1040px; margin:0 auto; padding:0 16px 80px}
+h1,h2,h3{font-family:var(--f-display); margin:0; letter-spacing:-.01em; text-wrap:balance}
+p{margin:0}
+p + p{margin-top:8px}
+a{color:var(--arrow)}
+.topbar{position:sticky; top:0; z-index:30; background:var(--bg); display:flex; align-items:center; gap:10px; padding-block:10px; border-bottom:1px solid var(--line); margin-bottom:22px}
+.brand{font-family:var(--f-display); font-weight:700; font-size:18px; white-space:nowrap}
+.homebtn{display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:15px; padding:8px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); text-decoration:none; white-space:nowrap}
+.homebtn:first-of-type{margin-left:auto}
+.homebtn:hover{border-color:var(--arrow)}
+.eyebrow{font-family:var(--f-mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--arrow); margin-bottom:8px; font-weight:600}
+.hero h1{font-size:clamp(34px,5.5vw,50px); line-height:1.04; font-weight:800}
+.hero p{color:var(--muted); font-size:19px; margin-top:10px; max-width:62ch}
+.toc{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+.toc a{font-weight:700; font-size:15px; padding:7px 13px; border-radius:999px; background:var(--surface); border:1.5px solid var(--line); text-decoration:none; color:var(--ink)}
+.toc a:hover{border-color:var(--arrow)}
+section{margin-top:44px; scroll-margin-top:70px}
+.sec-title{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid var(--line)}
+.sec-title h2{font-size:30px}
+.sec-title p{color:var(--muted); font-size:17px}
+.sub{font:600 13px var(--f-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:22px 0 10px}
+.panel{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:18px}
+.panel h3{font-size:21px; margin-bottom:8px}
+.grid2{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ul.tight{margin:6px 0 0; padding-left:22px}
+ul.tight li + li{margin-top:4px}
+table{border-collapse:collapse; width:100%; font-size:16px}
+th,td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--f-mono); font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.note{background:var(--warn-soft); border-radius:10px; padding:10px 12px; font-size:16px}
+.conn{background:var(--arrow-soft); border-radius:10px; padding:10px 12px; font-size:16px}
+.eq{background:var(--eq); border-left:4px solid var(--eq-edge); border-radius:8px; padding:8px 12px; font-weight:700; font-size:18px}
+/* bench */
+.pick{display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; margin-bottom:14px}
+.pick label{display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:15px}
+.pick select{font:inherit; font-size:17px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
+.benchwrap{background:#f7f8fb; border:1.5px solid var(--line); border-radius:var(--r); overflow-x:auto}
+@media (prefers-color-scheme: dark){ .benchwrap{background:#e9edf3} }
+#bench{display:block; width:100%; min-width:720px; height:auto}
+.stepbox{margin-top:14px; display:grid; gap:12px; grid-template-columns:1fr}
+.stephead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+.stepnum{font:600 13px var(--f-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--arrow)}
+.steptitle{font-family:var(--f-display); font-weight:700; font-size:23px}
+.stepdo{font-size:18px}
+.stepwhy{background:var(--arrow-soft); border-radius:10px; padding:10px 12px; font-size:16.5px}
+.stepwhy b:first-child{display:block; font-family:var(--f-mono); font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--arrow)}
+.nav{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.btn{font:inherit; font-weight:700; font-size:16px; padding:9px 16px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
+.btn:hover:not([disabled]){border-color:var(--arrow)}
+.btn.primary{background:var(--arrow); border-color:var(--arrow); color:#fff}
+.btn[disabled]{opacity:.45; cursor:default}
+.dots{display:flex; gap:5px; flex-wrap:wrap; margin-left:auto}
+.dot{width:12px; height:12px; border-radius:50%; background:var(--line); border:0; padding:0; cursor:pointer}
+.dot.on{background:var(--arrow)}
+.dot.done{background:var(--muted)}
+/* results */
+.rtable td, .rtable th{text-align:center}
+.rtable td:first-child, .rtable th:first-child{text-align:left}
+.G{color:var(--neg); font-weight:800} .NG{color:var(--pos); font-weight:800}
+.rtable td.hl{outline:3px solid var(--arrow); outline-offset:-3px; border-radius:6px}
+/* troubleshoot */
+.tsbtns{display:flex; flex-wrap:wrap; gap:8px}
+.tsout{margin-top:12px; display:none}
+.tsout.show{display:block}
+/* handout questions */
+details.hq{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); margin-top:10px}
+details.hq > summary{cursor:pointer; padding:14px 16px; font-weight:700; font-size:18px}
+details.hq > div{padding:0 16px 16px}
+textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); min-height:70px}
+.model{margin-top:10px; background:var(--pos-soft); border-radius:10px; padding:10px 12px; display:none}
+.model.show{display:block}
+/* quiz */
+.qcard{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:16px; margin-top:12px}
+.qcard .qq{font-weight:700; font-size:18px}
+.qcard .qn{font:600 12.5px var(--f-mono); color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+.opts{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.opt{text-align:left; font:inherit; font-size:17px; padding:10px 14px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--arrow)}
+.opt.right{background:var(--pos-soft); border-color:var(--pos)}
+.opt.wrong{background:var(--neg-soft); border-color:var(--neg)}
+.opt[disabled]{cursor:default}
+.why{margin-top:10px; font-size:16px; display:none}
+.why.show{display:block}
+.score{position:sticky; bottom:12px; margin-top:16px; display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--surface); border:1.5px solid var(--arrow); border-radius:999px; padding:10px 18px; font-weight:700}
+@media print{ .topbar,.toc,#quiz,.nav,.pick{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <span class="brand">Germicides Virtual Lab</span>
+  <a class="homebtn" href="practicum2-review.html">Practicum 2 Review</a>
+  <a class="homebtn" href="index.html" aria-label="All BIO 112 modules">&#9776;</a>
+</header>
+
+<main>
+<div class="hero">
+  <div class="eyebrow">BIO 112 Lab</div>
+  <h1>Chemical Germicides 🧴</h1>
+  <p>We didn't get to run this one in class, so run it here. You'll coat beads with bacteria, treat them with germicides, and see which ones survive.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#basics">The basics</a>
+    <a href="#lab">Run the lab</a>
+    <a href="#controls">Controls</a>
+    <a href="#results">Read the results</a>
+    <a href="#questions">Handout questions</a>
+    <a href="#quiz">Practice quiz</a>
+  </nav>
+</div>
+
+<!-- ================= BASICS ================= -->
+<section id="basics" aria-labelledby="h-basics">
+  <div class="sec-title"><h2 id="h-basics">The basics</h2><p>What this experiment asks</p></div>
+  <div class="panel" style="margin-bottom:14px">
+    <p style="font-size:20px; font-weight:700">Which germicide, at what concentration, kills bacteria dried onto a surface?</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Key words</h3>
+      <ul class="tight">
+        <li><b>Germicide:</b> a chemical that reduces the number of pathogens on surfaces, in liquids, or on living tissue.</li>
+        <li><b>Disinfectant:</b> a germicide for <b>non-living surfaces</b> (tables, floors, countertops, sinks). In this lab: <b>bleach</b> and <b>Lysol</b>.</li>
+        <li><b>Antiseptic:</b> a germicide safe for <b>living tissue</b> (skin). Hydrogen peroxide and isopropyl alcohol are used this way.</li>
+        <li><b>G / NG:</b> growth (cloudy broth) / no growth (clear broth).</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>What's being tested</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Germicide</th><th>Concentrations</th></tr></thead>
+        <tbody id="germtable"></tbody>
+      </table></div>
+      <p style="margin-top:10px"><b>Organisms:</b> <i>E. coli</i> (gram −) and <i>S. epidermidis</i> (gram +).</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h3>The big idea in one picture</h3>
+    <p>Coat a bead with bacteria → let it dry (like a dirty countertop) → soak it in germicide for 10 min → drop it in fresh broth → incubate.</p>
+    <p><b>Cloudy broth</b> = some bacteria survived the germicide. <b>Clear broth</b> = the germicide killed them all.</p>
+  </div>
+</section>
+
+<!-- ================= RUN THE LAB ================= -->
+<section id="lab" aria-labelledby="h-lab">
+  <div class="sec-title"><h2 id="h-lab">Run the lab</h2><p>Step through the procedure from the handout</p></div>
+  <div class="pick">
+    <label>Your germicide <select id="selGerm"></select></label>
+    <label>Your organism <select id="selOrg"><option value="ec">E. coli</option><option value="se">S. epidermidis</option></select></label>
+  </div>
+  <div class="benchwrap"><svg id="bench" viewBox="0 0 920 450" role="img" aria-label="Lab bench: culture tube, Sanisol beaker, drying dish, five petri dishes, and six broth tubes"></svg></div>
+  <div class="stepbox">
+    <div class="stephead"><span class="stepnum" id="stepNum"></span><span class="steptitle" id="stepTitle"></span></div>
+    <p class="stepdo" id="stepDo"></p>
+    <p class="stepwhy" id="stepWhy"></p>
+    <div class="nav">
+      <button class="btn" type="button" id="prevBtn">← Back</button>
+      <button class="btn primary" type="button" id="nextBtn">Next step →</button>
+      <div class="dots" id="dots" aria-label="Jump to a step"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTROLS ================= -->
+<section id="controls" aria-labelledby="h-controls">
+  <div class="sec-title"><h2 id="h-controls">The controls</h2><p>How you know the experiment worked</p></div>
+  <div class="panel" style="margin-bottom:14px">
+    <p>A <b>positive control</b> is set up so the result SHOULD happen (bacteria grow). A <b>negative control</b> is set up so it should NOT (nothing grows). If a control gives the wrong answer, you can't trust any of the other tubes.</p>
+  </div>
+  <div class="panel tablewrap">
+    <table>
+      <thead><tr><th>Tube</th><th>What's in it</th><th>Should be</th><th>What it proves</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sterile water 4</b><br>(positive control)</td><td>Contaminated bead, soaked in sterile water (no germicide)</td><td class="G">Growth</td><td>Bacteria on the bead survive drying and grow when nothing kills them. So if a germicide tube is clear, the <b>germicide</b> did it.</td></tr>
+        <tr><td><b>Sterile water 5</b><br>(negative control)</td><td>Sterile bead, soaked in sterile water</td><td class="NG">No growth</td><td>The beads, water, broth, and your technique were sterile. So any growth came from the culture, not contamination.</td></tr>
+        <tr><td><b>Control broth</b></td><td>One loop of the culture straight into broth</td><td class="G">Growth</td><td>The culture was alive and the broth supports growth.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub">What if a control goes wrong? Tap one.</div>
+  <div class="panel">
+    <div class="tsbtns">
+      <button class="btn" type="button" data-ts="w5">Sterile water 5 grew</button>
+      <button class="btn" type="button" data-ts="w4">Sterile water 4 stayed clear</button>
+      <button class="btn" type="button" data-ts="ctl">Control broth stayed clear</button>
+      <button class="btn" type="button" data-ts="all">Every tube grew</button>
+    </div>
+    <div class="tsout note" id="tsout"></div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" aria-labelledby="h-results">
+  <div class="sec-title"><h2 id="h-results">Read the results</h2><p>Example class data</p></div>
+  <p class="note" style="margin-bottom:14px"><b>Example data for practice.</b> These aren't real class results, but they follow the patterns you'd expect. Use them to practice the handout questions.</p>
+  <div class="panel tablewrap"><table class="rtable" id="rtable"></table></div>
+  <div class="sub">How to read it</div>
+  <div class="grid2">
+    <div class="panel"><h3>Most effective</h3><p>Look for the germicide that gives <b>NG at the lowest concentration</b>, for <b>both</b> organisms. A germicide that only works at full strength is less effective than one that works diluted.</p></div>
+    <div class="panel"><h3>Most resistant organism</h3><p>Count which organism grew in <b>more</b> tubes. Then explain it with cell structure: gram-negatives like <i>E. coli</i> have an <b>outer membrane</b> that can keep some chemicals out.</p></div>
+    <div class="panel"><h3>Hydrogen peroxide and catalase</h3><p>Both organisms are <b>catalase +</b>, so they can break down dilute H₂O₂ before it kills them. That's why weak peroxide fails.</p><p class="eq" style="margin-top:8px">2 H₂O₂ → 2 H₂O + O₂</p></div>
+    <div class="panel"><h3>Where's 70% alcohol?</h3><p>The best concentration for skin (<b>70%</b>) isn't in this lab. The top here is 50%. Alcohol needs some water to denature proteins and soak into cells, so 70% works faster and more reliably than weaker mixes.</p></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h3>Think like a scientist: one limitation</h3>
+    <p>The bead carries a little germicide into the broth. That leftover germicide might keep stopping growth in the broth, making a germicide look stronger than it is. Professional labs use a broth with a <b>neutralizer</b> to prevent this.</p>
+  </div>
+</section>
+
+<!-- ================= HANDOUT QUESTIONS ================= -->
+<section id="questions" aria-labelledby="h-q">
+  <div class="sec-title"><h2 id="h-q">Handout questions</h2><p>Write your answer, then check it</p></div>
+  <div id="hqlist"></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" aria-labelledby="h-quiz">
+  <div class="sec-title"><h2 id="h-quiz">Practice quiz</h2><p>Tap an answer to see why</p></div>
+  <div id="quizlist"></div>
+  <div class="score"><span id="scoretxt"></span><button class="btn" type="button" id="qreset">Shuffle and restart</button></div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+
+  /* ---------- example data (edit here) ----------
+     For each germicide: the three concentrations (Dilution 1, 2, 3) and G/NG for each organism.
+     These are EXAMPLE values for practice, not real class data. */
+  const GERMS = {
+    bleach:{nm:"Household bleach", conc:["0.01%", "0.1%", "1.0%"], tint:"#eef3c8", ec:["G", "NG", "NG"], se:["G", "NG", "NG"]},
+    h2o2:{nm:"Hydrogen peroxide", conc:["0.03%", "0.3%", "3.0%"], tint:"#e4f1fa", ec:["G", "G", "NG"], se:["G", "G", "NG"]},
+    lysol:{nm:"Lysol", conc:["25%", "50%", "100%"], tint:"#f3e2c2", ec:["G", "NG", "NG"], se:["NG", "NG", "NG"]},
+    ipa:{nm:"Isopropyl alcohol", conc:["10%", "30%", "50%"], tint:"#eef0f5", ec:["G", "G", "NG"], se:["G", "G", "NG"]}
+  };
+  const ORG = {ec:"<i>E. coli</i>", se:"<i>S. epidermidis</i>"};
+
+  $("germtable").innerHTML = Object.values(GERMS).map(g => `<tr><td>${g.nm}</td><td>${g.conc.join(", ")}</td></tr>`).join("");
+  $("selGerm").innerHTML = Object.entries(GERMS).map(([k, g]) => `<option value="${k}">${g.nm}</option>`).join("");
+
+  /* ---------- results table ---------- */
+  function renderResults(){
+    const gk = $("selGerm").value, ok = $("selOrg").value;
+    const heads = Object.values(GERMS).map(g => `<th colspan="3">${g.nm}</th>`).join("");
+    const concs = Object.values(GERMS).map(g => g.conc.map(c => `<th>${c}</th>`).join("")).join("");
+    const row = o => `<tr><td>${ORG[o]}</td>${Object.entries(GERMS).map(([k, g]) => g[o].map(v => `<td class="${v}${k === gk && o === ok ? " hl" : ""}">${v}</td>`).join("")).join("")}</tr>`;
+    $("rtable").innerHTML = `<thead><tr><th rowspan="2">Organism</th>${heads}</tr><tr>${concs}</tr></thead><tbody>${row("se")}${row("ec")}</tbody>`;
+  }
+
+  /* ---------- the procedure ---------- */
+  const STEPS = [
+    {t:"Set up", d:"Pick your germicide and organism above. Each group gets a culture, 7 sterile beads, 6 nutrient broths, 5 small sterile petri dishes, a glass petri dish with filter paper, sterile water, sterile forceps, a small beaker of alcohol, and a beaker of Sanisol.", w:"Everything that touches the beads must be sterile, or you can't tell whether growth came from your culture or from contamination."},
+    {t:"Label the 6 broths", d:"Label them with your group name and: Dilution 1, Dilution 2, Dilution 3, Sterile water 4, Sterile water 5, and Control.", w:"Each bead ends up in its own broth. Labels keep track of which treatment each bead got."},
+    {t:"Label the 5 petri dishes", d:"Label them: Dilution 1, Dilution 2, Dilution 3, Sterile water 4, Sterile water 5.", w:"Dishes 1 to 3 will hold your three germicide concentrations (lowest to highest). Dishes 4 and 5 hold sterile water: these are your controls."},
+    {t:"Make the control broth", d:"With a sterile loop, transfer one loop of bacteria from the culture into the broth labeled Control. Set it aside.", w:"This tube should grow. It proves the culture was alive and that the broth supports growth."},
+    {t:"Add beads to the culture", d:"With alcohol-flamed forceps, add 4 sterile beads to your culture tube. Keep one sterile bead aside for later.", w:"Flaming the forceps with alcohol sterilizes them. The 4 beads will get coated with bacteria. The extra sterile bead becomes your negative control."},
+    {t:"Incubate 10 minutes", d:"Let the beads sit in the culture for 10 minutes.", w:"This gives the bacteria time to stick to the bead surface."},
+    {t:"Decant the culture", d:"Pour the liquid culture off into the Sanisol beaker, leaving the beads in the tube.", w:"Sanisol is a disinfectant, so the leftover live culture is killed before disposal."},
+    {t:"Dry the beads, add germicides", d:"With alcohol-flamed forceps, move the 4 coated beads onto the filter paper in the glass petri dish to dry for 10 minutes. While they dry, add your three germicide concentrations to dishes 1, 2, and 3, and sterile water to dishes 4 and 5.", w:"Drying makes the bead act like a real contaminated surface (a dried-on spill on a countertop). It also keeps extra culture broth from diluting the germicide."},
+    {t:"Place the beads", d:"Add the one unused sterile bead to dish 5 (Sterile water 5). Add one coated bead to each of dishes 1, 2, 3, and 4.", w:"Dish 4 = coated bead, no germicide (positive control). Dish 5 = sterile bead, no germicide (negative control). Dishes 1 to 3 = the actual test."},
+    {t:"Contact time: 10 minutes", d:"Leave the beads in the germicides and water for 10 minutes.", w:"Germicides need contact time to work. A shorter time could leave survivors even with a strong germicide."},
+    {t:"Beads into broth", d:"With alcohol-flamed forceps, move each bead into the broth with the matching label.", w:"Any bacteria that survived on the bead now have food and can multiply."},
+    {t:"Incubate 48 hours at 37°C", d:"Incubate all 6 broths at 37°C for 48 hours.", w:"Even a few surviving cells will multiply enough in 48 hours to make the broth cloudy."},
+    {t:"Read your results", d:"", w:""}
+  ];
+  const H = {s:0};
+
+  /* ---------- bench drawing ---------- */
+  const f = n => Math.round(n * 10) / 10;
+  const bead = (x, y, dirty) => `<circle cx="${f(x)}" cy="${f(y)}" r="6" fill="${dirty ? "#d9c27a" : "#f4f7fb"}" stroke="#6d7686" stroke-width="1.4"/>` + (dirty ? `<circle cx="${f(x - 2)}" cy="${f(y - 1)}" r="1.2" fill="#8a6d1a"/><circle cx="${f(x + 2)}" cy="${f(y + 2)}" r="1.2" fill="#8a6d1a"/>` : "");
+  const label = (x, y, t, o) => `<text x="${f(x)}" y="${f(y)}" font-size="${(o && o.fs) || 13}" font-weight="700" fill="#343b4a" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${t}</text>`;
+  const hl = (x, y, w, h, on) => on ? `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="12" fill="none" stroke="#1683cc" stroke-width="3" stroke-dasharray="7 5"/>` : "";
+  function tubeSVG(cx, top, h, fill, o){
+    o = o || {};
+    const w = 34, l = cx - w / 2, r = cx + w / 2, b = top + h, id = "tc" + Math.random().toString(36).slice(2, 7);
+    let s = `<clipPath id="${id}"><path d="M${l + 2},${top} L${l + 2},${b - 15} A15,15 0 0 0 ${r - 2},${b - 15} L${r - 2},${top} Z"/></clipPath><g clip-path="url(#${id})">`;
+    if (fill) s += `<rect x="${l}" y="${top + h * .28}" width="${w}" height="${h}" fill="${fill}"/>`;
+    if (o.turbid) s += `<rect x="${l}" y="${top + h * .28}" width="${w}" height="${h}" fill="#b89b55" opacity=".55"/>`;
+    s += `</g>`;
+    (o.beads || []).forEach((bd, i) => { s += bead(cx + (i % 2 ? 6 : -6), b - 12 - Math.floor(i / 2) * 11, bd); });
+    s += `<path d="M${l},${top} L${l},${b - 17} A17,17 0 0 0 ${r},${b - 17} L${r},${top}" fill="none" stroke="#8b93a3" stroke-width="2.4"/>`;
+    if (o.cap) s += `<rect x="${l - 3}" y="${top - 10}" width="${w + 6}" height="12" rx="3" fill="${o.cap}"/>`;
+    return s;
+  }
+  function dish(cx, cy, r, fill, beads, lab){
+    let s = `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .42}" fill="#f2f5f9" stroke="#b9c2cf" stroke-width="2"/>`;
+    if (fill) s += `<ellipse cx="${cx}" cy="${cy}" rx="${r - 6}" ry="${(r - 6) * .42}" fill="${fill}"/>`;
+    (beads || []).forEach((bd, i) => { s += bead(cx - (beads.length - 1) * 8 + i * 16, cy, bd); });
+    if (lab) s += label(cx, cy + r * .42 + 20, lab, {fs:12.5});
+    return s;
+  }
+  function drawBench(){
+    const s = H.s, gk = $("selGerm").value, ok = $("selOrg").value, G = GERMS[gk], res = G[ok];
+    let o = `<rect x="0" y="0" width="920" height="450" fill="#f7f8fb"/>`;
+    /* top row: culture tube, sanisol, drying dish, alcohol + forceps */
+    const cultureFill = s < 6 ? "#e2d19c" : null;
+    const cultBeads = (s >= 4 && s < 7) ? [1, 1, 1, 1] : [];
+    o += tubeSVG(70, 40, 110, cultureFill, {turbid:false, beads:cultBeads, cap:"#5a6376"}) + label(70, 178, "Culture");
+    o += label(70, 194, ok === "ec" ? "E. coli" : "S. epidermidis", {fs:12});
+    o += hl(40, 22, 60, 182, s === 3 || s === 4 || s === 5 || s === 6);
+    /* sanisol beaker */
+    o += `<path d="M150,70 L150,150 Q150,160 160,160 L220,160 Q230,160 230,150 L230,70" fill="none" stroke="#8b93a3" stroke-width="2.4"/>`;
+    o += `<rect x="152" y="${s >= 6 ? 100 : 118}" width="76" height="${s >= 6 ? 58 : 40}" fill="${s >= 6 ? "#c9d9a8" : "#dfe9c7"}" opacity=".9"/>`;
+    o += label(190, 178, "Sanisol");
+    o += hl(140, 60, 100, 128, s === 6);
+    /* glass dish with filter paper */
+    o += `<ellipse cx="330" cy="115" rx="62" ry="28" fill="#f2f5f9" stroke="#b9c2cf" stroke-width="2"/><ellipse cx="330" cy="115" rx="52" ry="21" fill="#fbfaf2" stroke="#e3dcc0"/>`;
+    if (s === 7) [0, 1, 2, 3].forEach(i => { o += bead(306 + i * 16, 115, true); });
+    o += label(330, 162, "Drying dish");
+    o += label(330, 178, "(filter paper)", {fs:12});
+    o += hl(262, 78, 136, 108, s === 7);
+    /* spare sterile bead + forceps/alcohol */
+    o += `<path d="M440,80 L440,150 Q440,158 448,158 L492,158 Q500,158 500,150 L500,80" fill="none" stroke="#8b93a3" stroke-width="2.2"/><rect x="442" y="112" width="56" height="44" fill="#eef3f8"/>`;
+    o += `<path d="M462,60 L470,140 M478,60 L470,140" stroke="#5a6376" stroke-width="3" stroke-linecap="round"/>`;
+    o += label(470, 178, "Alcohol + forceps");
+    if (s >= 4 && s < 8) o += bead(530, 148, false) + label(530, 178, "spare bead", {fs:12});
+    /* petri dishes */
+    const dx = [588, 660, 732, 804, 876], dy = 110;
+    const dishFill = i => s < 7 ? null : (i < 3 ? G.tint : "#e4f1fa");
+    const dishBeads = i => (s >= 8 && s < 10) ? [i < 4] : [];
+    const dLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5"];
+    dx.forEach((x, i) => { o += dish(x, dy, 30, dishFill(i), dishBeads(i), s >= 2 ? dLab[i] : ""); });
+    o += hl(550, 78, 362, 72, s === 2 || s === 7 || s === 8 || s === 9);
+    if (s === 9) o += label(732, 66, "10 min contact time ⏱", {fs:14});
+    /* broths */
+    const bx = [130, 250, 370, 490, 610, 730], bt = 250;
+    const bLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5", "Control"];
+    const final = s >= 12;
+    const grows = [res[0] === "G", res[1] === "G", res[2] === "G", true, false, true];
+    bx.forEach((x, i) => {
+      const bds = (s >= 10 && i < 5) ? [i < 4] : [];
+      o += tubeSVG(x, bt, 120, "#f6efd6", {turbid:final && grows[i], beads:bds, cap:"#c8ced8"});
+      if (s >= 1) o += label(x, bt + 140, bLab[i], {fs:12.5});
+      if (i === 5 && s >= 3 && !final) o += `<circle cx="${x}" cy="${bt + 70}" r="3" fill="#8a6d1a"/>`;
+      if (final) o += label(x, bt + 158, grows[i] ? "G (cloudy)" : "NG (clear)", {fs:13});
+    });
+    o += hl(82, 232, 696, 206, s === 1 || s === 10 || s === 12);
+    o += hl(696, 232, 68, 186, s === 3);
+    if (s === 11) o += `<rect x="96" y="236" width="668" height="150" rx="14" fill="#ffb84d" opacity=".12"/>` + label(430, 228, "37°C incubator · 48 hours", {fs:15});
+    $("bench").innerHTML = o;
+  }
+  function stepText(){
+    const s = H.s, st = STEPS[s];
+    $("stepNum").textContent = s === 0 ? "Get ready" : s === STEPS.length - 1 ? "Results" : `Step ${s} of ${STEPS.length - 2}`;
+    $("stepTitle").textContent = st.t;
+    if (s === STEPS.length - 1){
+      const gk = $("selGerm").value, ok = $("selOrg").value, G = GERMS[gk], r = G[ok];
+      const firstNG = r.indexOf("NG");
+      const killed = firstNG === -1 ? `Bacteria grew at every concentration, so none of the ${G.nm.toLowerCase()} concentrations tested killed ${ORG[ok]}.` : `The lowest concentration that killed ${ORG[ok]} was <b>${G.conc[firstNG]}</b> (first clear tube).`;
+      $("stepDo").innerHTML = `${G.nm}, ${ORG[ok]}: D1 ${r[0]}, D2 ${r[1]}, D3 ${r[2]}. ${killed}`;
+      $("stepWhy").innerHTML = `<b>Check your controls first</b>Water 4 grew, water 5 stayed clear, control grew: the controls worked, so the results can be trusted. Try other germicides and the other organism, then compare in the <a href="#results">results table</a>.`;
+    } else {
+      $("stepDo").textContent = st.d;
+      $("stepWhy").innerHTML = `<b>Why</b>${st.w}`;
+    }
+    $("prevBtn").disabled = s === 0;
+    $("nextBtn").disabled = s === STEPS.length - 1;
+    $("dots").innerHTML = STEPS.map((_, i) => `<button type="button" class="dot${i === s ? " on" : i < s ? " done" : ""}" data-s="${i}" aria-label="Step ${i}"></button>`).join("");
+  }
+  function go(s){ H.s = Math.max(0, Math.min(STEPS.length - 1, s)); drawBench(); stepText(); }
+  $("prevBtn").addEventListener("click", () => go(H.s - 1));
+  $("nextBtn").addEventListener("click", () => go(H.s + 1));
+  $("dots").addEventListener("click", e => { const b = e.target.closest(".dot"); if (b) go(+b.dataset.s); });
+  $("selGerm").addEventListener("change", () => { go(H.s); renderResults(); });
+  $("selOrg").addEventListener("change", () => { go(H.s); renderResults(); });
+
+  /* ---------- troubleshooting ---------- */
+  const TS = {
+    w5:"<b>Contamination.</b> A sterile bead in sterile water should never grow. Something (the beads, water, broth, forceps, or your technique) wasn't sterile. That means growth in the other tubes might be contamination too, so the whole set can't be trusted. Repeat it.",
+    w4:"<b>The bacteria didn't survive on the bead</b>, even with no germicide (they died while drying, or never stuck). Now a clear germicide tube means nothing: you can't tell if the germicide killed them or if they were already dead. Repeat it.",
+    ctl:"<b>The culture was dead, or the broth can't support growth.</b> Every result is suspect: clear tubes might be from a dead culture, not the germicide. Use a fresh culture and repeat.",
+    all:"Look at <b>Water 5</b> first. If it grew too, it's contamination. If Water 5 is clear, the germicide concentrations you tested were simply too weak to kill the bacteria in 10 minutes. That's a real result."
+  };
+  document.querySelectorAll("[data-ts]").forEach(b => b.addEventListener("click", () => { const o = $("tsout"); o.innerHTML = TS[b.dataset.ts]; o.classList.add("show"); }));
+
+  /* ---------- handout questions ---------- */
+  const HQ = [
+    ["1. Compare your results with the class data. Which germicide was the most effective and at what concentration? Explain your data.", "Using the example data: <b>bleach</b>. It gave no growth at <b>0.1%</b> for both organisms, the lowest concentration of any germicide that killed both. Hydrogen peroxide and isopropyl alcohol only worked at their highest concentrations, and Lysol needed 50% to kill <i>E. coli</i>. With real data, use the same logic: lowest concentration with NG for both organisms wins."],
+    ["2. Which organism is most resistant and which organism is least resistant to the germicides?", "In the example data, <i>E. coli</i> is <b>more resistant</b>: it survived 25% Lysol, while <i>S. epidermidis</i> didn't. <i>E. coli</i> is gram-negative, and its <b>outer membrane</b> can keep some germicides from reaching the cell. <i>S. epidermidis</i> (gram +) is <b>less resistant</b> here. Always back your answer with the specific tubes that differed."],
+    ["3. What was the purpose for the two sterile water controls?", "<b>Sterile water 4</b> (coated bead, no germicide) is the <b>positive control</b>: it should grow, proving bacteria on the bead survive without germicide, so a clear germicide tube means the germicide killed them. <b>Sterile water 5</b> (sterile bead) is the <b>negative control</b>: it should stay clear, proving the beads, water, broth, and technique were sterile, so growth came from the culture, not contamination."],
+    ["4. What was the purpose of control broth experiment?", "It proves the <b>culture was alive</b> and the <b>broth supports growth</b>. If the control broth didn't grow, a clear germicide tube could just mean the bacteria were already dead."]
+  ];
+  $("hqlist").innerHTML = HQ.map(([q, a], i) => `<details class="hq"><summary>${q}</summary><div><textarea aria-label="Your answer to question ${i + 1}" placeholder="Type your answer first…"></textarea><div style="margin-top:8px"><button class="btn" type="button" data-hq="${i}">Show a model answer</button></div><div class="model" id="hq${i}">${a}</div></div></details>`).join("");
+  document.querySelectorAll("[data-hq]").forEach(b => b.addEventListener("click", () => $("hq" + b.dataset.hq).classList.add("show")));
+
+  /* ---------- quiz ---------- */
+  const QZ = [
+    ["What's the difference between a disinfectant and an antiseptic?", ["Disinfectants are for surfaces; antiseptics are for living tissue", "Disinfectants are for skin; antiseptics are for surfaces", "They're the same thing", "Antiseptics kill spores; disinfectants don't"], "Bleach and Lysol are disinfectants. Antiseptics are gentle enough for skin."],
+    ["After incubation, a broth tube is cloudy. What does that mean?", ["Bacteria on that bead survived the germicide (G)", "The germicide killed everything (NG)", "The broth is contaminated for sure", "The bead dissolved"], "Cloudy = growth = survivors."],
+    ["Why are the beads dried on filter paper before going into the germicide?", ["To act like a real dried-on contaminated surface and avoid diluting the germicide", "To kill the bacteria", "To sterilize the beads", "To speed up incubation"], "Dried bacteria on a surface is the real-world situation disinfectants face."],
+    ["Sterile water 5 (sterile bead) turned cloudy. What does that tell you?", ["Something was contaminated, so the results can't be trusted", "The germicide failed", "The bacteria are resistant", "Nothing, ignore it"], "The negative control should never grow."],
+    ["Sterile water 4 (coated bead, no germicide) stayed clear. Why is that a problem?", ["You can't tell if the germicide killed the bacteria or if they were already dead", "It means the germicide works", "It proves the broth is sterile", "It isn't a problem"], "The positive control has to grow for clear germicide tubes to mean anything."],
+    ["What does the control broth (a loop of culture into broth) prove?", ["The culture was alive and the broth supports growth", "The beads were sterile", "The germicide was the right strength", "The forceps were sterile"], "No growth there means a dead culture or bad broth."],
+    ["How do you find the most effective germicide?", ["The one with no growth at the lowest concentration, for both organisms", "The one with the highest concentration", "The one that smells strongest", "The one with growth in every tube"], "Working when diluted = more powerful."],
+    ["Why might dilute hydrogen peroxide fail against E. coli and S. epidermidis?", ["Both are catalase +, so they break down H₂O₂", "H₂O₂ only kills viruses", "They're both gram-negative", "H₂O₂ feeds them"], "2 H₂O₂ → 2 H₂O + O₂. Catalase destroys peroxide."],
+    ["Why can gram-negative bacteria be more resistant to some germicides?", ["Their outer membrane can block chemicals from getting in", "They have thicker peptidoglycan", "They form endospores", "They have no cell wall"], "The outer membrane is an extra barrier."],
+    ["What's the optimal concentration of alcohol for disinfecting skin?", ["70%", "10%", "50%", "100%"], "Alcohol needs some water to denature proteins and soak in. 100% coagulates the surface and evaporates too fast."],
+    ["Why do you flame the forceps with alcohol between transfers?", ["To sterilize them so you don't contaminate the beads", "To heat the beads", "To add germicide", "To dry the beads"], "Aseptic technique: anything touching the beads must be sterile."],
+    ["What happens to the leftover culture after you decant it?", ["It goes into the Sanisol beaker to be disinfected", "It goes down the sink", "It goes in the trash", "You keep it for the next class"], "Live culture is never dumped untreated."],
+    ["Why incubate the broths for 48 hours?", ["So even a few survivors multiply enough to turn the broth cloudy", "To kill the bacteria", "To let the germicide finish working", "To dry the beads"], "A single surviving cell can become a cloudy tube given time."]
+  ];
+  let answered = 0, right = 0;
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const upd = () => { $("scoretxt").textContent = `${right} right · ${answered} / ${QZ.length} answered`; };
+  function renderQuiz(){
+    answered = 0; right = 0; upd();
+    $("quizlist").innerHTML = shuffle(QZ).map((x, qi) => {
+      const opts = shuffle(x[1].map((o, i) => ({o, ok:i === 0})));
+      return `<div class="qcard"><div class="qn">Question ${qi + 1}</div><div class="qq">${x[0]}</div><div class="opts">${opts.map(o => `<button type="button" class="opt" data-ok="${o.ok ? 1 : 0}">${o.o}</button>`).join("")}</div><div class="why">${x[2]}</div></div>`;
+    }).join("");
+  }
+  $("quizlist").addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+    const card = b.closest(".qcard"), ok = b.dataset.ok === "1";
+    card.querySelectorAll(".opt").forEach(o => { o.disabled = true; if (o.dataset.ok === "1") o.classList.add("right"); });
+    if (!ok) b.classList.add("wrong");
+    const w = card.querySelector(".why"); w.innerHTML = (ok ? "✅ " : "Not quite. ") + w.innerHTML; w.classList.add("show");
+    answered++; if (ok) right++; upd();
+  });
+  $("qreset").addEventListener("click", () => { renderQuiz(); $("quiz").scrollIntoView(); });
+
+  renderResults(); go(0); renderQuiz();
+})();
+</script>
+</body>
+</html>
