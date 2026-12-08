@@ -351,12 +351,13 @@ ul.tight li + li{margin-top:4px}
     ml:"<i>Micrococcus luteus</i>" + tb, cs:"<i>Clostridium sporogenes</i>" + tb, se:"<i>S. epidermidis</i>"};
 
   /* ---------- Superbowl tests ---------- */
+  const PR = "Phenol red: <b>yellow</b> at pH 6.8 or below (acid), <b>red</b> from 6.8 to 8.1 (neutral), <b>hot pink</b> above 8.1 (alkaline)";
   const TESTS = [
     {id:"durham", nm:"Durham sugar tube fermentation", q:"Can it ferment this sugar? Does it make gas?",
      ask:"Can this organism <b>ferment one specific sugar</b> (acid), and does its fermentation make <b>gas</b>?",
-     facts:[["Medium", "Phenol red broth + one sugar at 0.5% (glucose, lactose, mannitol, mannose, or maltose) + an upside-down Durham tube"], ["Inoculate", "1 loop of bacteria per tube"], ["Before inoculating", "Red (pH above 7). Check there's no bubble already in the Durham tube."], ["Indicator", "Phenol red"]],
-     eqs:[["glucose → 2 pyruvate", "glycolysis"], ["pyruvate → acids (lactic, acetic, formic…)", "acid drops the pH below 6.8 → yellow"], ["formic acid → CO₂ + H₂", "the gas that fills the Durham tube"], ["lactose + H₂O → glucose + galactose", "β-galactosidase, needed before lactose can be fermented"]],
-     why:"Fermentation acids drop the pH below 6.8, so phenol red turns <b>yellow</b>. If the pathway also makes gas (CO₂ and H₂), it rises and gets trapped in the Durham tube as a <b>bubble</b>. Color = acid, bubble = gas: two separate results from one tube. If the organism can't ferment the sugar, it eats peptones instead, which releases ammonia, so the broth stays red or turns <b>pinker</b>.",
+     facts:[["Medium", "Phenol red broth + one sugar at 0.5% (glucose, lactose, mannitol, mannose, or maltose) + an upside-down Durham tube"], ["Inoculate", "1 loop of bacteria per tube"], ["Before inoculating", "Red (neutral). Check there's no bubble already in the Durham tube."], ["Indicator", PR]],
+     eqs:[["glucose → 2 pyruvate", "glycolysis"], ["pyruvate → acids (lactic, acetic, formic…)", "acid drops the pH to 6.8 or below → yellow"], ["formic acid → CO₂ + H₂", "the gas that fills the Durham tube"], ["lactose + H₂O → glucose + galactose", "β-galactosidase, needed before lactose can be fermented"]],
+     why:"Fermentation acids drop the pH to 6.8 or below, so phenol red turns <b>yellow</b>. If the pathway also makes gas (CO₂ and H₂), it rises and gets trapped in the Durham tube as a <b>bubble</b>. Color = acid, bubble = gas: two separate results from one tube. If the organism can't ferment the sugar, it eats peptones instead, which releases ammonia, so the broth stays red or (above pH 8.1) turns <b>hot pink</b>.",
      reads:[["tube", {fill:C.yel, durham:true, gas:true}, "A/G", "acid + gas"], ["tube", {fill:C.yel, durham:true}, "A", "acid, no gas"], ["tube", {fill:C.red, durham:true}, "−", "no fermentation"], ["tube", {fill:C.magenta, durham:true}, "− (alkaline)", "used peptones"]],
      pos:[O.ec, "Glucose and lactose: yellow + bubble (A/G)."], neg:[O.pa, "Doesn't ferment sugars at all (it's an oxidizer). Stays red or turns pink."],
      extra:`${O.sa} ferments glucose to acid with <b>no gas</b> (yellow, no bubble). ${O.pm} ferments glucose but <b>not lactose</b>.`,
@@ -389,7 +390,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"kia", nm:"Kligler's iron agar deep (H₂S)", q:"Does it make hydrogen sulfide?",
      ask:"Can this organism make <b>hydrogen sulfide (H₂S)</b> from the amino acid <b>cysteine</b>, using the enzyme <b>cysteine desulfurase</b>? In other words, can it use cysteine for energy? <b>Black = positive</b>.",
-     facts:[["Medium", "Kligler's iron agar as a deep: glucose + lactose + phenol red + iron salts, with cysteine in the peptones"], ["Inoculate", "1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Read", "At 18 to 24 hours"], ["Indicator", "Phenol red (for the sugars). The black comes from iron, not from the indicator."]],
+     facts:[["Medium", "Kligler's iron agar as a deep: glucose + lactose + phenol red + iron salts, with cysteine in the peptones"], ["Inoculate", "1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Read", "At 18 to 24 hours"], ["Indicator", PR + ". The black comes from iron, not from the indicator."]],
      eqs:[["cysteine → pyruvate + NH₃ + H₂S", "cysteine desulfurase"], ["H₂S + Fe²⁺ → FeS (black)", "iron sulfide: the black precipitate you see"]],
      why:"H₂S is a colorless gas, so you can't see it directly. The agar is packed with <b>iron</b>. H₂S reacts with the iron to make <b>black iron sulfide (FeS)</b> along the stab line. <br><br><b>Why it also turns yellow:</b> Kligler's is basically a <b>Durham sugar tube made into agar</b>, with the same phenol red and sugars (glucose and lactose), plus cysteine and iron. If the organism ferments the sugar, acid turns phenol red <b>yellow</b>, exactly like a Durham tube. Yellow = fermented sugar. Black = H₂S. The black often <b>hides</b> the yellow underneath it.",
      reads:[["tube", {fill:C.yel, deep:true, black:true}, "H₂S +", "black"], ["tube", {fill:C.yel, deep:true}, "H₂S −", "yellow only: fermented, no H₂S"], ["tube", {fill:C.red, deep:true}, "H₂S −", "red: no fermentation"]],
@@ -434,9 +435,9 @@ ul.tight li + li{margin-top:4px}
 
     {id:"urease", nm:"Urease", q:"Can it split urea into ammonia?",
      ask:"Does this organism make <b>urease</b>, the enzyme that cleaves urea into <b>ammonia and CO₂</b>?",
-     facts:[["Medium", "Urea broth with phenol red"], ["Inoculate", "1 loop of bacteria per tube"], ["Indicator", "Phenol red"], ["At pH 5", "Yellow"]],
+     facts:[["Medium", "Urea broth with phenol red"], ["Inoculate", "1 loop of bacteria per tube"], ["Indicator", PR], ["At pH 5", "Yellow"]],
      eqs:[["urea + H₂O → 2 NH₃ + CO₂", "urease (hydrolysis)"], ["NH₃ + H₂O → NH₄⁺ + OH⁻", "ammonia makes the medium alkaline"]],
-     why:"Ammonia is a base. As it builds up, the pH climbs. Phenol red is <b>yellow at 6.8</b> and <b>red at 8.1</b>, and turns <b>hot pink</b> above that. No urease = no ammonia, so the broth stays <b>yellow</b>. <br><br>Why have urease? The ammonia neutralizes acid, which helps bacteria survive in acidic places (like <i>Helicobacter</i> in the stomach), and it gives the cell a nitrogen source.",
+     why:"Ammonia is a base. As it builds up, the pH climbs above 8.1 and phenol red turns <b>hot pink</b>. No urease = no ammonia, so the broth stays <b>yellow</b> (pH 6.8 or below). <br><br>Why have urease? The ammonia neutralizes acid, which helps bacteria survive in acidic places (like <i>Helicobacter</i> in the stomach), and it gives the cell a nitrogen source.",
      reads:[["tube", {fill:C.magenta}, "+", "hot pink"], ["tube", {fill:"#f2c43c"}, "−", "yellow"]],
      pos:[O.pm, "Bright pink fast (often within hours). <i>Proteus</i> is famous for strong urease."], neg:[O.ec, "Stays yellow."],
      fp:["Reading days late: breaking down peptones also releases some ammonia and can slowly pink the tube"], fn:["Reading too early for a weak urease producer"],
@@ -504,22 +505,22 @@ ul.tight li + li{margin-top:4px}
      ask:"Is this a gram-negative coliform, and how <b>strongly</b> does it ferment lactose?",
      facts:[["Selective", "Eosin Y + methylene blue dyes inhibit gram-positives (less strict than MacConkey)"], ["Differential", "Lactose + the same dyes, which act as pH indicators"], ["Inoculate", "1 streak of bacteria per plate"]],
      eqs:[["lactose + H₂O → glucose + galactose", "β-galactosidase"], ["lots of acid → dyes precipitate → green metallic sheen", "strong, fast fermenter"]],
-     why:"EMB detects <b>coliform</b> bacteria. A <b>lot</b> of acid makes the dyes precipitate on the colony, giving a <b>neon green metallic sheen</b> (strong lactose fermenter). Less acid gives an intermediate, more <b>brown</b> or pink-purple colony. Non-fermenters show <b>no color change</b> (clear).",
-     reads:[["plate", {agar:"#6c4a7e", col:"#1f2f28", sheen:true}, "Strong +", "green sheen"], ["plate", {agar:"#6c4a7e", col:"#a5735f"}, "Intermediate", "more brown"], ["plate", {agar:"#6c4a7e", col:"#efe7d6"}, "Lac −", "no color change"]],
-     pos:[O.ec + " and " + O.ea, "<i>E. coli</i>: neon green metallic sheen (strong fermenter). <i>E. aerogenes</i>: big, mucoid, more brown colonies, usually no sheen (intermediate)."], neg:[O.pm, "Grows, colorless."],
+     why:"EMB detects <b>coliform</b> bacteria. A <b>lot</b> of acid makes the dyes precipitate on the colony, giving a <b>neon green metallic sheen</b> (strong lactose fermenter). Less acid gives an intermediate <b>brown or pink</b> colony. Non-fermenters show <b>no color change</b> (clear).",
+     reads:[["plate", {agar:"#6c4a7e", col:"#1f2f28", sheen:true}, "Strong +", "green sheen"], ["plate", {agar:"#6c4a7e", col:"#a5735f"}, "Intermediate", "brown or pink"], ["plate", {agar:"#6c4a7e", col:"#efe7d6"}, "Lac −", "no color change"]],
+     pos:[O.ec + " and " + O.ea, "<i>E. coli</i>: neon green metallic sheen (strong fermenter). <i>E. aerogenes</i>: big, mucoid, <b>brown or pink</b> colonies, usually no sheen (intermediate)."], neg:[O.pm, "Grows, colorless."],
      fp:[], fn:[],
      ctl:"E. coli and E. aerogenes",
      conn:"Should agree with MacConkey and the lactose Durham tube."},
 
     {id:"msa", nm:"Mannitol salt agar (MSA)", q:"Is it salt tolerant? Does it ferment mannitol?",
      ask:"Does it tolerate <b>high salt</b> (grows at all), and does it <b>ferment mannitol</b> (yellow)?",
-     facts:[["Selective", "7.5% NaCl: mostly <i>Staphylococcus</i> grows"], ["Differential", "Mannitol + phenol red"], ["Inoculate", "1 streak of bacteria per plate"], ["Indicator", "Phenol red"]],
-     eqs:[["mannitol → fructose-6-phosphate → glycolysis → acid", "acid drops the pH below 6.8 → yellow"]],
+     facts:[["Selective", "7.5% NaCl: mostly <i>Staphylococcus</i> grows"], ["Differential", "Mannitol + phenol red"], ["Inoculate", "1 streak of bacteria per plate"], ["Indicator", PR]],
+     eqs:[["mannitol → fructose-6-phosphate → glycolysis → acid", "acid drops the pH to 6.8 or below → yellow"]],
      why:"Think of MSA as a mannitol Durham tube poured into a plate, with salt added. Fermenting mannitol makes acid, and phenol red turns the agar around the colonies <b>yellow</b>. A salt-tolerant non-fermenter grows but the agar stays <b>red/pink</b>.",
      reads:[["plate", {agar:"#ef9a8c", col:C.yel, halo:C.yel}, "Man +", "yellow"], ["plate", {agar:"#ef9a8c", col:"#f6e8e0"}, "Man −", "red agar"], ["plate", {agar:"#ef9a8c", none:true}, "No growth", "salt-sensitive"]],
      pos:[O.sa, "Grows, yellow."], neg:[O.se, "Grows, agar stays red. (" + O.ec + " doesn't grow at all.)"],
      fp:[], fn:[],
-     conn:"Same phenol red as the Durham tubes, urease, and Kligler's."}
+     conn:"Same phenol red, same pH cutoffs as the Durham tubes, urease, and Kligler's."}
   ];
 
   const MORE = [
@@ -638,7 +639,7 @@ ul.tight li + li{margin-top:4px}
     ["MacConkey", "pink", "no growth", "pale", "pale"], ["EMB", "green sheen", "little or no growth", "colorless", "colorless"], ["MSA", "no growth", "yellow", "no growth", "no growth"],
     ["FTM", "facultative", "facultative", "facultative", "aerobe (top)"], ["Gelatinase", N, P, P, P]
   ];
-  const EA = ["A/G", "A/G", N, P, "yellow, no black", P, N, "+ (to nitrite)", N, N, N, N, P, "pink, mucoid", "brownish, mucoid", "no growth", "facultative", N];
+  const EA = ["A/G", "A/G", N, P, "yellow, no black", P, N, "+ (to nitrite)", N, N, N, N, P, "pink, mucoid", "brown or pink, mucoid", "no growth", "facultative", N];
   ROWS.forEach((row, i) => row.push(EA[i]));
   $("ogrid").innerHTML = `<thead><tr><th>Test</th><th><i>E. coli</i></th><th><i>S. aureus</i></th><th><i>P. mirabilis</i></th><th><i>P. aeruginosa</i></th><th><i>E. aerogenes</i></th></tr></thead><tbody>` +
     ROWS.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("") + `</tbody>`;
@@ -660,7 +661,7 @@ ul.tight li + li{margin-top:4px}
     ["What enzyme makes the clear zone around growth on a starch plate after iodine?", ["Amylase", "Catalase", "Caseinase", "Urease"], "Amylase digests starch, so iodine has nothing to stain there."],
     ["What solution turns the starch plate blue-black?", ["Gram's iodine", "Kovac's reagent", "Methyl red", "Crystal violet"], "Iodine stains intact starch."],
     ["A positive casein test shows the breakdown of which macromolecule?", ["Protein", "Carbohydrate", "Lipid", "Nucleic acid"], "Casein is milk protein, digested by caseinase (a protease)."],
-    ["A urea tube is at pH 5. What color is it?", ["Yellow", "Hot pink", "Red", "Blue"], "Phenol red is yellow below 6.8."],
+    ["A urea tube is at pH 5. What color is it?", ["Yellow", "Hot pink", "Red", "Blue"], "Phenol red is yellow at pH 6.8 or below, red from 6.8 to 8.1, and hot pink above 8.1."],
     ["Draw the urease reaction. What raises the pH?", ["Ammonia (NH₃)", "Lactic acid", "Hydrogen sulfide", "Oxygen"], "Urea + H₂O → 2 NH₃ + CO₂. Ammonia is a base."],
     ["Another name for the tryptophan test, and its reagent?", ["Indole test; Kovac's reagent", "Citrate test; bromothymol blue", "Urease test; phenol red", "VP test; KOH"], "Tryptophan → indole + pyruvate + NH₃. Kovac's turns indole red."],
     ["Simmons citrate turns Prussian blue. Why?", ["Alkaline products push the pH above 7.6", "Acid drops the pH", "H₂S reacts with iron", "Iodine binds starch"], "Using citrate and ammonium salts releases alkaline products."],
