@@ -217,19 +217,20 @@ ul.tight li + li{margin-top:4px}
 
   <div class="sub">Loop or needle?</div>
   <div class="panel tablewrap">
+    <p style="margin-bottom:10px"><b>Needle ONLY:</b> Kligler's, gelatinase, and Simmons citrate. <b>Everything else can use either</b> a loop or a needle.</p>
     <table>
       <thead><tr><th>Test</th><th>Tool</th><th>How</th></tr></thead>
       <tbody>
-        <tr><td>Broths: Durham sugar tubes, MR-VP, urea, tryptone (tryptophan), nitrate, FTM</td><td><b>Loop</b></td><td>1 loop per tube. Pick up cells from a broth OR a slant culture, then swirl into the broth.</td></tr>
-        <tr><td>Kligler's iron agar deep, nutrient gelatin deep</td><td><b>Needle</b></td><td>1 needle per tube. Stab straight down, pull straight out.</td></tr>
-        <tr><td>Simmons citrate slant</td><td><b>Needle</b></td><td>1 to 2 needles of bacteria. Zig-zag across the slant surface, then stab the butt 2 to 3 times.</td></tr>
-        <tr><td>Plates: starch, casein (skim milk), MacConkey, EMB, MSA</td><td><b>Loop</b></td><td>1 loop, one single streak (several organisms can share a starch or casein plate)</td></tr>
-        <tr><td>Catalase</td><td><b>Loop</b></td><td>1 loop of bacteria onto a slant (from a slant culture). After incubation, add 3% H₂O₂ to the tube.</td></tr>
-        <tr><td>Oxidase</td><td><b>Loop</b></td><td>1 loop of bacteria onto a plate (from a liquid culture). To test: 1 drop of reagent on paper, a loopful of growth on the drop, 1 more drop.</td></tr>
+        <tr><td>Kligler's iron agar deep, nutrient gelatin deep</td><td><b>Needle only</b></td><td>1 needle per tube. Stab straight down, pull straight out.</td></tr>
+        <tr><td>Simmons citrate slant</td><td><b>Needle only</b></td><td>1 to 2 needles of bacteria. Zig-zag across the slant surface, then stab the butt 2 to 3 times.</td></tr>
+        <tr><td>Broths: Durham sugar tubes, MR-VP, urea, tryptone (tryptophan), nitrate, FTM</td><td>Loop or needle</td><td>1 loop per tube in our slides. Cells can come from a broth OR a slant culture.</td></tr>
+        <tr><td>Plates: starch, casein (skim milk), MacConkey, EMB, MSA</td><td>Loop or needle</td><td>One single streak (several organisms can share a starch or casein plate)</td></tr>
+        <tr><td>Catalase</td><td>Loop or needle</td><td>Grow it on a slant. After incubation, add 3% H₂O₂ to the tube.</td></tr>
+        <tr><td>Oxidase</td><td>Loop or needle</td><td>Grow it on a plate. To test: 1 drop of reagent on paper, a loopful of growth on the drop, 1 more drop.</td></tr>
         <tr><td>Kirby-Bauer</td><td><b>Swab</b></td><td>Lawn the whole plate in three directions</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:10px"><b>Needle = only Kligler's, gelatinase, and Simmons citrate.</b> Everything else is a loop. A deep needs a needle: a loop tears up the agar and drags air down the stab line.</p>
+    <p style="margin-top:10px">Why a needle for deeps? A loop tears up the agar and drags air down the stab line.</p>
   </div>
 </section>
 
@@ -390,7 +391,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"kia", nm:"Kligler's iron agar deep (H₂S)", q:"Does it make hydrogen sulfide?",
      ask:"Can this organism make <b>hydrogen sulfide (H₂S)</b> from the amino acid <b>cysteine</b>, using the enzyme <b>cysteine desulfurase</b>? In other words, can it use cysteine for energy? <b>Black = positive</b>.",
-     facts:[["Medium", "Kligler's iron agar as a deep: glucose + lactose + phenol red + iron salts, with cysteine in the peptones"], ["Inoculate", "1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Read", "At 18 to 24 hours"], ["Indicator", PR + ". The black comes from iron, not from the indicator."]],
+     facts:[["Medium", "Kligler's iron agar as a deep: glucose + lactose + phenol red + iron salts, with cysteine in the peptones"], ["Inoculate", "<b>Needle only</b>: 1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Read", "At 18 to 24 hours"], ["Indicator", PR + ". The black comes from iron, not from the indicator."]],
      eqs:[["cysteine → pyruvate + NH₃ + H₂S", "cysteine desulfurase"], ["H₂S + Fe²⁺ → FeS (black)", "iron sulfide: the black precipitate you see"]],
      why:"H₂S is a colorless gas, so you can't see it directly. The agar is packed with <b>iron</b>. H₂S reacts with the iron to make <b>black iron sulfide (FeS)</b> along the stab line. <br><br><b>Why it also turns yellow:</b> Kligler's is basically a <b>Durham sugar tube made into agar</b>, with the same phenol red and sugars (glucose and lactose), plus cysteine and iron. If the organism ferments the sugar, acid turns phenol red <b>yellow</b>, exactly like a Durham tube. Yellow = fermented sugar. Black = H₂S. The black often <b>hides</b> the yellow underneath it.",
      reads:[["tube", {fill:C.yel, deep:true, black:true}, "H₂S +", "black"], ["tube", {fill:C.yel, deep:true}, "H₂S −", "yellow only: fermented, no H₂S"], ["tube", {fill:C.red, deep:true}, "H₂S −", "red: no fermentation"]],
@@ -402,7 +403,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"catalase", nm:"Catalase", q:"Can it break down hydrogen peroxide?",
      ask:"Can this organism break down <b>hydrogen peroxide</b> (H₂O₂), a toxic byproduct of aerobic respiration? In other words, does it go through <b>aerobic respiration</b>?",
-     facts:[["Grow", "1 loop of bacteria onto a slant (from a slant culture)"], ["Add", "3% H₂O₂ into the tube, onto the growth"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
+     facts:[["Grow", "Loop or needle of bacteria onto a slant (from a slant culture)"], ["Add", "3% H₂O₂ into the tube, onto the growth"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
      eqs:[["2 H₂O₂ → 2 H₂O + O₂", "catalase. The O₂ is the bubbles."]],
      why:"Using oxygen makes small amounts of H₂O₂ inside the cell, which is toxic. Organisms that live with oxygen usually make catalase to clear it. When you drip peroxide on the growth, catalase splits it instantly and the released <b>O₂ fizzes</b>.",
      reads:[["tube", {fill:"#ecdcab", slant:true, bubbles:true, streak:"#c9b98f"}, "+", "bubbles"], ["tube", {fill:"#ecdcab", slant:true, streak:"#c9b98f"}, "−", "no bubbles"]],
@@ -413,7 +414,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"oxidase", nm:"Oxidase", q:"Does it have cytochrome c oxidase?",
      ask:"Does this organism have <b>cytochrome c oxidase</b> (Complex IV), the enzyme that hands electrons to O₂? In other words, can it use <b>oxygen as a final electron acceptor</b> (aerobic respiration)?",
-     facts:[["Grow", "1 loop of bacteria onto a plate (from a liquid culture)"], ["Test", "1. Put 1 drop of oxidase reagent on the paper. 2. Put 1 loopful of the organism on the drop. 3. Add 1 more drop."], ["Read", "Wait 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
+     facts:[["Grow", "Loop or needle of bacteria onto a plate (from a liquid culture)"], ["Test", "1. Put 1 drop of oxidase reagent on the paper. 2. Put 1 loopful of the organism on the drop. 3. Add 1 more drop."], ["Read", "Wait 20 to 30 seconds"], ["Indicator", "None. The reagent is a redox dye."]],
      eqs:[["O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O", "cytochrome c oxidase"], ["reagent (colorless) → reagent (purple)", "the reagent turns purple when its electrons are pulled off (oxidized)"]],
      why:"The reagent acts like an electron donor. If the cell has cytochrome c oxidase, electrons get pulled from the reagent into the chain and on to oxygen. The reagent is colorless when it has its electrons and <b>dark purple</b> once it loses them.",
      reads:[["strip", C.purple, "+", "purple in ≤ 30 s"], ["strip", "#efe7cf", "−", "no change"]],
@@ -458,7 +459,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"citrate", nm:"Citrate utilization (Simmons citrate)", q:"Can it live on citrate as its only carbon source?",
      ask:"Can this organism use <b>sodium citrate as its only carbon source</b>?",
-     facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "1 to 2 needles of bacteria. <b>Zig-zag</b> across the slant surface, then <b>stab</b> the butt 2 to 3 times."], ["Indicator", "Bromothymol blue"], ["Read", "24 to 48 hours (some need longer)"]],
+     facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "<b>Needle only</b>: 1 to 2 needles of bacteria. <b>Zig-zag</b> across the slant surface, then <b>stab</b> the butt 2 to 3 times."], ["Indicator", "Bromothymol blue"], ["Read", "24 to 48 hours (some need longer)"]],
      eqs:[["citrate → oxaloacetate + acetate", "citrate lyase (after citrate permease brings it in)"], ["oxaloacetate → pyruvate + CO₂", ""], ["CO₂ + Na⁺ + H₂O → sodium carbonate (alkaline)", "raises the pH"], ["NH₄⁺ → NH₃", "using the ammonium salts also raises the pH"]],
      why:"An organism with <b>citrate permease</b> can bring citrate in and live on it. Using citrate and the ammonium salts makes <b>alkaline</b> products, so the pH rises above 7.6 and bromothymol blue turns <b>Prussian blue</b>. No permease = no food = no growth, and the slant stays <b>green</b>. Growth on the slant counts as positive even before it turns fully blue.",
      reads:[["tube", {fill:C.blue, slant:true, streak:"#9fb6e8"}, "+", "blue + growth"], ["tube", {fill:C.green, slant:true}, "−", "green, no growth"]],
@@ -536,7 +537,7 @@ ul.tight li + li{margin-top:4px}
 
     {id:"gel", nm:"Gelatinase", q:"Can it liquefy gelatin?",
      ask:"Does this organism secrete <b>gelatinase</b>, a protease that breaks down gelatin?",
-     facts:[["Medium", "Nutrient gelatin deep"], ["Inoculate", "1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Incubate", "Then chill (fridge or ice) for about 15 to 30 min before reading"], ["Controls", "Positive: " + O.pa + ". Negative: " + O.ec + ". Plus an uninoculated tube."]],
+     facts:[["Medium", "Nutrient gelatin deep"], ["Inoculate", "<b>Needle only</b>: 1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Incubate", "Then chill (fridge or ice) for about 15 to 30 min before reading"], ["Controls", "Positive: " + O.pa + ". Negative: " + O.ec + ". Plus an uninoculated tube."]],
      eqs:[["gelatin + H₂O → polypeptides → amino acids", "gelatinase (hydrolysis)"]],
      why:"Gelatin is a protein that is <b>solid when cold</b> and <b>melts when warm</b> (it's liquid at 37°C no matter what). So you <b>must chill</b> it before reading. After chilling: still <b>liquid = positive</b> (the gelatin was digested and can't set again). <b>Solid = negative</b>. The uninoculated tube should be solid after chilling, which proves your chill worked.",
      reads:[["tube", {fill:"#f3e6bd", deep:true}, "+", "liquid after chilling"], ["tube", {fill:"#d9c27a", deep:true}, "−", "solid after chilling"]],
@@ -670,7 +671,7 @@ ul.tight li + li{margin-top:4px}
     ["Pink colonies on MacConkey mean:", ["Gram-negative AND lactose fermenter", "Gram-positive", "Gram-negative, no lactose fermentation", "Catalase +"], "It grew (gram −) and made acid from lactose (neutral red turns pink)."],
     ["Your lactose Durham tube is yellow. What should MacConkey show?", ["Pink colonies", "Pale colonies", "No growth", "Green sheen only on MSA"], "Both measure lactose fermentation. They should agree."],
     ["Why must gelatin tubes be chilled before reading?", ["Gelatin is liquid when warm no matter what; only chilled undigested gelatin re-solidifies", "Cold kills the bacteria", "Cold activates gelatinase", "To make the color show"], "Liquid after chilling = positive."],
-    ["Which tests use a needle?", ["Kligler's deep, gelatin deep, and Simmons citrate", "Durham tube and MR-VP", "Starch and casein plates", "Tryptone broth and urea broth"], "Deeps get a straight stab. Simmons citrate gets a zig-zag across the slant, then 2 to 3 stabs into the butt."],
+    ["Which tests MUST use a needle?", ["Kligler's deep, gelatin deep, and Simmons citrate", "Durham tube and MR-VP", "Starch and casein plates", "Tryptone broth and urea broth"], "Deeps get a straight stab. Simmons citrate gets a zig-zag across the slant, then 2 to 3 stabs into the butt."],
     ["Ampicillin chart: R ≤ 13, I 14 to 16, S ≥ 17 mm. Zone = 12 mm. The organism is:", ["Resistant", "Intermediate", "Sensitive", "Can't tell"], "12 is at or below 13: resistant."],
     ["Why are gram-positives usually more sensitive to penicillins?", ["Their peptidoglycan is thick and exposed, with no outer membrane", "They have more ribosomes", "They lack peptidoglycan", "They have an outer membrane"], "Penicillins block peptidoglycan building. The gram − outer membrane keeps them out."],
     ["Which is NOT a cause of antibiotic resistance?", ["Humans becoming resistant to antibiotics", "Overuse of antibiotics", "Horizontal gene transfer", "Mutations"], "Bacteria become resistant, not people."],
