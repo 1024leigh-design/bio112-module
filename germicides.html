@@ -87,6 +87,29 @@ th{font-family:var(--f-mono); font-size:12.5px; text-transform:uppercase; letter
 .rtable td, .rtable th{text-align:center}
 .rtable td:first-child, .rtable th:first-child{text-align:left}
 .G{color:var(--neg); font-weight:800} .NG{color:var(--pos); font-weight:800}
+.rtable td.G .pill, .rtable td.NG .pill{display:inline-block; min-width:40px; padding:3px 8px; border-radius:999px; font-size:14px}
+.rtable td.G .pill{background:#e9d9a8; color:#6b4f12}
+.rtable td.NG .pill{background:#fff; color:#1b7f4e; border:1.5px solid #cfd8e3}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:15px; color:var(--muted); margin-top:10px}
+.legend .pill{display:inline-block; padding:1px 8px; border-radius:999px; margin-right:4px; font-weight:800}
+/* basics + controls visuals */
+.grid2.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){ .grid2.two{grid-template-columns:1fr} }
+.kw{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kw > div{border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; font-size:16px}
+.kw b:first-child{display:block; font-family:var(--f-display); font-size:17px}
+.flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0 12px}
+.flow span{background:var(--arrow-soft); border-radius:999px; padding:6px 12px; font-weight:700; font-size:15px}
+.flow i{font-style:normal; color:var(--muted); font-weight:800}
+.gng{display:flex; gap:18px; flex-wrap:wrap}
+.gng > div{display:flex; align-items:center; gap:10px}
+.gng svg, .ctl svg{width:34px; height:auto; flex:none}
+.ctls{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ctl{display:flex; gap:12px; align-items:flex-start; font-size:16px}
+.ctl h3{font-size:19px}
+.ctl p{margin-top:6px}
+.tag{display:inline-block; font:600 12px var(--f-mono); text-transform:uppercase; letter-spacing:.04em; padding:2px 8px; border-radius:999px}
+.tag.pos{background:var(--pos-soft); color:var(--pos)} .tag.neg{background:var(--neg-soft); color:var(--neg)}
 .rtable td.hl{outline:3px solid var(--arrow); outline-offset:-3px; border-radius:6px}
 /* troubleshoot */
 .tsbtns{display:flex; flex-wrap:wrap; gap:8px}
@@ -147,12 +170,12 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
   <div class="grid2">
     <div class="panel">
       <h3>Key words</h3>
-      <ul class="tight">
-        <li><b>Germicide:</b> a chemical that reduces the number of pathogens on surfaces, in liquids, or on living tissue.</li>
-        <li><b>Disinfectant:</b> a germicide for <b>non-living surfaces</b> (tables, floors, countertops, sinks). In this lab: <b>bleach</b> and <b>Lysol</b>.</li>
-        <li><b>Antiseptic:</b> a germicide safe for <b>living tissue</b> (skin). Hydrogen peroxide and isopropyl alcohol are used this way.</li>
-        <li><b>G / NG:</b> growth (cloudy broth) / no growth (clear broth).</li>
-      </ul>
+      <div class="kw">
+        <div><b>Germicide</b>A chemical that reduces pathogens on surfaces, in liquids, or on living tissue.</div>
+        <div><b>Disinfectant</b>For <b>non-living surfaces</b>. Here: bleach and Lysol.</div>
+        <div><b>Antiseptic</b>Safe for <b>living tissue</b> (skin). Here: hydrogen peroxide and isopropyl alcohol.</div>
+        <div><b>G / NG</b>Growth (cloudy broth) / no growth (clear broth).</div>
+      </div>
     </div>
     <div class="panel">
       <h3>What's being tested</h3>
@@ -165,8 +188,8 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
   </div>
   <div class="panel" style="margin-top:14px">
     <h3>The big idea in one picture</h3>
-    <p>Coat a bead with bacteria → let it dry (like a dirty countertop) → soak it in germicide for 10 min → drop it in fresh broth → incubate.</p>
-    <p><b>Cloudy broth</b> = some bacteria survived the germicide. <b>Clear broth</b> = the germicide killed them all.</p>
+    <div class="flow"><span>🦠 Coat a bead with bacteria</span><i>→</i><span>Let it dry (a dirty countertop)</span><i>→</i><span>🧴 Germicide, 10 min</span><i>→</i><span>Fresh broth</span><i>→</i><span>Incubate</span></div>
+    <div class="gng"><div><svg viewBox="0 0 40 70" aria-hidden="true"><path d="M10,4 L10,52 A10,10 0 0 0 30,52 L30,4" fill="none" stroke="#8b93a3" stroke-width="2.2"/><path d="M11.5,22 L11.5,52 A8.5,8.5 0 0 0 28.5,52 L28.5,22 Z" fill="#e9d9a8"/><g fill="#b99a55" opacity=".55"><circle cx="16" cy="30" r="1.6"/><circle cx="23" cy="36" r="1.4"/><circle cx="18" cy="44" r="1.7"/><circle cx="25" cy="50" r="1.4"/><circle cx="15" cy="54" r="1.3"/><circle cx="22" cy="27" r="1.2"/></g><rect x="8" y="1" width="24" height="5" rx="2" fill="#c8ced8"/></svg><p><b>Cloudy = G</b><br>some bacteria survived</p></div><div><svg viewBox="0 0 40 70" aria-hidden="true"><path d="M10,4 L10,52 A10,10 0 0 0 30,52 L30,4" fill="none" stroke="#8b93a3" stroke-width="2.2"/><path d="M11.5,22 L11.5,52 A8.5,8.5 0 0 0 28.5,52 L28.5,22 Z" fill="#f8f3e2"/><rect x="8" y="1" width="24" height="5" rx="2" fill="#c8ced8"/></svg><p><b>Clear = NG</b><br>the germicide killed them all</p></div></div>
   </div>
 </section>
 
@@ -196,15 +219,10 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
   <div class="panel" style="margin-bottom:14px">
     <p>A <b>positive control</b> is set up so the result SHOULD happen (bacteria grow). A <b>negative control</b> is set up so it should NOT (nothing grows). If a control gives the wrong answer, you can't trust any of the other tubes.</p>
   </div>
-  <div class="panel tablewrap">
-    <table>
-      <thead><tr><th>Tube</th><th>What's in it</th><th>Should be</th><th>What it proves</th></tr></thead>
-      <tbody>
-        <tr><td><b>Sterile water 4</b><br>(positive control)</td><td>Contaminated bead, soaked in sterile water (no germicide)</td><td class="G">Growth</td><td>Bacteria on the bead survive drying and grow when nothing kills them. So if a germicide tube is clear, the <b>germicide</b> did it.</td></tr>
-        <tr><td><b>Sterile water 5</b><br>(negative control)</td><td>Sterile bead, soaked in sterile water</td><td class="NG">No growth</td><td>The beads, water, broth, and your technique were sterile. So any growth came from the culture, not contamination.</td></tr>
-        <tr><td><b>Control broth</b></td><td>One loop of the culture straight into broth</td><td class="G">Growth</td><td>The culture was alive and the broth supports growth.</td></tr>
-      </tbody>
-    </table>
+  <div class="ctls">
+    <div class="panel ctl"><svg viewBox="0 0 40 70" aria-hidden="true"><path d="M10,4 L10,52 A10,10 0 0 0 30,52 L30,4" fill="none" stroke="#8b93a3" stroke-width="2.2"/><path d="M11.5,22 L11.5,52 A8.5,8.5 0 0 0 28.5,52 L28.5,22 Z" fill="#e9d9a8"/><g fill="#b99a55" opacity=".55"><circle cx="16" cy="30" r="1.6"/><circle cx="23" cy="36" r="1.4"/><circle cx="18" cy="44" r="1.7"/><circle cx="25" cy="50" r="1.4"/><circle cx="15" cy="54" r="1.3"/><circle cx="22" cy="27" r="1.2"/></g><rect x="8" y="1" width="24" height="5" rx="2" fill="#c8ced8"/></svg><div><h3>Sterile water 4</h3><span class="tag pos">positive control</span><p><b>In it:</b> dirty bead, sterile water, no germicide.</p><p><b>Should:</b> <span class="G">grow</span></p><p>Proves bacteria survive drying. So a clear germicide tube means the <b>germicide</b> did it.</p></div></div>
+    <div class="panel ctl"><svg viewBox="0 0 40 70" aria-hidden="true"><path d="M10,4 L10,52 A10,10 0 0 0 30,52 L30,4" fill="none" stroke="#8b93a3" stroke-width="2.2"/><path d="M11.5,22 L11.5,52 A8.5,8.5 0 0 0 28.5,52 L28.5,22 Z" fill="#f8f3e2"/><rect x="8" y="1" width="24" height="5" rx="2" fill="#c8ced8"/></svg><div><h3>Sterile water 5</h3><span class="tag neg">negative control</span><p><b>In it:</b> sterile bead, sterile water.</p><p><b>Should:</b> <span class="NG">stay clear</span></p><p>Proves the beads, water, broth, and technique were sterile.</p></div></div>
+    <div class="panel ctl"><svg viewBox="0 0 40 70" aria-hidden="true"><path d="M10,4 L10,52 A10,10 0 0 0 30,52 L30,4" fill="none" stroke="#8b93a3" stroke-width="2.2"/><path d="M11.5,22 L11.5,52 A8.5,8.5 0 0 0 28.5,52 L28.5,22 Z" fill="#e9d9a8"/><g fill="#b99a55" opacity=".55"><circle cx="16" cy="30" r="1.6"/><circle cx="23" cy="36" r="1.4"/><circle cx="18" cy="44" r="1.7"/><circle cx="25" cy="50" r="1.4"/><circle cx="15" cy="54" r="1.3"/><circle cx="22" cy="27" r="1.2"/></g><rect x="8" y="1" width="24" height="5" rx="2" fill="#c8ced8"/></svg><div><h3>Control broth</h3><span class="tag pos">positive control</span><p><b>In it:</b> a loop of culture, straight into broth.</p><p><b>Should:</b> <span class="G">grow</span></p><p>Proves the culture was alive and the broth supports growth.</p></div></div>
   </div>
   <div class="sub">What if a control goes wrong? Tap one.</div>
   <div class="panel">
@@ -222,13 +240,14 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
 <section id="results" aria-labelledby="h-results">
   <div class="sec-title"><h2 id="h-results">Read the results</h2><p>Example class data</p></div>
   <p class="note" style="margin-bottom:14px"><b>Example data for practice.</b> These aren't real class results, but they follow the patterns you'd expect. Use them to practice the handout questions.</p>
-  <div class="panel tablewrap"><table class="rtable" id="rtable"></table></div>
+  <div class="panel tablewrap"><table class="rtable" id="rtable"></table>
+    <div class="legend"><span><span class="pill" style="background:#e9d9a8; color:#6b4f12">G</span> cloudy: bacteria survived</span><span><span class="pill" style="background:#fff; color:#1b7f4e; border:1.5px solid #cfd8e3">NG</span> clear: germicide killed them</span><span>Blue outline = your germicide + organism</span></div></div>
   <div class="sub">How to read it</div>
-  <div class="grid2">
-    <div class="panel"><h3>Most effective</h3><p>Look for the germicide that gives <b>NG at the lowest concentration</b>, for <b>both</b> organisms. A germicide that only works at full strength is less effective than one that works diluted.</p></div>
+  <div class="grid2 two">
+    <div class="panel"><h3>Most effective</h3><p>The germicide that gives <b>NG at the lowest concentration</b>, for <b>both</b> organisms. Working diluted beats only working at full strength.</p></div>
     <div class="panel"><h3>Most resistant organism</h3><p>Count which organism grew in <b>more</b> tubes. Then explain it with cell structure: gram-negatives like <i>E. coli</i> have an <b>outer membrane</b> that can keep some chemicals out.</p></div>
     <div class="panel"><h3>Hydrogen peroxide and catalase</h3><p>Both organisms are <b>catalase +</b>, so they can break down dilute H₂O₂ before it kills them. That's why weak peroxide fails.</p><p class="eq" style="margin-top:8px">2 H₂O₂ → 2 H₂O + O₂</p></div>
-    <div class="panel"><h3>Where's 70% alcohol?</h3><p>The best concentration for skin (<b>70%</b>) isn't in this lab. The top here is 50%. Alcohol needs some water to denature proteins and soak into cells, so 70% works faster and more reliably than weaker mixes.</p></div>
+    <div class="panel"><h3>Where's 70% alcohol?</h3><p>The best for skin is <b>70%</b>, which isn't in this lab (the top here is 50%). Alcohol needs some water to denature proteins and soak into cells.</p></div>
   </div>
   <div class="panel" style="margin-top:14px">
     <h3>Think like a scientist: one limitation</h3>
@@ -274,7 +293,7 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
     const gk = $("selGerm").value, ok = $("selOrg").value;
     const heads = Object.values(GERMS).map(g => `<th colspan="3">${g.nm}</th>`).join("");
     const concs = Object.values(GERMS).map(g => g.conc.map(c => `<th>${c}</th>`).join("")).join("");
-    const row = o => `<tr><td>${ORG[o]}</td>${Object.entries(GERMS).map(([k, g]) => g[o].map(v => `<td class="${v}${k === gk && o === ok ? " hl" : ""}">${v}</td>`).join("")).join("")}</tr>`;
+    const row = o => `<tr><td>${ORG[o]}</td>${Object.entries(GERMS).map(([k, g]) => g[o].map(v => `<td class="${v}${k === gk && o === ok ? " hl" : ""}"><span class="pill">${v}</span></td>`).join("")).join("")}</tr>`;
     $("rtable").innerHTML = `<thead><tr><th rowspan="2">Organism</th>${heads}</tr><tr>${concs}</tr></thead><tbody>${row("se")}${row("ec")}</tbody>`;
   }
 
