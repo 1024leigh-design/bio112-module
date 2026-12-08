@@ -412,6 +412,7 @@ ul.tight li + li{margin-top:4px}
      reads:[["tube", {fill:"#ecdcab", slant:true, bubbles:true, streak:"#c9b98f"}, "+", "bubbles"], ["tube", {fill:"#ecdcab", slant:true, streak:"#c9b98f"}, "−", "no bubbles"]],
      pos:[O.sa, "Instant bubbling. All of our organisms are catalase +."], neg:[O.sp, "No bubbles. This is how you tell <i>Streptococcus</i> (−) from <i>Staphylococcus</i> (+)."],
      fp:["A dirty or rusty loop: iron can break down H₂O₂ and make bubbles"], fn:["Old culture (dead cells)", "Old peroxide that has already broken down", "Reading too late: the bubbling happens right away, then stops once the H₂O₂ is used up"],
+     resp:"A positive is a sign this bacterium <b>CAN</b> do aerobic respiration. A negative is <b>not</b> proof that it can't.",
      ctl:"S. aureus",
      conn:"<b>Cross-reference with your FTM tube.</b> Catalase + fits organisms that grow with oxygen: obligate aerobes and facultative anaerobes. Obligate anaerobes are usually catalase −."},
 
@@ -423,6 +424,7 @@ ul.tight li + li{margin-top:4px}
      reads:[["strip", C.purple, "+", "purple in ≤ 30 s"], ["strip", "#efe7cf", "−", "no change"]],
      pos:[O.pa, "Purple within seconds."], neg:[O.ec, "No color. Enterics (<i>E. coli</i>, <i>Proteus</i>) are oxidase −."],
      fp:["Reading after 30 seconds: the reagent slowly turns purple in air on its own", "A dirty or rusty metal loop (iron can turn the reagent purple)", "Old reagent"], fn:["Old culture", "Too little growth on the paper"],
+     resp:"A positive shows this bacterium <b>CAN</b> use O₂ as its final electron acceptor. A negative is <b>not</b> proof that it can't: <i>E. coli</i> is oxidase − and still does aerobic respiration, using a different oxidase.",
      ctl:"P. aeruginosa",
      conn:"Oxidase + means it uses O₂ as its final electron acceptor. <i>P. aeruginosa</i> (oxidase +) grows at the top of FTM."},
 
@@ -434,6 +436,7 @@ ul.tight li + li{margin-top:4px}
      reads:[["tube", {fill:C.red}, "+", "red after A + B"], ["tube", {fill:"#f3ecd2"}, "+", "no color, even after zinc"], ["tube", {fill:C.red}, "−", "red only after zinc"]],
      pos:[O.ec + " and " + O.pa, "<i>E. coli</i>: red after A + B (stops at nitrite). <i>P. aeruginosa</i>: no color even after zinc (all the way to N₂ gas)."], neg:[O.ml, "No color after A + B, then red after zinc."],
      fp:["Too much zinc: it can reduce nitrite past the point the reagents detect, so a negative tube stays colorless and looks positive"], fn:["Calling 'no color after A + B' negative without adding zinc", "Reading too early"],
+     resp:"A positive shows this bacterium <b>CAN</b> do anaerobic respiration with nitrate. A negative is <b>not</b> proof that it can't do anaerobic respiration: it may use a different final electron acceptor.",
      ctl:"E. coli",
      conn:"Nitrate + means it can make energy <b>without O₂</b> (anaerobic respiration). Most nitrate + organisms are facultative anaerobes that grow throughout FTM, like <i>E. coli</i>. Watch out: <i>P. aeruginosa</i> is nitrate + but still grows at the <b>top</b> of FTM, because FTM has no nitrate for it to breathe."},
 
@@ -444,7 +447,7 @@ ul.tight li + li{margin-top:4px}
      why:"Ammonia is a base. As it builds up, the pH climbs above 8.1 and phenol red turns <b>hot pink</b>. No urease = no ammonia, so the broth stays <b>yellow</b> (pH 6.8 or below). <br><br>Why have urease? The ammonia neutralizes acid, which helps bacteria survive in acidic places (like <i>Helicobacter</i> in the stomach), and it gives the cell a nitrogen source.",
      reads:[["tube", {fill:C.magenta}, "+", "hot pink"], ["tube", {fill:"#f2c43c"}, "−", "yellow"]],
      pos:[O.pm, "Bright pink fast (often within hours). <i>Proteus</i> is famous for strong urease."], neg:[O.ec, "Stays yellow."],
-     fp:["Reading days late: breaking down peptones also releases some ammonia and can slowly pink the tube"], fn:["Reading too early for a weak urease producer"],
+     fp:[], fn:["Reading too early for a weak urease producer"],
      ctl:"P. mirabilis",
      extra:"The <b>hallmark test</b> for identifying <i>Proteus</i> and <i>Helicobacter</i>.",
      conn:"Same indicator as the Durham tubes, opposite direction: Durham goes <b>down</b> (acid, yellow), urease goes <b>up</b> (alkaline, pink)."},
@@ -456,18 +459,18 @@ ul.tight li + li{margin-top:4px}
      why:"Kovac's reagent doesn't mix with water, so it floats on top as a layer. Indole moves up into that layer and reacts, making a <b>red ring</b>. No indole = the layer stays <b>yellow</b>.",
      reads:[["tube", {fill:C.broth, ring:"#c0392b"}, "+", "red ring"], ["tube", {fill:C.broth, ring:C.yel}, "−", "yellow ring"]],
      pos:[O.ec, "Red ring."], neg:[O.pm, "Yellow ring. (<i>P. vulgaris</i> is indole +, which is how you tell the two <i>Proteus</i> apart.)"],
-     fp:["Calling a pink-tinged or orange layer red: only a clear red ring counts"], fn:["Reading too early", "Using a medium without enough tryptophan", "Old Kovac's reagent"],
+     fp:[], fn:[],
      ctl:"E. coli",
      conn:"Indole is part of the classic <b>IMViC</b> set (Indole, MR, VP, Citrate). <i>E. coli</i> = + + − −."},
 
     {id:"citrate", ind:"btb", nm:"Citrate utilization (Simmons citrate)", q:"Can it live on citrate as its only carbon source?",
      ask:"Can this organism use <b>sodium citrate as its only carbon source</b>?",
      facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "<b>Needle only</b>: 1 to 2 needles of bacteria. <b>Zig-zag</b> across the slant surface, then <b>stab</b> the butt 2 to 3 times."], ["Indicator", "Bromothymol blue: green when neutral, blue when alkaline. (You don't need to know this indicator for the practicum.)"], ["Read", "24 to 48 hours (some need longer)"]],
-     eqs:[["citrate → oxaloacetate + acetate", "citrate lyase (after citrate permease brings it in)"], ["oxaloacetate → pyruvate + CO₂", ""], ["CO₂ + Na⁺ + H₂O → sodium carbonate (alkaline)", "raises the pH"], ["NH₄⁺ → NH₃", "using the ammonium salts also raises the pH"]],
+     eqs:[],
      why:"An organism with <b>citrate permease</b> can bring citrate in and live on it. Using citrate and the ammonium salts makes <b>alkaline</b> products, so the pH rises above 7.6 and bromothymol blue turns <b>Prussian blue</b>. No permease = no food = no growth, and the slant stays <b>green</b>. Growth on the slant counts as positive even before it turns fully blue.",
      reads:[["tube", {fill:C.blue, slant:true, streak:"#9fb6e8"}, "+", "blue + growth"], ["tube", {fill:C.green, slant:true}, "−", "green, no growth"]],
      pos:[O.ea, "Blue, growth on the slant. (" + "<i>P. aeruginosa</i> is also citrate +.)"], neg:[O.ec, "Stays green."],
-     fp:["Heavy inoculum, or carrying over broth: the extra nutrients let cells grow without using citrate"], fn:["Reading too early (some organisms take several days)"],
+     fp:[], fn:["Not enough bacteria growing", "Reading too early (some organisms take several days)"],
      ctl:"E. aerogenes",
      conn:"The only <b>blue</b> indicator on Superbowl day. Blue = alkaline."},
 
@@ -485,11 +488,11 @@ ul.tight li + li{margin-top:4px}
     {id:"casein", nm:"Casein hydrolysis", q:"Does it secrete a protease that digests milk protein?",
      ask:"Does this organism secrete <b>caseinase</b> (a protease) to break down <b>casein</b>, the main protein in milk?",
      facts:[["Medium", "Skim milk agar plate (white and cloudy)"], ["Inoculate", "1 loop of bacteria, streaked in a line on the plate"], ["Reagent", "None"], ["The white color", "Casein, the milk protein, suspended in the agar"]],
-     eqs:[["casein + H₂O → soluble peptides + amino acids", "caseinase, a protease (hydrolysis)"]],
+     eqs:[],
      why:"The agar is white because of the undigested <b>casein</b> (milk protein) suspended in it. If the organism secretes caseinase, it digests the casein around the growth into small, soluble peptides and amino acids, leaving a <b>clear zone</b>. No reagent needed.",
      reads:[["plate", {agar:"#f7f5ee", clear:"#e6e2d0", col:"#c9b98f"}, "+", "clear zone"], ["plate", {agar:"#f7f5ee", col:"#c9b98f"}, "−", "white right up to growth"]],
      pos:[O.bs, "Clear zone around the streak. (" + "<i>P. aeruginosa</i> is also +.)"], neg:[O.ec, "Agar stays white up to the growth."],
-     fp:["Mistaking thin agar or the plate edge for a clear zone"], fn:["Too short an incubation"],
+     fp:[], fn:["Too short an incubation"],
      ctl:"B. subtilis",
      conn:"Casein is a <b>protein</b>, starch is a <b>carbohydrate</b>. Different macromolecule, same exoenzyme idea."},
 
@@ -535,7 +538,8 @@ ul.tight li + li{margin-top:4px}
      why:"Each organism grows where the oxygen level suits it, so the <b>location</b> of the growth is the result.",
      reads:[["tube", {fill:"#efe3c0", pinktop:true, zone:"top"}, "Obligate aerobe", "top only"], ["tube", {fill:"#efe3c0", pinktop:true, zone:"all"}, "Facultative anaerobe", "throughout, heaviest at top"], ["tube", {fill:"#efe3c0", pinktop:true, zone:"bottom"}, "Obligate anaerobe", "bottom only"], ["tube", {fill:"#efe3c0", pinktop:true, zone:"below"}, "Microaerophile", "just below the top"], ["tube", {fill:"#efe3c0", pinktop:true, zone:"even"}, "Aerotolerant", "evenly throughout"]],
      exlist:[["Obligate aerobe", O.pa + " (also " + O.ml + ")"], ["Facultative anaerobe", O.ec + ", " + O.sa + ", " + O.pm], ["Obligate anaerobe", O.cs], ["Aerotolerant", O.sp]],
-     fp:["Shaking or tipping the tube after incubation mixes the cells into the wrong zone", "Contamination"], fn:["Swirling while inoculating adds O₂, so anaerobes can't grow", "Using medium that was already oxidized (too much pink) without reheating"],
+     fxl:["Falsely looks like an obligate aerobe (top only) if…", "Falsely looks like a facultative anaerobe (throughout) if…"],
+     fp:["You didn't inoculate deep enough, so the cells only got into the oxygen layer at the top"], fn:["Stabbing or swirling carried oxygen down with you, so an aerobe could grow lower than it really should", "Shaking or tipping the tube after incubation spread the cells through the whole tube"],
      conn:"<b>Catalase and oxidase</b> + fit organisms at the top. <b>Nitrate +</b> fits organisms that can grow lower down without O₂. Obligate anaerobes are usually catalase −."},
 
     {id:"gel", nm:"Gelatinase", q:"Can it liquefy gelatin?",
@@ -677,7 +681,7 @@ ul.tight li + li{margin-top:4px}
   const readHTML = r => `<div class="read">${r[0] === "strip" ? strip(r[1]) : pic[r[0]](r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`;
   function card(t){
     let h = `<details class="test" id="t-${t.id}"><summary><div class="sumtxt"><div class="nm">${t.nm}</div><div class="q">${t.q}</div></div><span class="chev" aria-hidden="true">›</span></summary><div class="body">`;
-    h += `<div class="block"><h4>The question it answers</h4><p class="ask">${t.ask}</p></div>`;
+    h += `<div class="block"><h4>The question it answers</h4><p class="ask">${t.ask}</p>${t.resp ? `<p class="note" style="margin-top:8px">🔎 ${t.resp}</p>` : ""}</div>`;
     if (t.facts) h += `<dl class="facts">${t.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
     if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqnote ? "The reaction" : "The reaction (practice drawing it)"}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n]) => `<div class="eq"><span class="e">${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
     h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
@@ -687,7 +691,7 @@ ul.tight li + li{margin-top:4px}
     if (t.pos) h += `<div class="block"><h4>Examples</h4><div class="ex"><div class="exb p"><span class="lab">Positive: ${t.pos[0]}</span>${t.pos[1]}${t.ctl ? `<span style="display:block; margin-top:6px; font-size:14.5px"><b>Class positive control:</b> <i>${t.ctl}</i></span>` : ""}</div><div class="exb n"><span class="lab">Negative: ${t.neg[0]}</span>${t.neg[1]}</div></div>${t.extra ? `<p style="margin-top:8px; font-size:16px">${t.extra}</p>` : ""}</div>`;
     if (t.exlist) h += `<div class="block"><h4>Examples</h4><div class="tablewrap"><table><tbody>${t.exlist.map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
     if (t.list) h += `<div class="block"><div class="tablewrap"><table><tbody>${t.list.map(([a, b]) => `<tr><td style="min-width:140px"><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
-    if ((t.fp && t.fp.length) || (t.fn && t.fn.length)) h += `<div class="fx">${t.fp && t.fp.length ? `<div><b>False positive if…</b><ul>${t.fp.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}${t.fn && t.fn.length ? `<div><b>False negative if…</b><ul>${t.fn.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>`;
+    if ((t.fp && t.fp.length) || (t.fn && t.fn.length)) h += `<div class="fx">${t.fp && t.fp.length ? `<div><b>${t.fxl ? t.fxl[0] : "False positive if…"}</b><ul>${t.fp.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}${t.fn && t.fn.length ? `<div><b>${t.fxl ? t.fxl[1] : "False negative if…"}</b><ul>${t.fn.map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}</div>`;
     if (t.conn) h += `<p class="conn"><b>Connects to:</b> ${t.conn}</p>`;
     return h + `</div></details>`;
   }
