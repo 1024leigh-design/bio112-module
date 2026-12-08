@@ -331,12 +331,13 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
     const narrow = $("bench").parentNode.clientWidth < 640;
     if (!narrow) return {W:920, H:590, fs:1, lab2:17,
       cult:[95, 30], beads:[265, 30], dry:[435, 30], san:[605, 30], alc:[775, 30],
-      dishY:285, dishX:[140, 300, 460, 620, 780], dishR:42,
+      dishes:[[140, 285], [268, 285], [396, 285], [524, 285], [652, 285]], dishR:42,
       broths:[[140, 385], [268, 385], [396, 385], [524, 385], [652, 385], [780, 385]]};
-    return {W:600, H:1050, fs:1.45, lab2:24,
+    /* phone: each plate sits right above the tube its bead goes into */
+    return {W:600, H:1200, fs:1.45, lab2:24,
       cult:[100, 24], beads:[300, 24], dry:[490, 24], san:[180, 250], alc:[420, 250],
-      dishY:540, dishX:[64, 182, 300, 418, 536], dishR:46,
-      broths:[[100, 690], [300, 690], [500, 690], [100, 880], [300, 880], [500, 880]]};
+      dishes:[[100, 520], [300, 520], [500, 520], [100, 880], [300, 880]], dishR:46,
+      broths:[[100, 640], [300, 640], [500, 640], [100, 990], [300, 990], [500, 990]]};
   }
   function drawBench(){
     const s = H.s, gk = $("selGerm").value, ok = $("selOrg").value, G = GERMS[gk], res = G[ok], L = layout();
@@ -346,19 +347,17 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
     const labY = y => y + 160, box = ([x, y], on) => hl(x - 78, y - 14, x + 78, y + 160 + L.lab2 + 10, on);
     /* culture tube */
     { const [x, y] = L.cult;
-      o += tubeSVG(x, y + 14, 112, s < 6 ? "#e2d19c" : null, {beads:(s >= 4 && s < 7) ? [1, 1, 1, 1] : [], cap:"#5a6376"});
+      o += tubeSVG(x, y + 14, 112, s < 6 ? "#e2d19c" : null, {cap:"#5a6376"});
       o += label(x, labY(y), "Culture") + label(x, labY(y) + L.lab2, ok === "ec" ? "<tspan font-style=\"italic\">E. coli</tspan>" : "<tspan font-style=\"italic\">S. epidermidis</tspan>", {fs:12});
       o += box(L.cult, s >= 3 && s <= 6); }
     /* sterile beads: all 7 on the bench from the start; 4 go into the culture, 1 goes to dish 5 */
     { const [x, y] = L.beads, n = s < 4 ? 7 : s < 8 ? 3 : 2;
       o += beaker(x, y + 46, 76, 84, null, 0);
-      for (let i = 0; i < n; i++) o += bead(x - 24 + (i % 4) * 16, y + 118 - Math.floor(i / 4) * 14, false);
       o += label(x, labY(y), "Sterile beads") + label(x, labY(y) + L.lab2, `${n} left`, {fs:12});
       o += box(L.beads, s === 0 || s === 4 || s === 8); }
     /* drying dish with filter paper */
     { const [x, y] = L.dry;
       o += `<ellipse cx="${x}" cy="${y + 92}" rx="62" ry="28" fill="#f2f5f9" stroke="#b9c2cf" stroke-width="2"/><ellipse cx="${x}" cy="${y + 92}" rx="52" ry="21" fill="#fbfaf2" stroke="#e3dcc0"/>`;
-      if (s === 7) [0, 1, 2, 3].forEach(i => { o += bead(x - 24 + i * 16, y + 92, true); });
       o += label(x, labY(y), "Drying dish") + label(x, labY(y) + L.lab2, "(filter paper)", {fs:12});
       o += box(L.dry, s === 7); }
     /* Sanisol */
@@ -373,31 +372,87 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
       o += label(x, labY(y), "Alcohol") + label(x, labY(y) + L.lab2, "+ forceps", {fs:12});
       o += box(L.alc, s === 4 || s === 7 || s === 10); }
     /* petri dishes */
-    const dLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5"], r = L.dishR, dy = L.dishY;
-    L.dishX.forEach((x, i) => {
-      o += dish(x, dy, r, s < 7 ? null : (i < 3 ? G.tint : "#e4f1fa"), (s >= 8 && s < 10) ? [i < 4] : []);
+    const dLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5"], r = L.dishR;
+    /* group items that share a row, so highlights hug each row */
+    const rows = pts => { const m = new Map(); pts.forEach(([x, y]) => { if (!m.has(y)) m.set(y, []); m.get(y).push(x); }); return [...m].map(([y, xs]) => ({y, x1:Math.min(...xs), x2:Math.max(...xs)})); };
+    L.dishes.forEach(([x, dy], i) => {
+      o += dish(x, dy, r, s < 7 ? null : (i < 3 ? G.tint : "#e4f1fa"), []);
       if (s >= 2) o += label(x, dy + r * .42 + 24 * FS, dLab[i], {fs:12.5});
     });
-    const dTop = dy - r * .42 - 16, dBot = dy + r * .42 + 34 * FS;
-    o += hl(L.dishX[0] - r - 12, dTop, L.dishX[4] + r + 12, dBot, s === 2 || s === 7 || s === 8 || s === 9);
-    if (s === 9) o += label(L.W / 2, dTop - 10, "10 min contact time ⏱", {fs:14});
+    const dRows = rows(L.dishes), dTop0 = dRows[0].y - r * .42 - 16;
+    dRows.forEach(R => o += hl(R.x1 - r - 12, R.y - r * .42 - 16, R.x2 + r + 12, R.y + r * .42 + 34 * FS, s === 2 || s === 7 || s === 8 || s === 9));
+    if (s === 9) o += label(L.W / 2, dTop0 - 10, "10 min contact time ⏱", {fs:14});
     /* broths */
     const bLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5", "Control"], final = s >= 12;
     const grows = [res[0] === "G", res[1] === "G", res[2] === "G", true, false, true];
     L.broths.forEach(([x, t], i) => {
-      o += tubeSVG(x, t, 120, "#f6efd6", {turbid:final && grows[i], beads:(s >= 10 && i < 5) ? [i < 4] : [], cap:"#c8ced8"});
+      o += tubeSVG(x, t, 120, "#f6efd6", {turbid:final && grows[i], cap:"#c8ced8"});
       if (s >= 1) o += label(x, t + 142, bLab[i], {fs:12.5});
       if (i === 5 && s >= 3 && !final) o += `<circle cx="${x}" cy="${t + 70}" r="3" fill="#8a6d1a"/>`;
       if (final) o += label(x, t + 142 + L.lab2, grows[i] ? "G (cloudy)" : "NG (clear)", {fs:13});
     });
-    const bx = L.broths.map(b => b[0]), bt = L.broths.map(b => b[1]);
-    const bx1 = Math.min(...bx) - 70, bx2 = Math.max(...bx) + 70, by1 = Math.min(...bt) - 20, by2 = Math.max(...bt) + 150 + L.lab2 * 1.6;
-    o += hl(bx1, by1, bx2, by2, s === 1 || s === 10 || s === 12);
+    const bRows = rows(L.broths);
+    bRows.forEach((R, j) => {
+      const x1 = R.x1 - 70, x2 = R.x2 + 70, y1 = R.y - 20, y2 = R.y + 150 + L.lab2 * 1.6;
+      o += hl(x1, y1, x2, y2, s === 1 || s === 10 || s === 12);
+      if (s === 11) o += `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="14" fill="#ffb84d" opacity=".14"/>` + (j === 0 ? label(L.W / 2, y1 - 8, "37°C incubator · 48 hours", {fs:15}) : "");
+    });
     { const [x, t] = L.broths[5]; o += hl(x - 60, t - 20, x + 60, t + 152, s === 3); }
-    if (s === 11) o += `<rect x="${bx1}" y="${by1}" width="${bx2 - bx1}" height="${by2 - by1}" rx="14" fill="#ffb84d" opacity=".14"/>` + label(L.W / 2, by1 - 8, "37°C incubator · 48 hours", {fs:15});
-    $("bench").innerHTML = o;
+    $("bench").innerHTML = o + `<g id="beadLayer"></g>`;
+    placeBeads(L);
   }
-  let rsz; addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(drawBench, 150); });
+  let rsz; addEventListener("resize", () => { clearTimeout(rsz); H.animate = false; rsz = setTimeout(drawBench, 150); });
+
+  /* ---------- beads: where each of the 7 beads sits at each step, and moving them between spots ---------- */
+  /* beads 0 to 3 get coated with bacteria; bead 4 is the sterile bead for dish 5; beads 5 and 6 stay in the beaker */
+  function beadSpots(s, L){
+    const [bx, by] = L.beads, [cx, cy] = L.cult, [dx, dyy] = L.dry;
+    const inBeaker = k => ({x:bx - 24 + (k % 4) * 16, y:by + 118 - Math.floor(k / 4) * 14});
+    const inCulture = k => ({x:cx + (k % 2 ? 6 : -6), y:cy + 126 - 12 - Math.floor(k / 2) * 11});
+    const onDrying = k => ({x:dx - 24 + k * 16, y:dyy + 92});
+    const inDish = k => ({x:L.dishes[k][0], y:L.dishes[k][1]});
+    const inBroth = k => ({x:L.broths[k][0], y:L.broths[k][1] + 108});
+    return [0, 1, 2, 3, 4, 5, 6].map(k => {
+      let p;
+      if (k < 4) p = s < 4 ? inBeaker(k) : s < 7 ? inCulture(k) : s === 7 ? onDrying(k) : s < 10 ? inDish(k) : inBroth(k);
+      else if (k === 4) p = s < 8 ? inBeaker(k) : s < 10 ? inDish(4) : inBroth(4);
+      else p = inBeaker(k);
+      return {x:p.x, y:p.y, dirty:k < 4 && s >= 5};
+    });
+  }
+  const forceps = (x, y) => `<path d="M${f(x - 9)},${f(y - 46)} L${f(x - 4)},${f(y - 6)} M${f(x + 9)},${f(y - 46)} L${f(x + 4)},${f(y - 6)}" stroke="#4a5263" stroke-width="3" stroke-linecap="round"/>`;
+  let cur = null, raf = null;
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  function paintBeads(list, holding){
+    const g = $("beadLayer"); if (!g) return;
+    g.innerHTML = list.map(b => bead(b.x, b.y, b.dirty)).join("") + (holding || []).map(b => forceps(b.x, b.y)).join("");
+  }
+  function placeBeads(L){
+    const to = beadSpots(H.s, L);
+    if (raf) cancelAnimationFrame(raf);
+    if (!H.animate || !cur || still.matches){ cur = to; paintBeads(to); return; }
+    const from = cur.map(b => ({...b}));
+    /* move one bead at a time, like picking each up with forceps */
+    const movers = to.map((b, i) => Math.hypot(b.x - from[i].x, b.y - from[i].y) > 1 ? i : -1).filter(i => i >= 0);
+    if (!movers.length){ cur = to; paintBeads(to); return; }
+    const DUR = 700, GAP = 280, t0 = performance.now();
+    const frame = now => {
+      const el = now - t0, holding = [];
+      cur = to.map((b, i) => {
+        const j = movers.indexOf(i);
+        if (j < 0) return b;
+        const k = Math.max(0, Math.min(1, (el - j * GAP) / DUR));
+        if (k <= 0) return {...from[i], dirty:b.dirty};
+        const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, lift = 50 + Math.hypot(b.x - from[i].x, b.y - from[i].y) * .12;
+        const p = {x:from[i].x + (b.x - from[i].x) * e, y:from[i].y + (b.y - from[i].y) * e - Math.sin(Math.PI * e) * lift, dirty:b.dirty};
+        if (k < 1) holding.push(p);
+        return p;
+      });
+      paintBeads(cur, holding);
+      if (el < (movers.length - 1) * GAP + DUR) raf = requestAnimationFrame(frame); else { raf = null; cur = to; paintBeads(to); }
+    };
+    raf = requestAnimationFrame(frame);
+  }
   function stepText(){
     const s = H.s, st = STEPS[s];
     $("stepNum").textContent = s === 0 ? "Get ready" : s === STEPS.length - 1 ? "Results" : `Step ${s} of ${STEPS.length - 2}`;
@@ -416,10 +471,10 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
     $("nextBtn").disabled = s === STEPS.length - 1;
     $("dots").innerHTML = STEPS.map((_, i) => `<button type="button" class="dot${i === s ? " on" : i < s ? " done" : ""}" data-s="${i}" aria-label="Step ${i}"></button>`).join("");
   }
-  function go(s){ H.s = Math.max(0, Math.min(STEPS.length - 1, s)); drawBench(); stepText(); }
-  $("prevBtn").addEventListener("click", () => go(H.s - 1));
-  $("nextBtn").addEventListener("click", () => go(H.s + 1));
-  $("dots").addEventListener("click", e => { const b = e.target.closest(".dot"); if (b) go(+b.dataset.s); });
+  function go(s, animate){ H.s = Math.max(0, Math.min(STEPS.length - 1, s)); H.animate = !!animate; drawBench(); stepText(); }
+  $("prevBtn").addEventListener("click", () => go(H.s - 1, true));
+  $("nextBtn").addEventListener("click", () => go(H.s + 1, true));
+  $("dots").addEventListener("click", e => { const b = e.target.closest(".dot"); if (b) go(+b.dataset.s, true); });
   $("selGerm").addEventListener("change", () => { go(H.s); renderResults(); });
   $("selOrg").addEventListener("change", () => { go(H.s); renderResults(); });
 
