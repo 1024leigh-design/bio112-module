@@ -66,7 +66,7 @@ th{font-family:var(--f-mono); font-size:12.5px; text-transform:uppercase; letter
 .pick select{font:inherit; font-size:17px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
 .benchwrap{background:#f7f8fb; border:1.5px solid var(--line); border-radius:var(--r); overflow-x:auto}
 @media (prefers-color-scheme: dark){ .benchwrap{background:#e9edf3} }
-#bench{display:block; width:100%; min-width:720px; height:auto}
+#bench{display:block; width:100%; height:auto}
 .stepbox{margin-top:14px; display:grid; gap:12px; grid-template-columns:1fr}
 .stephead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .stepnum{font:600 13px var(--f-mono); text-transform:uppercase; letter-spacing:.06em; color:var(--arrow)}
@@ -177,7 +177,7 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
     <label>Your germicide <select id="selGerm"></select></label>
     <label>Your organism <select id="selOrg"><option value="ec">E. coli</option><option value="se">S. epidermidis</option></select></label>
   </div>
-  <div class="benchwrap"><svg id="bench" viewBox="0 0 920 450" role="img" aria-label="Lab bench: culture tube, Sanisol beaker, drying dish, five petri dishes, and six broth tubes"></svg></div>
+  <div class="benchwrap"><svg id="bench" viewBox="0 0 920 590" role="img" aria-label="Lab bench: culture tube, sterile beads, drying dish, Sanisol, alcohol and forceps, five petri dishes, and six broth tubes"></svg></div>
   <div class="stepbox">
     <div class="stephead"><span class="stepnum" id="stepNum"></span><span class="steptitle" id="stepTitle"></span></div>
     <p class="stepdo" id="stepDo"></p>
@@ -284,7 +284,7 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
     {t:"Label the 6 broths", d:"Label them with your group name and: Dilution 1, Dilution 2, Dilution 3, Sterile water 4, Sterile water 5, and Control.", w:"Each bead ends up in its own broth. Labels keep track of which treatment each bead got."},
     {t:"Label the 5 petri dishes", d:"Label them: Dilution 1, Dilution 2, Dilution 3, Sterile water 4, Sterile water 5.", w:"Dishes 1 to 3 will hold your three germicide concentrations (lowest to highest). Dishes 4 and 5 hold sterile water: these are your controls."},
     {t:"Make the control broth", d:"With a sterile loop, transfer one loop of bacteria from the culture into the broth labeled Control. Set it aside.", w:"This tube should grow. It proves the culture was alive and that the broth supports growth."},
-    {t:"Add beads to the culture", d:"With alcohol-flamed forceps, add 4 sterile beads to your culture tube. Keep one sterile bead aside for later.", w:"Flaming the forceps with alcohol sterilizes them. The 4 beads will get coated with bacteria. The extra sterile bead becomes your negative control."},
+    {t:"Add beads to the culture", d:"With alcohol-flamed forceps, add 4 sterile beads to your culture tube. Leave the rest in the beaker: you'll use one of them later.", w:"Flaming the forceps with alcohol sterilizes them. The 4 beads will get coated with bacteria. The extra sterile bead becomes your negative control."},
     {t:"Incubate 10 minutes", d:"Let the beads sit in the culture for 10 minutes.", w:"This gives the bacteria time to stick to the bead surface."},
     {t:"Decant the culture", d:"Pour the liquid culture off into the Sanisol beaker, leaving the beads in the tube.", w:"Sanisol is a disinfectant, so the leftover live culture is killed before disposal."},
     {t:"Dry the beads, add germicides", d:"With alcohol-flamed forceps, move the 4 coated beads onto the filter paper in the glass petri dish to dry for 10 minutes. While they dry, add your three germicide concentrations to dishes 1, 2, and 3, and sterile water to dishes 4 and 5.", w:"Drying makes the bead act like a real contaminated surface (a dried-on spill on a countertop). It also keeps extra culture broth from diluting the germicide."},
@@ -299,8 +299,9 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
   /* ---------- bench drawing ---------- */
   const f = n => Math.round(n * 10) / 10;
   const bead = (x, y, dirty) => `<circle cx="${f(x)}" cy="${f(y)}" r="6" fill="${dirty ? "#d9c27a" : "#f4f7fb"}" stroke="#6d7686" stroke-width="1.4"/>` + (dirty ? `<circle cx="${f(x - 2)}" cy="${f(y - 1)}" r="1.2" fill="#8a6d1a"/><circle cx="${f(x + 2)}" cy="${f(y + 2)}" r="1.2" fill="#8a6d1a"/>` : "");
-  const label = (x, y, t, o) => `<text x="${f(x)}" y="${f(y)}" font-size="${(o && o.fs) || 13}" font-weight="700" fill="#343b4a" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${t}</text>`;
-  const hl = (x, y, w, h, on) => on ? `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="12" fill="none" stroke="#1683cc" stroke-width="3" stroke-dasharray="7 5"/>` : "";
+  let FS = 1;
+  const label = (x, y, t, o) => `<text x="${f(x)}" y="${f(y)}" font-size="${f(((o && o.fs) || 13) * FS)}" font-weight="700" fill="#343b4a" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${t}</text>`;
+  const hl = (x1, y1, x2, y2, on) => on ? `<rect x="${f(x1)}" y="${f(y1)}" width="${f(x2 - x1)}" height="${f(y2 - y1)}" rx="12" fill="none" stroke="#1683cc" stroke-width="3" stroke-dasharray="7 5"/>` : "";
   function tubeSVG(cx, top, h, fill, o){
     o = o || {};
     const w = 34, l = cx - w / 2, r = cx + w / 2, b = top + h, id = "tc" + Math.random().toString(36).slice(2, 7);
@@ -313,63 +314,90 @@ textarea{width:100%; font:inherit; font-size:16px; padding:10px; border-radius:1
     if (o.cap) s += `<rect x="${l - 3}" y="${top - 10}" width="${w + 6}" height="12" rx="3" fill="${o.cap}"/>`;
     return s;
   }
-  function dish(cx, cy, r, fill, beads, lab){
-    let s = `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r * .42}" fill="#f2f5f9" stroke="#b9c2cf" stroke-width="2"/>`;
-    if (fill) s += `<ellipse cx="${cx}" cy="${cy}" rx="${r - 6}" ry="${(r - 6) * .42}" fill="${fill}"/>`;
+  function beaker(cx, top, w, h, liquid, level){
+    const l = cx - w / 2, r = cx + w / 2, b = top + h;
+    let s = "";
+    if (liquid) s += `<rect x="${l + 2}" y="${f(b - h * level)}" width="${w - 4}" height="${f(h * level - 2)}" rx="6" fill="${liquid}"/>`;
+    return s + `<path d="M${l},${top} L${l},${b - 10} Q${l},${b} ${l + 10},${b} L${r - 10},${b} Q${r},${b} ${r},${b - 10} L${r},${top}" fill="none" stroke="#8b93a3" stroke-width="2.4"/>`;
+  }
+  function dish(cx, cy, r, fill, beads){
+    let s = `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${f(r * .42)}" fill="#f2f5f9" stroke="#b9c2cf" stroke-width="2"/>`;
+    if (fill) s += `<ellipse cx="${cx}" cy="${cy}" rx="${r - 6}" ry="${f((r - 6) * .42)}" fill="${fill}"/>`;
     (beads || []).forEach((bd, i) => { s += bead(cx - (beads.length - 1) * 8 + i * 16, cy, bd); });
-    if (lab) s += label(cx, cy + r * .42 + 20, lab, {fs:12.5});
     return s;
   }
+  /* two layouts: wide for computers, stacked for phones. Every item is placed by its center x and top y. */
+  function layout(){
+    const narrow = $("bench").parentNode.clientWidth < 640;
+    if (!narrow) return {W:920, H:590, fs:1, lab2:17,
+      cult:[95, 30], beads:[265, 30], dry:[435, 30], san:[605, 30], alc:[775, 30],
+      dishY:285, dishX:[140, 300, 460, 620, 780], dishR:42,
+      broths:[[140, 385], [268, 385], [396, 385], [524, 385], [652, 385], [780, 385]]};
+    return {W:600, H:1050, fs:1.45, lab2:24,
+      cult:[100, 24], beads:[300, 24], dry:[490, 24], san:[180, 250], alc:[420, 250],
+      dishY:540, dishX:[64, 182, 300, 418, 536], dishR:46,
+      broths:[[100, 690], [300, 690], [500, 690], [100, 880], [300, 880], [500, 880]]};
+  }
   function drawBench(){
-    const s = H.s, gk = $("selGerm").value, ok = $("selOrg").value, G = GERMS[gk], res = G[ok];
-    let o = `<rect x="0" y="0" width="920" height="450" fill="#f7f8fb"/>`;
-    /* top row: culture tube, sanisol, drying dish, alcohol + forceps */
-    const cultureFill = s < 6 ? "#e2d19c" : null;
-    const cultBeads = (s >= 4 && s < 7) ? [1, 1, 1, 1] : [];
-    o += tubeSVG(70, 40, 110, cultureFill, {turbid:false, beads:cultBeads, cap:"#5a6376"}) + label(70, 178, "Culture");
-    o += label(70, 194, ok === "ec" ? "E. coli" : "S. epidermidis", {fs:12});
-    o += hl(40, 22, 60, 182, s === 3 || s === 4 || s === 5 || s === 6);
-    /* sanisol beaker */
-    o += `<path d="M150,70 L150,150 Q150,160 160,160 L220,160 Q230,160 230,150 L230,70" fill="none" stroke="#8b93a3" stroke-width="2.4"/>`;
-    o += `<rect x="152" y="${s >= 6 ? 100 : 118}" width="76" height="${s >= 6 ? 58 : 40}" fill="${s >= 6 ? "#c9d9a8" : "#dfe9c7"}" opacity=".9"/>`;
-    o += label(190, 178, "Sanisol");
-    o += hl(140, 60, 100, 128, s === 6);
-    /* glass dish with filter paper */
-    o += `<ellipse cx="330" cy="115" rx="62" ry="28" fill="#f2f5f9" stroke="#b9c2cf" stroke-width="2"/><ellipse cx="330" cy="115" rx="52" ry="21" fill="#fbfaf2" stroke="#e3dcc0"/>`;
-    if (s === 7) [0, 1, 2, 3].forEach(i => { o += bead(306 + i * 16, 115, true); });
-    o += label(330, 162, "Drying dish");
-    o += label(330, 178, "(filter paper)", {fs:12});
-    o += hl(262, 78, 136, 108, s === 7);
-    /* spare sterile bead + forceps/alcohol */
-    o += `<path d="M440,80 L440,150 Q440,158 448,158 L492,158 Q500,158 500,150 L500,80" fill="none" stroke="#8b93a3" stroke-width="2.2"/><rect x="442" y="112" width="56" height="44" fill="#eef3f8"/>`;
-    o += `<path d="M462,60 L470,140 M478,60 L470,140" stroke="#5a6376" stroke-width="3" stroke-linecap="round"/>`;
-    o += label(470, 178, "Alcohol + forceps");
-    if (s >= 4 && s < 8) o += bead(530, 148, false) + label(530, 178, "spare bead", {fs:12});
+    const s = H.s, gk = $("selGerm").value, ok = $("selOrg").value, G = GERMS[gk], res = G[ok], L = layout();
+    FS = L.fs;
+    $("bench").setAttribute("viewBox", `0 0 ${L.W} ${L.H}`);
+    let o = `<rect x="0" y="0" width="${L.W}" height="${L.H}" fill="#f7f8fb"/>`;
+    const labY = y => y + 160, box = ([x, y], on) => hl(x - 78, y - 14, x + 78, y + 160 + L.lab2 + 10, on);
+    /* culture tube */
+    { const [x, y] = L.cult;
+      o += tubeSVG(x, y + 14, 112, s < 6 ? "#e2d19c" : null, {beads:(s >= 4 && s < 7) ? [1, 1, 1, 1] : [], cap:"#5a6376"});
+      o += label(x, labY(y), "Culture") + label(x, labY(y) + L.lab2, ok === "ec" ? "<tspan font-style=\"italic\">E. coli</tspan>" : "<tspan font-style=\"italic\">S. epidermidis</tspan>", {fs:12});
+      o += box(L.cult, s >= 3 && s <= 6); }
+    /* sterile beads: all 7 on the bench from the start; 4 go into the culture, 1 goes to dish 5 */
+    { const [x, y] = L.beads, n = s < 4 ? 7 : s < 8 ? 3 : 2;
+      o += beaker(x, y + 46, 76, 84, null, 0);
+      for (let i = 0; i < n; i++) o += bead(x - 24 + (i % 4) * 16, y + 118 - Math.floor(i / 4) * 14, false);
+      o += label(x, labY(y), "Sterile beads") + label(x, labY(y) + L.lab2, `${n} left`, {fs:12});
+      o += box(L.beads, s === 0 || s === 4 || s === 8); }
+    /* drying dish with filter paper */
+    { const [x, y] = L.dry;
+      o += `<ellipse cx="${x}" cy="${y + 92}" rx="62" ry="28" fill="#f2f5f9" stroke="#b9c2cf" stroke-width="2"/><ellipse cx="${x}" cy="${y + 92}" rx="52" ry="21" fill="#fbfaf2" stroke="#e3dcc0"/>`;
+      if (s === 7) [0, 1, 2, 3].forEach(i => { o += bead(x - 24 + i * 16, y + 92, true); });
+      o += label(x, labY(y), "Drying dish") + label(x, labY(y) + L.lab2, "(filter paper)", {fs:12});
+      o += box(L.dry, s === 7); }
+    /* Sanisol */
+    { const [x, y] = L.san;
+      o += beaker(x, y + 36, 86, 94, s >= 6 ? "#c9d9a8" : "#dfe9c7", s >= 6 ? .7 : .45);
+      o += label(x, labY(y), "Sanisol") + label(x, labY(y) + L.lab2, "(liquid waste)", {fs:12});
+      o += box(L.san, s === 6); }
+    /* alcohol + forceps */
+    { const [x, y] = L.alc;
+      o += beaker(x, y + 56, 62, 74, "#eaf1f8", .6);
+      o += `<path d="M${x - 8},${y + 22} L${x},${y + 118} M${x + 8},${y + 22} L${x},${y + 118}" stroke="#5a6376" stroke-width="3" stroke-linecap="round"/>`;
+      o += label(x, labY(y), "Alcohol") + label(x, labY(y) + L.lab2, "+ forceps", {fs:12});
+      o += box(L.alc, s === 4 || s === 7 || s === 10); }
     /* petri dishes */
-    const dx = [588, 660, 732, 804, 876], dy = 110;
-    const dishFill = i => s < 7 ? null : (i < 3 ? G.tint : "#e4f1fa");
-    const dishBeads = i => (s >= 8 && s < 10) ? [i < 4] : [];
-    const dLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5"];
-    dx.forEach((x, i) => { o += dish(x, dy, 30, dishFill(i), dishBeads(i), s >= 2 ? dLab[i] : ""); });
-    o += hl(550, 78, 362, 72, s === 2 || s === 7 || s === 8 || s === 9);
-    if (s === 9) o += label(732, 66, "10 min contact time ⏱", {fs:14});
-    /* broths */
-    const bx = [130, 250, 370, 490, 610, 730], bt = 250;
-    const bLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5", "Control"];
-    const final = s >= 12;
-    const grows = [res[0] === "G", res[1] === "G", res[2] === "G", true, false, true];
-    bx.forEach((x, i) => {
-      const bds = (s >= 10 && i < 5) ? [i < 4] : [];
-      o += tubeSVG(x, bt, 120, "#f6efd6", {turbid:final && grows[i], beads:bds, cap:"#c8ced8"});
-      if (s >= 1) o += label(x, bt + 140, bLab[i], {fs:12.5});
-      if (i === 5 && s >= 3 && !final) o += `<circle cx="${x}" cy="${bt + 70}" r="3" fill="#8a6d1a"/>`;
-      if (final) o += label(x, bt + 158, grows[i] ? "G (cloudy)" : "NG (clear)", {fs:13});
+    const dLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5"], r = L.dishR, dy = L.dishY;
+    L.dishX.forEach((x, i) => {
+      o += dish(x, dy, r, s < 7 ? null : (i < 3 ? G.tint : "#e4f1fa"), (s >= 8 && s < 10) ? [i < 4] : []);
+      if (s >= 2) o += label(x, dy + r * .42 + 24 * FS, dLab[i], {fs:12.5});
     });
-    o += hl(82, 232, 696, 206, s === 1 || s === 10 || s === 12);
-    o += hl(696, 232, 68, 186, s === 3);
-    if (s === 11) o += `<rect x="96" y="236" width="668" height="150" rx="14" fill="#ffb84d" opacity=".12"/>` + label(430, 228, "37°C incubator · 48 hours", {fs:15});
+    const dTop = dy - r * .42 - 16, dBot = dy + r * .42 + 34 * FS;
+    o += hl(L.dishX[0] - r - 12, dTop, L.dishX[4] + r + 12, dBot, s === 2 || s === 7 || s === 8 || s === 9);
+    if (s === 9) o += label(L.W / 2, dTop - 10, "10 min contact time ⏱", {fs:14});
+    /* broths */
+    const bLab = ["D1 " + G.conc[0], "D2 " + G.conc[1], "D3 " + G.conc[2], "Water 4", "Water 5", "Control"], final = s >= 12;
+    const grows = [res[0] === "G", res[1] === "G", res[2] === "G", true, false, true];
+    L.broths.forEach(([x, t], i) => {
+      o += tubeSVG(x, t, 120, "#f6efd6", {turbid:final && grows[i], beads:(s >= 10 && i < 5) ? [i < 4] : [], cap:"#c8ced8"});
+      if (s >= 1) o += label(x, t + 142, bLab[i], {fs:12.5});
+      if (i === 5 && s >= 3 && !final) o += `<circle cx="${x}" cy="${t + 70}" r="3" fill="#8a6d1a"/>`;
+      if (final) o += label(x, t + 142 + L.lab2, grows[i] ? "G (cloudy)" : "NG (clear)", {fs:13});
+    });
+    const bx = L.broths.map(b => b[0]), bt = L.broths.map(b => b[1]);
+    const bx1 = Math.min(...bx) - 70, bx2 = Math.max(...bx) + 70, by1 = Math.min(...bt) - 20, by2 = Math.max(...bt) + 150 + L.lab2 * 1.6;
+    o += hl(bx1, by1, bx2, by2, s === 1 || s === 10 || s === 12);
+    { const [x, t] = L.broths[5]; o += hl(x - 60, t - 20, x + 60, t + 152, s === 3); }
+    if (s === 11) o += `<rect x="${bx1}" y="${by1}" width="${bx2 - bx1}" height="${by2 - by1}" rx="14" fill="#ffb84d" opacity=".14"/>` + label(L.W / 2, by1 - 8, "37°C incubator · 48 hours", {fs:15});
     $("bench").innerHTML = o;
   }
+  let rsz; addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(drawBench, 150); });
   function stepText(){
     const s = H.s, st = STEPS[s];
     $("stepNum").textContent = s === 0 ? "Get ready" : s === STEPS.length - 1 ? "Results" : `Step ${s} of ${STEPS.length - 2}`;
