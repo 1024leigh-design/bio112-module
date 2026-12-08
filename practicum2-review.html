@@ -61,7 +61,20 @@ th{font-family:var(--f-mono); font-size:12.5px; text-transform:uppercase; letter
 .bar .tl{position:absolute; top:34px; transform:translateX(-50%); font:600 13px var(--f-mono)}
 /* test cards */
 details.test{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); margin-top:12px; overflow:hidden}
-details.test[open]{border-color:var(--arrow)}
+details.test[open]{border-color:var(--tc, var(--arrow)); box-shadow:inset 5px 0 0 var(--tc, var(--arrow))}
+.sico{flex:none; width:46px; height:50px; display:grid; place-items:center; background:#f7f8fb; border-radius:12px}
+.sico svg{width:40px; height:auto}
+/* pH slider */
+.phs{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; max-width:620px; margin-top:2px}
+.phs input{flex:1 1 220px; accent-color:var(--tc, var(--arrow))}
+.phtube{width:22px; height:40px; border:2px solid #8b93a3; border-top:0; border-radius:0 0 11px 11px; flex:none}
+.phout{font-size:16px; min-width:200px}
+/* gentle motion: catalase fizz, oxidase color developing */
+.read .fz{animation:fz 2.2s ease-in infinite; transform-box:fill-box}
+@keyframes fz{0%{transform:translateY(8px); opacity:0} 25%{opacity:1} 100%{transform:translateY(-14px); opacity:0}}
+.read .oxdev{animation:oxd 5s ease-in-out infinite}
+@keyframes oxd{0%,8%{fill:#efe7cf} 45%,92%{fill:#4b2a8a} 100%{fill:#efe7cf}}
+@media (prefers-reduced-motion: reduce){ .read .fz, .read .oxdev{animation:none} }
 details.test > summary{list-style:none; cursor:pointer; padding:14px 18px; display:flex; gap:12px; align-items:center}
 details.test > summary::-webkit-details-marker{display:none}
 details.test > summary:focus-visible{outline:3px solid var(--arrow); outline-offset:-3px}
@@ -346,7 +359,7 @@ ul.tight li + li{margin-top:4px}
     if (o.ring) s += `<rect x="${l}" y="${top + 16}" width="32" height="9" fill="${o.ring}"/>`;
     if (o.durham){ s += `<path d="M${cx - 6},${b - 6} L${cx - 6},${b - 50} A6,6 0 0 1 ${cx + 6},${b - 50} L${cx + 6},${b - 6}" fill="${o.fill}" stroke="#6d7686" stroke-width="1.6"/>`; if (o.gas) s += `<rect x="${cx - 4.5}" y="${b - 55}" width="9" height="16" rx="4" fill="#fbfcfe"/>`; }
     if (o.black) s += `<path d="M${cx - 2},${top + 34} C${cx - 6},${top + 56} ${l},${b - 30} ${l},${b - 26} L${l},${b} L${r},${b} L${r},${b - 32} C${r - 2},${b - 38} ${cx + 5},${top + 56} ${cx + 2},${top + 34} Z" fill="#231e1b"/>`;
-    if (o.bubbles) s += [[l + 6, top + 38], [l + 13, top + 42], [l + 21, top + 48], [l + 9, top + 48], [l + 25, top + 54], [l + 16, top + 54]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${2.5 + (i % 3)}" fill="#fff" fill-opacity=".7" stroke="#6fa8cc" stroke-width="1.1"/>`).join("");
+    if (o.bubbles) s += [[l + 6, top + 38], [l + 13, top + 42], [l + 21, top + 48], [l + 9, top + 48], [l + 25, top + 54], [l + 16, top + 54]].map(([x, y], i) => `<circle class="fz" style="animation-delay:${(i * .37).toFixed(2)}s" cx="${x}" cy="${y}" r="${2.5 + (i % 3)}" fill="#fff" fill-opacity=".7" stroke="#6fa8cc" stroke-width="1.1"/>`).join("");
     if (o.streak) s += `<path d="M${cx},${top + 44} L${cx},${b - 6}" stroke="${o.streak}" stroke-width="5" stroke-linecap="round"/>`;
     if (o.zone){ const z = {top:[top + 22, top + 34], all:[top + 22, b], bottom:[b - 30, b], below:[top + 40, top + 50], even:[top + 22, b]}[o.zone];
       if (o.zone === "all"){ for (let k = 0; k < 8; k++) s += `<circle cx="${l + 4 + (k * 5) % 25}" cy="${top + 32 + (k % 3)}" r="2.6" fill="#7d6a45" opacity=".8"/>`; for (let k = 0; k < 9; k++) s += `<circle cx="${l + 6 + (k * 7) % 22}" cy="${top + 42 + k * 6}" r="${2.4 - k * .12}" fill="#7d6a45" opacity=".6"/>`; }
@@ -367,15 +380,15 @@ ul.tight li + li{margin-top:4px}
     s += `</g></svg>`;
     return s;
   }
-  function strip(spot){ return `<svg viewBox="0 0 90 100" aria-hidden="true"><rect x="6" y="22" width="78" height="56" rx="6" fill="#fbfaf2" stroke="#d9cfa6" stroke-width="2"/><circle cx="45" cy="50" r="18" fill="${spot}"/></svg>`; }
+  function strip(spot){ return `<svg viewBox="0 0 90 100" aria-hidden="true"><rect x="6" y="22" width="78" height="56" rx="6" fill="#fbfaf2" stroke="#d9cfa6" stroke-width="2"/><circle class="${spot === C.purple ? "oxdev" : ""}" cx="45" cy="50" r="18" fill="${spot}"/></svg>`; }
   const pic = {tube, plate, strip};
 
   /* ---------- pH indicators ---------- */
   const IND = {
-    pr:{nm:"Phenol red", lo:5, hi:10, grad:[[5, C.yel], [6.6, C.yel], [7.0, C.orange], [7.6, C.red], [8.2, C.red], [8.8, C.magenta], [10, "#c21f7a"]], ticks:[6.8, 8.1], zones:[[5.9, "yellow: acid"], [7.5, "red: neutral"], [9.1, "pink: alkaline"]]},
-    mr:{nm:"Methyl red", lo:3, hi:8, grad:[[3, C.red], [5.28, C.red], [5.32, C.yel], [8, C.yel]], ticks:[4.4, 6.2], zones:[[3.8, "red: lots of acid"], [7.1, "yellow: less acid"]]},
-    btb:{nm:"Bromothymol blue", lo:5, hi:9, grad:[[5, "#e3d03a"], [6.0, "#cfcf3c"], [6.9, C.green], [7.6, "#2f6fbf"], [9, C.blue]], ticks:["6.0", 7.6], zones:[[5.5, "yellow: acid"], [6.8, "green: neutral"], [8.3, "blue: alkaline"]]},
-    nr:{nm:"Neutral red", lo:5, hi:9, grad:[[5, "#ff2e97"], [6.8, "#f0608a"], [8.0, "#f0c45a"], [9, "#f6df6a"]], ticks:[6.8, "8.0"], zones:[[5.9, "pink-red: acid"], [8.5, "pale: no acid"]]}
+    pr:{nm:"Phenol red", lo:5, hi:10, grad:[[5, C.yel], [6.6, C.yel], [7.0, C.orange], [7.6, C.red], [8.2, C.red], [8.8, C.magenta], [10, "#c21f7a"]], ticks:[6.8, 8.1], zones:[[5.9, "yellow: acid"], [7.5, "red: neutral"], [9.1, "pink: alkaline"]], start:7.4, names:[[6.8, "<b>yellow</b> (acid)"], [8.1, "<b>red</b> (neutral)"], [99, "<b>hot pink</b> (alkaline)"]]},
+    mr:{nm:"Methyl red", lo:3, hi:8, grad:[[3, C.red], [5.28, C.red], [5.32, C.yel], [8, C.yel]], ticks:[4.4, 6.2], zones:[[3.8, "red: lots of acid"], [7.1, "yellow: less acid"]], start:6.5, names:[[5.3, "<b>red</b> (MR +)"], [99, "<b>yellow</b> (MR −)"]]},
+    btb:{nm:"Bromothymol blue", lo:5, hi:9, grad:[[5, "#e3d03a"], [6.0, "#cfcf3c"], [6.9, C.green], [7.6, "#2f6fbf"], [9, C.blue]], ticks:["6.0", 7.6], zones:[[5.5, "yellow: acid"], [6.8, "green: neutral"], [8.3, "blue: alkaline"]], start:6.9, names:[[6.0, "<b>yellow</b> (acid)"], [7.6, "<b>green</b> (neutral, starting color)"], [99, "<b>Prussian blue</b> (alkaline)"]]},
+    nr:{nm:"Neutral red", lo:5, hi:9, grad:[[5, "#ff2e97"], [6.8, "#f0608a"], [8.0, "#f0c45a"], [9, "#f6df6a"]], ticks:[6.8, "8.0"], zones:[[5.9, "pink-red: acid"], [8.5, "pale: no acid"]], start:7.4, names:[[6.8, "<b>pink-red</b> (acid: lactose fermenter)"], [8.0, "fading pink"], [99, "<b>pale / yellow</b> (no acid)"]]}
   };
   function indBar(k){
     const I = IND[k];
@@ -385,7 +398,21 @@ ul.tight li + li{margin-top:4px}
       <div class="bar" style="background:${g}" role="img" aria-label="${I.nm}: ${I.zones.map(z => z[1]).join(", ")}; color changes at pH ${I.ticks.join(" and ")}">
       ${I.zones.map(([v, t]) => `<span class="z" style="left:${P(v)}">${t}</span>`).join("")}
       ${I.ticks.map(v => `<span class="tk" style="left:${P(v)}"></span><span class="tl" style="left:${P(v)}">pH ${v}</span>`).join("")}
-      </div></div>`;
+      </div>
+      <div class="phs" data-ind="${k}"><input type="range" min="${I.lo}" max="${I.hi}" step="0.1" value="${I.start}" aria-label="Try a pH for ${I.nm}"><span class="phtube"></span><span class="phout"></span></div></div>`;
+  }
+  /* slide the pH: the little tube takes the indicator's color at that pH */
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  function indColor(I, v){
+    const g = I.grad; if (v <= g[0][0]) return g[0][1]; if (v >= g[g.length - 1][0]) return g[g.length - 1][1];
+    for (let i = 1; i < g.length; i++) if (v <= g[i][0]){ const [a, ca] = g[i - 1], [b, cb] = g[i], t = (v - a) / (b - a), A = hex(ca), B = hex(cb); return `rgb(${A.map((x, j) => Math.round(x + (B[j] - x) * t)).join(",")})`; }
+  }
+  function bindPH(){
+    document.querySelectorAll(".phs").forEach(w => {
+      const I = IND[w.dataset.ind], r = w.querySelector("input");
+      const upd = () => { const v = +r.value; w.querySelector(".phtube").style.background = indColor(I, v); w.querySelector(".phout").innerHTML = `pH <b>${v.toFixed(1)}</b> → ${I.names.find(([u]) => v <= u)[1]}`; };
+      r.addEventListener("input", upd); upd();
+    });
   }
 
   /* ---------- organism names ---------- */
@@ -401,7 +428,7 @@ ul.tight li + li{margin-top:4px}
      ask:"Can this organism <b>ferment one specific sugar</b> (acid), and does its fermentation make <b>gas</b>?",
      facts:[["Medium", "Phenol red broth + one sugar at 0.5% (glucose, lactose, mannitol, mannose, or maltose) + an upside-down Durham tube"], ["Inoculate", "1 loop of bacteria per tube"], ["Before inoculating", "Red, pH above 7 (red = negative). Check there's no bubble already in the Durham tube."], ["Indicator", PR]],
      eqs:[["sugar → 2 pyruvate", "glycolysis"], ["pyruvate → lactic acid", "lactic acid fermentation: acid drops the pH to 6.8 or below → yellow"], ["pyruvate → ethanol + CO₂", "alcohol fermentation: CO₂ gas → bubble"]],
-     why:"<b>Lactic acid</b> from fermentation drops the pH to 6.8 or below, so phenol red turns <b>yellow</b>. <b>Alcohol fermentation</b> makes ethanol and <b>CO₂</b>. The CO₂ gas rises and gets trapped in the upside-down Durham tube as a <b>bubble</b>. Color = acid, bubble = gas: two separate results from one tube. If the organism can't ferment the sugar, it eats peptones instead, which releases ammonia, so the broth stays red or (above pH 8.1) turns <b>hot pink</b>.",
+     why:"<b>Color = acid.</b> Lactic acid drops the pH to 6.8 or below, so phenol red turns <b>yellow</b>.<br><b>Bubble = gas.</b> Alcohol fermentation makes CO₂, which gets trapped in the upside-down Durham tube.<br><b>Can't ferment the sugar?</b> It eats peptones instead and releases ammonia, so the broth stays red or turns <b>hot pink</b>.",
      reads:[["tube", {fill:C.yel, durham:true, gas:true}, "A/G", "acid + gas"], ["tube", {fill:C.yel, durham:true}, "A", "acid, no gas"], ["tube", {fill:C.red, durham:true}, "−", "no fermentation"], ["tube", {fill:C.magenta, durham:true}, "− (alkaline)", "used peptones"]],
      pos:[O.ec, "Glucose and lactose: yellow + bubble (A/G)."], neg:[O.pa, "Doesn't ferment sugars at all (it's an oxidizer). Stays red or turns pink."],
      extra:`${O.sa} ferments glucose to acid with <b>no gas</b> (yellow, no bubble). ${O.pm} ferments glucose but <b>not lactose</b>.`,
@@ -437,7 +464,7 @@ ul.tight li + li{margin-top:4px}
      ask:"Can this organism make <b>hydrogen sulfide (H₂S)</b> from the amino acid <b>cysteine</b>, using the enzyme <b>cysteine desulfurase</b>? In other words, can it use cysteine for energy? <b>Black = positive</b>.",
      facts:[["Medium", "Kligler's iron agar as a deep: glucose + lactose + phenol red + iron salts, with cysteine in the peptones"], ["Inoculate", "<b>Needle only</b>: 1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Read", "At 18 to 24 hours"], ["Indicator", PR + ". The black comes from iron, not from the indicator."]],
      eqs:[["cysteine → H₂S", "cysteine desulfurase"], ["H₂S + iron salts → iron sulfide", "the dark (black) precipitate you see"]],
-     why:"H₂S is a colorless gas, so you can't see it directly. The medium contains <b>iron salts</b>. H₂S reacts with them to make a <b>black precipitate of iron sulfide</b> along the stab line. <br><br><b>Why it also turns yellow:</b> Kligler's is basically a <b>Durham sugar tube made into agar</b>, with the same phenol red and sugars (glucose and lactose), plus cysteine and iron. If the organism ferments the sugar, acid turns phenol red <b>yellow</b>, exactly like a Durham tube. Yellow = fermented sugar. Black = H₂S. The black often <b>hides</b> the yellow underneath it.",
+     why:"<b>Black = H₂S.</b> H₂S is invisible, but it reacts with the iron salts to make black iron sulfide along the stab.<br><b>Yellow = fermented sugar.</b> Kligler's is basically a Durham sugar tube made into agar (same phenol red and sugars, plus cysteine and iron), so acid turns it yellow. The black often hides the yellow.",
      reads:[["tube", {fill:C.yel, deep:true, black:true}, "H₂S +", "black"], ["tube", {fill:C.yel, deep:true}, "H₂S −", "yellow only: fermented, no H₂S"], ["tube", {fill:C.red, deep:true}, "H₂S −", "red: no fermentation"]],
      pos:[O.pm, "Black precipitate."], neg:[O.ec, "Yellow (it fermented the sugars), no black."],
      extra:`${O.pa} leaves the deep <b>red</b>: no fermentation and no H₂S.`,
@@ -473,7 +500,7 @@ ul.tight li + li{margin-top:4px}
      ask:"Can this organism do <b>anaerobic respiration</b>, using <b>nitrate (NO₃⁻)</b> as its final electron acceptor instead of O₂?",
      facts:[["Medium", "Nitrate broth"], ["Inoculate", "1 loop of bacteria per tube"], ["Reagents", "2 to 3 drops Nitrate A + 2 to 3 drops Nitrate B. Mix. Allow <b>30 minutes</b> to develop. Still no red? Add a pinch of zinc dust and mix."], ["Safety", "Nitrate reagent B is a carcinogen. Gloves."]],
      eqs:[["NO₃⁻ + 2 e⁻ + 2 H⁺ → NO₂⁻ + H₂O", "nitrate reductase: nitrate → nitrite"]],
-     why:"Reagents A and B turn <b>red only with nitrite</b>. <br><b>Step 1, add A + B and wait 30 minutes.</b> Red = nitrite is there = the organism reduced nitrate. Positive, done. <br><b>No color?</b> Either the nitrate was never touched, or it was reduced all the way past nitrite to N₂ gas. <br><b>Step 2, add zinc.</b> Zinc turns leftover nitrate into nitrite. Turns <b>red</b> = nitrate was still sitting there = <b>negative</b>. Stays <b>colorless</b> = no nitrate left, so the organism used it all up = <b>positive</b>.",
+     why:"Reagents A and B turn <b>red only with nitrite</b>. Zinc turns any <b>leftover nitrate</b> into nitrite. So after zinc the logic flips: red = <b>negative</b>, still colorless = <b>positive</b>. Step through it below 👇",
      reads:[["tube", {fill:C.red}, "+", "red after A + B"], ["tube", {fill:"#f3ecd2"}, "+", "no color, even after zinc"], ["tube", {fill:C.red}, "−", "red only after zinc"]],
      pos:[O.ec + " and " + O.pa, "<i>E. coli</i>: red after A + B (stops at nitrite). <i>P. aeruginosa</i>: no color even after zinc (all the way to N₂ gas)."], neg:[O.ml, "No color after A + B, then red after zinc."],
      fp:["Too much zinc: it can reduce nitrite past the point the reagents detect, so a negative tube stays colorless and looks positive"], fn:["Calling 'no color after A + B' negative without adding zinc", "Reading too early"],
@@ -485,7 +512,7 @@ ul.tight li + li{margin-top:4px}
      ask:"Does this organism make <b>urease</b>, the enzyme that cleaves urea into <b>ammonia and CO₂</b>?",
      facts:[["Medium", "Urea broth with phenol red"], ["Inoculate", "1 loop of bacteria per tube"], ["Indicator", PR], ["At pH 5", "Yellow"]],
      eqs:[["urea → ammonia (NH₃) + CO₂", "urease"]],
-     why:"Ammonia is a base. As it builds up, the pH climbs above 8.1 and phenol red turns <b>hot pink</b>. No urease = no ammonia, so the broth stays <b>yellow</b> (pH 6.8 or below). <br><br>Why have urease? The ammonia neutralizes acid, which helps bacteria survive in acidic environments (acidophiles, like <i>Helicobacter</i> in the stomach), and it gives the cell nitrogen it can use.",
+     why:"Ammonia is a base. As it builds up, the pH climbs above 8.1 and phenol red turns <b>hot pink</b>. No urease = no ammonia, so the broth stays <b>yellow</b>.<br><b>Why have urease?</b> Ammonia neutralizes acid, so it helps bacteria survive acidic environments (acidophiles, like <i>Helicobacter</i> in the stomach), and it gives the cell nitrogen it can use.",
      reads:[["tube", {fill:C.magenta}, "+", "hot pink"], ["tube", {fill:"#f2c43c"}, "−", "yellow"]],
      pos:[O.pm, "Bright pink fast (often within hours). <i>Proteus</i> is famous for strong urease."], neg:[O.ec, "Stays yellow."],
      fp:[], fn:["Reading too early for a weak urease producer"],
@@ -520,7 +547,7 @@ ul.tight li + li{margin-top:4px}
      facts:[["Medium", "Starch agar plate"], ["Inoculate", "1 loop of bacteria, streaked in a line on the plate (several organisms can share a plate)"], ["Reagent", "Gram's iodine, added after incubation"], ["Indicator", "None. Iodine stains intact starch."]],
      eqs:[["starch → maltose + glucose + dextrins", "amylase (hydrolysis)"]],
      why:"Starch is too big to enter the cell, so the organism secretes amylase <b>outside</b> to chop it into small sugars. Gram's iodine binds to <b>unhydrolyzed starch</b>, turning it <b>blue/purple</b>. Where amylase hydrolyzed the starch, iodine won't bind, leaving the plate <b>white</b> around the growth.",
-     reads:[["plate", {agar:"#2b2340", clear:"#efe2bf", col:"#e9dcb8"}, "+", "white zone"], ["plate", {agar:"#2b2340", col:"#e9dcb8"}, "−", "dark right up to growth"]],
+     reads:[["plate", {agar:"#4a43a6", clear:"#efe2bf", col:"#e9dcb8"}, "+", "white zone"], ["plate", {agar:"#4a43a6", col:"#e9dcb8"}, "−", "dark right up to growth"]],
      pos:[O.bs, "Clear zone around the streak."], neg:[O.ec, "Plate is dark right up to the growth."],
      fp:[], fn:[],
      ctl:"B. subtilis",
@@ -611,15 +638,14 @@ ul.tight li + li{margin-top:4px}
     {id:"germ", nm:"Germicides, alcohol, and handwashing", q:"Which treatment kills the most bacteria?",
      ask:"How well do different <b>germicides</b> and concentrations reduce bacteria, and how do we know the test worked? <a href=\"germicides.html\">Walk through the full bead experiment in the Germicides virtual lab →</a>",
      facts:[["Disinfectant", "Germicide for surfaces (tables, floors, sinks). Ex: bleach, Lysol."], ["Antiseptic", "Germicide for living tissue (skin). Ex: alcohol, hydrogen peroxide."], ["Best alcohol for skin", "<b>70%</b>"], ["Read the bead tubes", "Turbid broth = growth (G). Clear = no growth (NG)."]],
-     eqs:[["% reduction = (before − after) ÷ before × 100", "use colony counts"]],
-     why:"<b>Why 70% alcohol beats 90 to 100%:</b> alcohol kills by denaturing proteins and dissolving membranes, and it needs <b>water</b> to do that and to soak into the cell. Very strong alcohol coagulates the outside proteins instantly (a protective crust) and evaporates too fast. Weaker alcohol works more slowly and less reliably. <br><br><b>Scrubbing beats dipping:</b> scrubbing adds <b>mechanical removal</b> (friction lifts bacteria, oils, and dead skin) and keeps the alcohol in contact with every surface. Dipping only kills what it touches briefly. <br><br><b>Immediate vs. delayed:</b> compare % reduction at each time point. Alcohol works fast but evaporates, so there's no lasting effect. Bacteria climbing back up 30 min later come from deeper skin layers (resident flora) or from touching things. A product that keeps a high % reduction later has a <b>lasting (residual)</b> effect.",
+     eqTitle:"The math",
+     eqs:[["% reduction = (before − after) ÷ before × 100", "use colony counts", "\\%\\ \\text{reduction} = \\dfrac{\\text{before} - \\text{after}}{\\text{before}} \\times 100"]],
+     whyBoxes:[["70% beats 100%", "Alcohol needs <b>water</b> to denature proteins and soak into the cell. 100% crusts the outside and evaporates too fast."], ["Scrub beats dip", "Scrubbing adds <b>friction</b> that lifts bacteria off, and keeps alcohol on every surface."], ["Right away vs. later", "Alcohol works fast but evaporates. If colonies climb back at 30 min, there's no lasting effect. <a href=\"#pct\">Practice the math ↓</a>"]],
+     why:"",
      reads:[],
      list:[
-       ["Worked example", "Unwashed thumb: 200 colonies. Right after lotion: 30. % reduction = (200 − 30) ÷ 200 × 100 = <b>85%</b>. After 30 min: 120 colonies → (200 − 120) ÷ 200 × 100 = <b>40%</b>. The lotion works best <b>right after drying</b>."],
-       ["Controls: the big idea", "A <b>positive control</b> is set up so the result SHOULD happen (bacteria should grow). A <b>negative control</b> is set up so it should NOT (nothing should grow). If a control gives the wrong answer, you can't trust the rest of the experiment."],
-       ["Bead lab: sterile water 4", "Contaminated bead + sterile water (no germicide). Should <b>grow</b>. Proves bacteria on the bead survive and grow when nothing kills them (positive control)."],
-       ["Bead lab: sterile water 5", "Sterile bead + sterile water. Should <b>not grow</b>. Proves the beads, water, broth, and your technique were sterile (negative control)."],
-       ["Bead lab: control broth", "A loop of the culture straight into broth. Should <b>grow</b>. Proves the culture was alive and the broth supports growth."],
+       ["Controls", "<b>Positive control:</b> SHOULD grow. <b>Negative control:</b> should NOT grow. If a control is wrong, you can't trust the rest."],
+       ["Bead lab controls", "<b>Water 4</b> (dirty bead, no germicide): grows, positive control. <b>Water 5</b> (sterile bead): no growth, negative control. <b>Control broth:</b> grows, so the culture was alive."],
        ["Thumb lab", "The <b>unwashed</b> stamp is your starting count (what you compare everything to). The <b>wash + alcohol</b> stamp shows what a known good treatment does, so you can see if the lotion measures up."],
        ["Reading the germicide chart", "The most effective germicide is the one that gives <b>NG at the lowest concentration</b>, against both organisms. Hydrogen peroxide connects to catalase: catalase + organisms (both " + O.ec + " and " + O.se + ") can break down dilute H₂O₂."]
      ]}
@@ -839,13 +865,16 @@ ul.tight li + li{margin-top:4px}
   }
 
   /* ---------- render cards ---------- */
+  const TC = {durham:"#d4a90c", mr:"#d9443a", vp:"#c93a58", kia:"#231e1b", catalase:"#4f8fb8", oxidase:"#4b2a8a", nitrate:"#c0392b", urease:"#d62a76", indole:"#c0392b", citrate:"#2f5fbf", starch:"#4b3a8a", casein:"#a8955e", macconkey:"#e0457a", emb:"#2f8f5a", msa:"#d4a90c", ftm:"#e88bb0", gel:"#b98a52", kb:"#a8955e", germ:"#1683cc"};
+  const iconOf = t => { const r = t.icon || (t.reads && t.reads[0]); return r ? (r[0] === "strip" ? strip(r[1]) : pic[r[0]](r[1])) : pic.plate({agar:"#f1e3b8"}); };
   const readHTML = r => `<div class="read">${r[0] === "strip" ? strip(r[1]) : pic[r[0]](r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`;
   function card(t){
-    let h = `<details class="test" id="t-${t.id}"><summary><div class="sumtxt"><div class="nm">${t.nm}</div><div class="q">${t.q}</div></div><span class="chev" aria-hidden="true">›</span></summary><div class="body">`;
+    let h = `<details class="test" id="t-${t.id}" style="--tc:${TC[t.id] || "var(--arrow)"}"><summary><span class="sico" aria-hidden="true">${iconOf(t)}</span><div class="sumtxt"><div class="nm">${t.nm}</div><div class="q">${t.q}</div></div><span class="chev" aria-hidden="true">›</span></summary><div class="body">`;
     h += `<div class="block"><h4>The question it answers</h4><p class="ask">${t.ask}</p>${t.resp ? `<p class="note" style="margin-top:8px">🔎 ${t.resp}</p>` : ""}</div>`;
     if (t.facts) h += `<dl class="facts">${t.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-    if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqnote ? "The reaction" : "The reaction (practice drawing it)"}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n]) => `<div class="eq"><span class="e">${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
-    h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
+    if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqTitle || (t.eqnote ? "The reaction" : "The reaction (practice drawing it)")}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n, tx]) => `<div class="eq"><span class="e"${tx ? ` data-tex="${tx}"` : ""}>${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
+    if (t.whyBoxes) h += `<div class="block"><h4>Why it works</h4><div class="boxes">${t.whyBoxes.map(([a, b]) => `<div class="box"><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div>`;
+    else h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
     if (t.ind) h += indBar(t.ind);
     if (t.id === "kb") h += `<div class="block"><h4>The ampicillin chart (zone diameter in mm)</h4><div class="tablewrap"><table class="chart" id="ampChart"><thead><tr><th>Organism type</th><th>R</th><th>I</th><th>S</th></tr></thead><tbody>${AMP.map((r, i) => `<tr data-row="${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div><div class="block"><h4>Practice: measure the zone, then call it</h4>${kbHTML()}</div>`;
     if (t.id === "nitrate") h += `<div class="block"><h4>How to read it: step through it</h4>${nitrateStepHTML()}<p style="margin:12px 0 8px; font-weight:700">The whole decision, at a glance:</p><div class="tflowwrap">${nitrateTreeSVG()}</div></div>`;
@@ -862,6 +891,7 @@ ul.tight li + li{margin-top:4px}
   $("moretests").innerHTML = MORE.map(card).join("");
   bindNitrateStep();
   kbBind();
+  bindPH();
   prBind();
   texAll();
   document.querySelectorAll("[data-all]").forEach(b => b.addEventListener("click", () => {
