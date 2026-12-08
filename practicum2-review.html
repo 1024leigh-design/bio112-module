@@ -55,11 +55,7 @@ th,td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); ve
 th{font-family:var(--f-mono); font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted)}
 .tablewrap{overflow-x:auto}
 /* indicator scale */
-.ind{margin-top:6px}
-.ind + .ind{margin-top:18px}
-.ind .nm{font-weight:700}
-.ind .used{color:var(--muted); font-size:15px}
-.bar{position:relative; height:30px; border-radius:15px; margin:26px 0 30px; border:1px solid var(--line)}
+.bar{position:relative; height:30px; border-radius:15px; margin:26px 0 24px; max-width:620px; border:1px solid var(--line)}
 .bar .z{position:absolute; top:-23px; transform:translateX(-50%); font-size:13px; font-weight:700; white-space:nowrap}
 .bar .tk{position:absolute; top:-4px; bottom:-4px; border-left:2px dashed var(--ink)}
 .bar .tl{position:absolute; top:34px; transform:translateX(-50%); font:600 13px var(--f-mono)}
@@ -92,9 +88,6 @@ details[open] > summary .chev{transform:rotate(90deg)}
 .box{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:14px 16px; font-size:16px}
 .box h3{font-size:19px; margin-bottom:4px}
 .box p + p{margin-top:4px}
-.indgrid{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
-.indgrid .box .bar{margin-bottom:34px}
-.indgrid .ind + .ind{margin-top:0}
 .eqs{display:flex; flex-direction:column; gap:6px}
 .eq{background:var(--eq); border-left:4px solid var(--eq-edge); border-radius:8px; padding:8px 12px}
 .eq .e{font-weight:700; font-size:18px}
@@ -144,7 +137,7 @@ ul.tight li + li{margin-top:4px}
 .btn{font:inherit; font-weight:700; font-size:15px; padding:8px 14px; border-radius:999px; border:1.5px solid var(--line); background:var(--surface-2); color:var(--ink); cursor:pointer}
 .btn:hover{border-color:var(--arrow)}
 .expandall{display:flex; gap:8px; margin-top:6px}
-@media (max-width:600px){ .fact{grid-template-columns:1fr} .indgrid{grid-template-columns:1fr} .read{width:calc(50% - 6px)} .pat{width:calc(50% - 6px)} .sumtxt .nm{font-size:20px} }
+@media (max-width:600px){ .fact{grid-template-columns:1fr} .read{width:calc(50% - 6px)} .pat{width:calc(50% - 6px)} .sumtxt .nm{font-size:20px} }
 @media print{ details.test{break-inside:avoid} .topbar,.toc,.tabs,.expandall,#quiz{display:none} [role="tabpanel"][hidden]{display:block} }
 </style>
 </head>
@@ -253,10 +246,6 @@ ul.tight li + li{margin-top:4px}
     <div class="box"><h3>Go slow</h3><p>Contamination is VERY easy. Be obsessive about sterile technique.</p></div>
   </div>
 
-  <div class="sub">pH indicators: know the color AND the pH where it flips</div>
-  <div class="indgrid" id="indicators"></div>
-  <p style="margin-top:10px">Acid lowers the pH. Ammonia (NH₃) and other alkaline products <b>raise</b> it. Every color change comes back to one of those two things.</p>
-
   <div class="sub">Reagents added after incubation</div>
   <div class="boxes">
     <div class="box"><h3>Methyl red</h3><p><b>Add:</b> 3 to 4 drops methyl red</p><p><b>Detects:</b> acid (this one IS a pH indicator)</p><p><b>Positive:</b> red</p></div>
@@ -319,21 +308,22 @@ ul.tight li + li{margin-top:4px}
   const pic = {tube, plate, strip};
 
   /* ---------- pH indicators ---------- */
-  const IND = [
-    {nm:"Phenol red", used:"Durham sugar tubes, urease, Kligler's deep, MSA", lo:5, hi:10, grad:[[5, C.yel], [6.6, C.yel], [7.0, C.orange], [7.6, C.red], [8.2, C.red], [8.8, C.magenta], [10, "#c21f7a"]], ticks:[6.8, 8.1], zones:[[5.9, "yellow: acid"], [7.5, "red: neutral"], [9.1, "pink: alkaline"]]},
-    {nm:"Methyl red", used:"MR (mixed acid) test", lo:3, hi:8, grad:[[3, C.red], [5.28, C.red], [5.32, C.yel], [8, C.yel]], ticks:[4.4, 6.2], zones:[[3.8, "red: lots of acid"], [7.1, "yellow: less acid"]], note:"No orange: the MR broth is buffered, so it ends up red or yellow."},
-    {nm:"Bromothymol blue", used:"Simmons citrate", lo:5, hi:9, grad:[[5, "#e3d03a"], [6.0, "#cfcf3c"], [6.9, C.green], [7.6, "#2f6fbf"], [9, C.blue]], ticks:["6.0", 7.6], zones:[[5.5, "yellow: acid"], [6.8, "green: neutral"], [8.3, "blue: alkaline"]], note:"You don't need to know this one for the practicum. It's here so the citrate test makes sense."},
-    {nm:"Neutral red", used:"MacConkey agar", lo:5, hi:9, grad:[[5, "#ff2e97"], [6.8, "#f0608a"], [8.0, "#f0c45a"], [9, "#f6df6a"]], ticks:[6.8, "8.0"], zones:[[5.9, "pink-red: acid"], [8.5, "pale: no acid"]]}
-  ];
-  $("indicators").innerHTML = IND.map(I => {
+  const IND = {
+    pr:{nm:"Phenol red", lo:5, hi:10, grad:[[5, C.yel], [6.6, C.yel], [7.0, C.orange], [7.6, C.red], [8.2, C.red], [8.8, C.magenta], [10, "#c21f7a"]], ticks:[6.8, 8.1], zones:[[5.9, "yellow: acid"], [7.5, "red: neutral"], [9.1, "pink: alkaline"]]},
+    mr:{nm:"Methyl red", lo:3, hi:8, grad:[[3, C.red], [5.28, C.red], [5.32, C.yel], [8, C.yel]], ticks:[4.4, 6.2], zones:[[3.8, "red: lots of acid"], [7.1, "yellow: less acid"]]},
+    btb:{nm:"Bromothymol blue", lo:5, hi:9, grad:[[5, "#e3d03a"], [6.0, "#cfcf3c"], [6.9, C.green], [7.6, "#2f6fbf"], [9, C.blue]], ticks:["6.0", 7.6], zones:[[5.5, "yellow: acid"], [6.8, "green: neutral"], [8.3, "blue: alkaline"]]},
+    nr:{nm:"Neutral red", lo:5, hi:9, grad:[[5, "#ff2e97"], [6.8, "#f0608a"], [8.0, "#f0c45a"], [9, "#f6df6a"]], ticks:[6.8, "8.0"], zones:[[5.9, "pink-red: acid"], [8.5, "pale: no acid"]]}
+  };
+  function indBar(k){
+    const I = IND[k];
     const P = v => ((v - I.lo) / (I.hi - I.lo) * 100).toFixed(1) + "%";
     const g = `linear-gradient(90deg, ${I.grad.map(([v, c]) => `${c} ${P(v)}`).join(", ")})`;
-    return `<div class="box ind"><h3>${I.nm}</h3><span class="used">Used in ${I.used}</span>
+    return `<div class="block"><h4>Indicator: ${I.nm}</h4>
       <div class="bar" style="background:${g}" role="img" aria-label="${I.nm}: ${I.zones.map(z => z[1]).join(", ")}; color changes at pH ${I.ticks.join(" and ")}">
       ${I.zones.map(([v, t]) => `<span class="z" style="left:${P(v)}">${t}</span>`).join("")}
       ${I.ticks.map(v => `<span class="tk" style="left:${P(v)}"></span><span class="tl" style="left:${P(v)}">pH ${v}</span>`).join("")}
-      </div>${I.note ? `<p class="note">${I.note}</p>` : ""}</div>`;
-  }).join("");
+      </div></div>`;
+  }
 
   /* ---------- organism names ---------- */
   const tb = `<span class="tb">textbook example</span>`;
@@ -344,7 +334,7 @@ ul.tight li + li{margin-top:4px}
   /* ---------- Superbowl tests ---------- */
   const PR = "Phenol red: <b>yellow</b> at pH 6.8 or below (acid), <b>red</b> from 6.8 to 8.1 (neutral), <b>hot pink</b> above 8.1 (alkaline)";
   const TESTS = [
-    {id:"durham", nm:"Durham sugar tube fermentation", q:"Can it ferment this sugar? Does it make gas?",
+    {id:"durham", ind:"pr", nm:"Durham sugar tube fermentation", q:"Can it ferment this sugar? Does it make gas?",
      ask:"Can this organism <b>ferment one specific sugar</b> (acid), and does its fermentation make <b>gas</b>?",
      facts:[["Medium", "Phenol red broth + one sugar at 0.5% (glucose, lactose, mannitol, mannose, or maltose) + an upside-down Durham tube"], ["Inoculate", "1 loop of bacteria per tube"], ["Before inoculating", "Red (neutral). Check there's no bubble already in the Durham tube."], ["Indicator", PR]],
      eqs:[["sugar → 2 pyruvate", "glycolysis"], ["pyruvate → lactic acid", "lactic acid fermentation: acid drops the pH to 6.8 or below → yellow"], ["pyruvate → ethanol + CO₂", "alcohol fermentation: CO₂ gas → bubble"]],
@@ -356,7 +346,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"E. coli (glucose)",
      conn:"Lactose tube yellow should match <b>pink on MacConkey</b> and <b>dark/green sheen on EMB</b>. Glucose tube yellow should match a <b>yellow Kligler's deep</b>."},
 
-    {id:"mr", nm:"Methyl red (mixed acid fermentation)", q:"Does it make LOTS of stable acid from glucose?",
+    {id:"mr", ind:"mr", nm:"Methyl red (mixed acid fermentation)", q:"Does it make LOTS of stable acid from glucose?",
      ask:"Does this organism ferment glucose by the <b>mixed acid pathway</b>, making so much stable acid that the pH drops to <b>4.4 or lower</b>?",
      facts:[["Medium", "MR-VP broth (glucose + peptone + a phosphate buffer)"], ["Inoculate", "1 loop of bacteria per tube. Incubate at least 48 hours, then split into two tubes (one for MR, one for VP)."], ["Indicator", "3 to 4 drops of methyl red, added AFTER incubation"], ["Read", "Right away: the color develops immediately. It's red or yellow. The broth is buffered, so don't expect orange."]],
      eqs:[["glucose → 2 pyruvate", "glycolysis"], ["pyruvate → lactic + acetic + formic acids", "mixed acid fermentation: pH ≤ 4.4"]],
@@ -380,7 +370,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"E. aerogenes",
      conn:"VP + organisms are usually MR −. They also tend to be citrate + (<i>Enterobacter</i>)."},
 
-    {id:"kia", nm:"Kligler's iron agar deep (H₂S)", q:"Does it make hydrogen sulfide?",
+    {id:"kia", ind:"pr", nm:"Kligler's iron agar deep (H₂S)", q:"Does it make hydrogen sulfide?",
      ask:"Can this organism make <b>hydrogen sulfide (H₂S)</b> from the amino acid <b>cysteine</b>, using the enzyme <b>cysteine desulfurase</b>? In other words, can it use cysteine for energy? <b>Black = positive</b>.",
      facts:[["Medium", "Kligler's iron agar as a deep: glucose + lactose + phenol red + iron salts, with cysteine in the peptones"], ["Inoculate", "<b>Needle only</b>: 1 needle of bacteria per tube. Stab straight down, pull straight out."], ["Read", "At 18 to 24 hours"], ["Indicator", PR + ". The black comes from iron, not from the indicator."]],
      eqs:[["cysteine → pyruvate + NH₃ + H₂S", "cysteine desulfurase"], ["H₂S + Fe²⁺ → FeS (black)", "iron sulfide: the black precipitate you see"]],
@@ -425,7 +415,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"E. coli",
      conn:"Nitrate + means it can make energy <b>without O₂</b> (anaerobic respiration). Most nitrate + organisms are facultative anaerobes that grow throughout FTM, like <i>E. coli</i>. Watch out: <i>P. aeruginosa</i> is nitrate + but still grows at the <b>top</b> of FTM, because FTM has no nitrate for it to breathe."},
 
-    {id:"urease", nm:"Urease", q:"Can it split urea into ammonia?",
+    {id:"urease", ind:"pr", nm:"Urease", q:"Can it split urea into ammonia?",
      ask:"Does this organism make <b>urease</b>, the enzyme that cleaves urea into <b>ammonia and CO₂</b>?",
      facts:[["Medium", "Urea broth with phenol red"], ["Inoculate", "1 loop of bacteria per tube"], ["Indicator", PR], ["At pH 5", "Yellow"]],
      eqs:[["urea + H₂O → 2 NH₃ + CO₂", "urease (hydrolysis)"], ["NH₃ + H₂O → NH₄⁺ + OH⁻", "ammonia makes the medium alkaline"]],
@@ -448,7 +438,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"E. coli",
      conn:"Indole is part of the classic <b>IMViC</b> set (Indole, MR, VP, Citrate). <i>E. coli</i> = + + − −."},
 
-    {id:"citrate", nm:"Citrate utilization (Simmons citrate)", q:"Can it live on citrate as its only carbon source?",
+    {id:"citrate", ind:"btb", nm:"Citrate utilization (Simmons citrate)", q:"Can it live on citrate as its only carbon source?",
      ask:"Can this organism use <b>sodium citrate as its only carbon source</b>?",
      facts:[["Medium", "Simmons citrate slant: citrate (only carbon source), ammonium salts (only nitrogen source), bromothymol blue. Starts green."], ["Inoculate", "<b>Needle only</b>: 1 to 2 needles of bacteria. <b>Zig-zag</b> across the slant surface, then <b>stab</b> the butt 2 to 3 times."], ["Indicator", "Bromothymol blue: green when neutral, blue when alkaline. (You don't need to know this indicator for the practicum.)"], ["Read", "24 to 48 hours (some need longer)"]],
      eqs:[["citrate → oxaloacetate + acetate", "citrate lyase (after citrate permease brings it in)"], ["oxaloacetate → pyruvate + CO₂", ""], ["CO₂ + Na⁺ + H₂O → sodium carbonate (alkaline)", "raises the pH"], ["NH₄⁺ → NH₃", "using the ammonium salts also raises the pH"]],
@@ -481,7 +471,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"B. subtilis",
      conn:"Casein is a <b>protein</b>, starch is a <b>carbohydrate</b>. Different macromolecule, same exoenzyme idea."},
 
-    {id:"macconkey", nm:"MacConkey agar", q:"Is it gram-negative? Does it ferment lactose?",
+    {id:"macconkey", ind:"nr", nm:"MacConkey agar", q:"Is it gram-negative? Does it ferment lactose?",
      ask:"One plate, two questions: does it <b>grow</b> (gram-negative), and does it <b>ferment lactose</b> (pink)?",
      facts:[["Selective", "Bile salts + crystal violet stop gram-positives"], ["Differential", "Lactose + neutral red"], ["Inoculate", "1 streak of bacteria per plate"], ["Indicator", "Neutral red"]],
      eqs:[["lactose + H₂O → glucose + galactose", "β-galactosidase"], ["sugars → acid → neutral red turns pink-red", "the readout"]],
@@ -504,7 +494,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"E. coli and E. aerogenes",
      conn:"Should agree with MacConkey and the lactose Durham tube."},
 
-    {id:"msa", nm:"Mannitol salt agar (MSA)", q:"Is it salt tolerant? Does it ferment mannitol?",
+    {id:"msa", ind:"pr", nm:"Mannitol salt agar (MSA)", q:"Is it salt tolerant? Does it ferment mannitol?",
      ask:"Does it tolerate <b>high salt</b> (grows at all), and does it <b>ferment mannitol</b> (yellow)?",
      facts:[["Selective", "7.5% NaCl: mostly <i>Staphylococcus</i> grows"], ["Differential", "Mannitol + phenol red"], ["Inoculate", "1 streak of bacteria per plate"], ["Indicator", PR]],
      eqs:[["mannitol → fructose-6-phosphate → glycolysis → acid", "acid drops the pH to 6.8 or below → yellow"]],
@@ -576,6 +566,7 @@ ul.tight li + li{margin-top:4px}
     if (t.facts) h += `<dl class="facts">${t.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
     if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqnote ? "The reaction" : "The reaction (practice drawing it)"}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n]) => `<div class="eq"><span class="e">${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
     h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
+    if (t.ind) h += indBar(t.ind);
     if (t.reads && t.reads.length) h += `<div class="block"><h4>How to read it</h4><div class="reads">${t.reads.map(readHTML).join("")}</div></div>`;
     if (t.pos) h += `<div class="block"><h4>Examples</h4><div class="ex"><div class="exb p"><span class="lab">Positive: ${t.pos[0]}</span>${t.pos[1]}${t.ctl ? `<span style="display:block; margin-top:6px; font-size:14.5px"><b>Class positive control:</b> <i>${t.ctl}</i></span>` : ""}</div><div class="exb n"><span class="lab">Negative: ${t.neg[0]}</span>${t.neg[1]}</div></div>${t.extra ? `<p style="margin-top:8px; font-size:16px">${t.extra}</p>` : ""}</div>`;
     if (t.exlist) h += `<div class="block"><h4>Examples</h4><div class="tablewrap"><table><tbody>${t.exlist.map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;
