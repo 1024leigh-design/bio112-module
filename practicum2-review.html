@@ -133,6 +133,31 @@ ul.tight li + li{margin-top:4px}
 .nchip.done{border-color:var(--pos); background:var(--pos-soft); color:var(--pos)}
 .btn[disabled]{opacity:.45; cursor:default}
 @media (max-width:640px){ .nstep .nbody{grid-template-columns:1fr} .nstep #nTube{max-width:230px; width:100%; margin:0 auto} }
+/* Kirby-Bauer practice */
+.kbp{display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:16px; align-items:start; background:var(--surface-2); border-radius:16px; padding:14px}
+.kbp svg{display:block; width:100%; height:auto; background:#f7f8fb; border-radius:14px}
+.kbp .kq{font-weight:700; margin-bottom:8px}
+.inrow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0}
+.inrow input{font:inherit; font-size:17px; width:90px; padding:7px 10px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
+.fb{border-radius:10px; padding:8px 12px; font-size:16px; margin-top:6px}
+.fb.ok{background:var(--pos-soft); color:var(--pos)} .fb.no{background:var(--neg-soft); color:var(--neg)}
+.fb .katex{font-size:1.05em}
+.sirbtn{min-width:52px}
+.sirbtn.on{border-color:var(--arrow); background:var(--arrow-soft)}
+.chart td, .chart th{text-align:center} .chart td:first-child, .chart th:first-child{text-align:left}
+.chart tr.hi td{background:var(--arrow-soft)}
+@media (max-width:640px){ .kbp{grid-template-columns:1fr} }
+/* percent reduction practice */
+.pr-scn{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:14px 16px}
+.pr-formula{text-align:center; font-size:20px; margin:12px 0 4px}
+.pr-plates{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:14px}
+.pr-plate{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:10px; text-align:center}
+.pr-plate svg{width:100%; max-width:220px; height:auto; cursor:pointer; touch-action:manipulation}
+.pr-plate h3{font-size:17px; margin:2px 0 0}
+.pr-plate .tap{font:600 13px var(--f-mono); color:var(--muted)}
+.pr-plate .inrow{justify-content:center}
+.pr-q{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:14px 16px; margin-top:12px}
+.pr-q .qq{font-weight:700}
 /* organism grid */
 .ogrid td, .ogrid th{text-align:center; white-space:nowrap}
 .ogrid td:first-child, .ogrid th:first-child{text-align:left; white-space:normal}
@@ -162,6 +187,8 @@ ul.tight li + li{margin-top:4px}
 @media (max-width:600px){ .fact{grid-template-columns:1fr} .read{width:calc(50% - 6px)} .pat{width:calc(50% - 6px)} .sumtxt .nm{font-size:20px} }
 @media print{ details.test{break-inside:avoid} .topbar,.toc,.tabs,.expandall,#quiz{display:none} [role="tabpanel"][hidden]{display:block} }
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
 </head>
 <body>
 <div class="wrap">
@@ -185,6 +212,7 @@ ul.tight li + li{margin-top:4px}
   <nav class="toc" aria-label="Sections">
     <a href="#superbowl">Superbowl tests</a>
     <a href="#more">FTM, gelatin, Kirby-Bauer, germicides</a>
+    <a href="#pct">% reduction practice</a>
     <a href="#growth">Growth patterns</a>
     <a href="#grid">Our organisms</a>
     <a href="germicides.html">Germicides virtual lab</a>
@@ -202,6 +230,19 @@ ul.tight li + li{margin-top:4px}
 <section id="more" aria-labelledby="h-more">
   <div class="sec-title"><h2 id="h-more">FTM, gelatinase, Kirby-Bauer, germicides</h2><p>The rest of the study guide</p></div>
   <div id="moretests"></div>
+</section>
+
+<!-- ================= PERCENT REDUCTION ================= -->
+<section id="pct" aria-labelledby="h-pct">
+  <div class="sec-title"><h2 id="h-pct">Percent reduction practice</h2><p>Count the colonies, then calculate</p></div>
+  <div class="pr-scn">
+    <p>You stamp your <b>unwashed thumb</b> on a TSA plate. Then you put on an antibacterial lotion and stamp again <b>right after it dries</b>, and again <b>30 minutes later</b>. Last, you <b>wash and wipe with isopropanol</b> and stamp once more.</p>
+    <div class="pr-formula" data-tex="\%\ \text{reduction} = \dfrac{\text{before} - \text{after}}{\text{before}} \times 100">% reduction = (before − after) ÷ before × 100</div>
+    <p style="text-align:center; color:var(--muted); font-size:15px">"Before" is always the <b>unwashed</b> plate. Tap colonies to mark them as you count.</p>
+  </div>
+  <div class="pr-plates" id="prPlates"></div>
+  <div class="inrow" style="justify-content:center; margin-top:12px"><button class="btn" type="button" id="prCheckCounts">Check my counts</button><button class="btn" type="button" id="prNew">New plates ↻</button></div>
+  <div id="prQs"></div>
 </section>
 
 <!-- ================= GROWTH ================= -->
@@ -559,7 +600,7 @@ ul.tight li + li{margin-top:4px}
      why:"The antibiotic diffuses out of the disk. Where it's strong enough to stop growth, you get a clear <b>zone of inhibition</b>. A bigger zone usually means more sensitive, but you can't compare raw sizes between different drugs: always use the chart, because each drug diffuses differently.",
      reads:[["plate", {agar:"#e9d9a6", clear:"#f6eed3"}, "Big zone", "check chart: likely S"], ["plate", {agar:"#e9d9a6"}, "No zone", "R"]],
      list:[
-       ["Example", "Ampicillin chart: R ≤ 13 mm, I 14 to 16 mm, S ≥ 17 mm. A 12 mm zone = <b>resistant</b>. A 20 mm zone = <b>sensitive</b>."],
+       ["Same zone, different answer", "A 20 mm ampicillin zone is <b>S</b> for a gram-negative enteric (S ≥ 17) but <b>R</b> for a staphylococcus (R ≤ 28). Always use the row for <b>that drug AND that type of organism</b>."],
        ["Why gram + are more sensitive to penicillins", "Penicillins block the building of <b>peptidoglycan</b>. Gram-positives have a thick peptidoglycan wall right on the outside. Gram-negatives have an <b>outer membrane</b> that keeps many penicillins from reaching their thin peptidoglycan, and some carry β-lactamase enzymes that destroy penicillin."],
        ["Genera have patterns", O.pa + " is resistant to many drugs (tight outer membrane, efflux pumps, β-lactamase). Many " + O.sa + " strains make penicillinase."],
        ["Broad spectrum", "Works on <b>both</b> gram + and gram −. Examples: tetracycline, chloramphenicol, ciprofloxacin, gentamicin. <b>Narrow</b> spectrum example: penicillin G (mostly gram +)."],
@@ -677,6 +718,126 @@ ul.tight li + li{margin-top:4px}
   }
 
 
+  /* ---------- shared: seeded random + KaTeX ---------- */
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  function tex(el, str){ if (window.katex){ try { katex.render(str, el, {throwOnError:false, displayMode:false}); return; } catch (_) {} } el.textContent = el.dataset.fallback || el.textContent; }
+  const texAll = () => document.querySelectorAll("[data-tex]").forEach(el => { if (!el.dataset.fallback) el.dataset.fallback = el.textContent; tex(el, el.dataset.tex); });
+  addEventListener("katex-ready", texAll);
+
+  /* ---------- Kirby-Bauer practice: the GCC ampicillin chart ---------- */
+  const AMP = [["Gram-negative enterics", "≤ 13", "14 to 16", "≥ 17"], ["Staphylococci", "≤ 28", "none", "≥ 29"], ["Enterococci", "≤ 16", "none", "≥ 17"], ["Streptococci (not <i>S. pneumoniae</i>)", "≤ 21", "22 to 29", "≥ 30"], ["<i>Haemophilus</i> spp.", "≤ 18", "19 to 21", "≥ 22"], ["<i>Listeria monocytogenes</i>", "≤ 19", "none", "≥ 20"]];
+  const KBCUT = [[13, 17], [28, 29]];
+  const KBORG = [["E. coli", 0], ["P. mirabilis", 0], ["S. aureus", 1], ["S. epidermidis", 1]];
+  const kbHTML = () => `<div class="kbp" id="kbp"><div id="kbPlate"></div><div>
+      <p class="kq" id="kbQ"></p>
+      <div class="inrow"><label for="kbZ">Zone diameter:</label><input id="kbZ" type="number" inputmode="numeric" min="0" max="60"> mm <button class="btn" type="button" id="kbCheckZ">Check</button></div>
+      <div id="kbZmsg"></div>
+      <div id="kbSIRwrap" hidden><p style="margin-top:10px; font-weight:700">Using the chart: S, I, or R?</p><div class="inrow">${["S", "I", "R"].map(x => `<button class="btn sirbtn" type="button" data-sir="${x}">${x}</button>`).join("")}</div><div id="kbMsg"></div></div>
+      <div class="inrow" style="margin-top:12px"><button class="btn" type="button" id="kbNext">New plate ↻</button></div></div></div>`;
+  let KB = null;
+  function kbNew(){
+    const r = rng(Date.now() % 100000), [org, row] = KBORG[Math.floor(r() * KBORG.length)], c = KBCUT[row];
+    const want = row === 1 ? (r() < .5 ? "R" : "S") : ["R", "I", "S"][Math.floor(r() * 3)];
+    const z = want === "R" ? (row ? 14 + Math.floor(r() * 15) : 8 + Math.floor(r() * 6)) : want === "I" ? 14 + Math.floor(r() * 3) : (row ? 29 + Math.floor(r() * 8) : 17 + Math.floor(r() * 8));
+    KB = {org, row, z, ans:z <= c[0] ? "R" : z >= c[1] ? "S" : "I", zOK:false};
+    $("kbQ").innerHTML = `This Mueller-Hinton plate was swabbed with <i>${org}</i>. Line up the ruler and measure the <b>ampicillin (AM)</b> zone.`;
+    $("kbZ").value = ""; $("kbZmsg").innerHTML = ""; $("kbMsg").innerHTML = ""; $("kbSIRwrap").hidden = true;
+    document.querySelectorAll("#ampChart tr").forEach(t => t.classList.remove("hi"));
+    document.querySelectorAll(".sirbtn").forEach(b => b.classList.remove("on"));
+    kbDraw();
+  }
+  function kbDraw(){
+    const PX = 4.6, cx = 200, cy = 160, PR = 45 * PX, z = KB.z, r2 = rng(z * 7 + 3);
+    let s = `<svg viewBox="0 0 400 330" role="img" aria-label="Close-up of a Kirby-Bauer plate with a ruler across the ampicillin zone"><clipPath id="kbv"><rect x="0" y="0" width="400" height="305" rx="14"/></clipPath><g clip-path="url(#kbv)"><clipPath id="kbc"><circle cx="${cx}" cy="${cy}" r="${PR}"/></clipPath>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${PR + 5}" fill="#eef1f5" stroke="#b9c2cf" stroke-width="2"/><g clip-path="url(#kbc)"><circle cx="${cx}" cy="${cy}" r="${PR}" fill="#e2cf93"/>`;
+    for (let i = 0; i < 260; i++) s += `<circle cx="${(cx - PR + r2() * 2 * PR).toFixed(1)}" cy="${(cy - PR + r2() * 2 * PR).toFixed(1)}" r="1.3" fill="#c7ae66" opacity=".7"/>`;
+    /* other disks around the edge, for realism */
+    [["Te", -150, -120, 21], ["E", 150, -120, 9], ["C", -150, 125, 6], ["P", 150, 125, 6]].forEach(([c, dx, dy, zz]) => { if (zz > 6) s += `<circle cx="${cx + dx}" cy="${cy + dy}" r="${zz / 2 * PX}" fill="#f4ecd2"/>`; s += `<circle cx="${cx + dx}" cy="${cy + dy}" r="${3 * PX}" fill="#fff" stroke="#8b93a3" stroke-width="1.2"/><text x="${cx + dx}" y="${cy + dy + 4}" font-size="10" font-weight="700" fill="#343b4a" text-anchor="middle">${c}</text>`; });
+    if (z > 6) s += `<circle cx="${cx}" cy="${cy}" r="${z / 2 * PX}" fill="#f6efd6"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${3 * PX}" fill="#fff" stroke="#5a6376" stroke-width="1.5"/><text x="${cx}" y="${cy + 4}" font-size="12" font-weight="800" fill="#1d2433" text-anchor="middle">AM</text></g>`;
+    /* ruler: its top edge runs through the middle of the disk, 0 lined up with the left edge of the zone */
+    const x0 = cx - z / 2 * PX, len = 40;
+    s += `<g><rect x="${x0 - 8}" y="${cy}" width="${len * PX + 16}" height="40" rx="3" fill="#fffdf4" fill-opacity=".9" stroke="#8b93a3"/>`;
+    for (let m = 0; m <= len; m++){ const x = x0 + m * PX, h = m % 10 === 0 ? 16 : m % 5 === 0 ? 11 : 6; s += `<line x1="${x.toFixed(1)}" y1="${cy}" x2="${x.toFixed(1)}" y2="${cy + h}" stroke="#343b4a" stroke-width="${m % 10 === 0 ? 1.4 : .8}"/>`; if (m % 10 === 0) s += `<text x="${x.toFixed(1)}" y="${cy + 32}" font-size="12" font-weight="700" fill="#343b4a" text-anchor="middle">${m}</text>`; }
+    s += `<text x="${(x0 + len * PX + 6).toFixed(1)}" y="${cy + 32}" font-size="10" fill="#5a6376" text-anchor="start">mm</text></g></g>`;
+    s += `<text x="${cx}" y="322" font-size="12" fill="#5a6376" text-anchor="middle">Measure straight across, through the middle of the disk</text></svg>`;
+    $("kbPlate").innerHTML = s;
+  }
+  function kbBind(){
+    if (!$("kbp")) return;
+    kbNew();
+    $("kbNext").onclick = kbNew;
+    $("kbCheckZ").onclick = () => {
+      const v = +$("kbZ").value, ok = Math.abs(v - KB.z) <= 1;
+      $("kbZmsg").innerHTML = $("kbZ").value === "" ? `<div class="fb no">Type the zone diameter in mm first.</div>` : ok ? `<div class="fb ok">Yes! The zone is <b>${KB.z} mm</b> across.</div>` : `<div class="fb no">Not quite. Read where the right edge of the clear zone hits the ruler. It's <b>${KB.z} mm</b>.</div>`;
+      if ($("kbZ").value !== "") $("kbSIRwrap").hidden = false;
+    };
+    $("kbZ").onkeydown = e => { if (e.key === "Enter") $("kbCheckZ").click(); };
+    document.querySelectorAll(".sirbtn").forEach(b => b.onclick = () => {
+      document.querySelectorAll(".sirbtn").forEach(x => x.classList.toggle("on", x === b));
+      const row = AMP[KB.row], ok = b.dataset.sir === KB.ans;
+      document.querySelectorAll("#ampChart tbody tr").forEach(t => t.classList.toggle("hi", +t.dataset.row === KB.row));
+      $("kbMsg").innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "Correct!" : `It's <b>${KB.ans}</b>.`} <i>${KB.org}</i> uses the <b>${row[0]}</b> row: R ${row[1]}, ${row[2] === "none" ? "no I range" : `I ${row[2]}`}, S ${row[3]}. A ${KB.z} mm zone is <b>${{R:"resistant", I:"intermediate", S:"sensitive"}[KB.ans]}</b>.</div>`;
+    });
+  }
+
+  /* ---------- percent reduction practice ---------- */
+  const PRL = [["Unwashed", "before"], ["Lotion, right after drying", "now"], ["Lotion, 30 min later", "later"], ["Washed + isopropanol", "wash"]];
+  let PRX = null;
+  function prCols(n, seed){
+    const r = rng(seed), pts = []; let tries = 0;
+    while (pts.length < n && tries < 8000){ tries++; const a = r() * 2 * Math.PI, d = Math.sqrt(r()), x = 100 + d * 52 * Math.cos(a), y = 104 + d * 70 * Math.sin(a);
+      if (pts.every(p => Math.hypot(p[0] - x, p[1] - y) > 12)) pts.push([x, y, 3.4 + r() * 1.8]); }
+    return pts;
+  }
+  function prNew(){
+    const r = rng(Date.now() % 1000003), B = 32 + Math.floor(r() * 18), L = 3 + Math.floor(r() * 9), T = Math.round(B * (.35 + r() * .3)), W = Math.floor(r() * 4);
+    PRX = {n:[B, L, T, W], seed:Math.floor(r() * 1e6), marks:[new Set(), new Set(), new Set(), new Set()]};
+    PRX.pts = PRX.n.map((n, i) => prCols(n, PRX.seed + i * 101));
+    $("prPlates").innerHTML = PRL.map(([lab], i) => `<div class="pr-plate"><div id="prSvg${i}"></div><h3>${lab}</h3><div class="tap" id="prTap${i}">tapped: 0</div><div class="inrow"><label for="prIn${i}">Colonies:</label><input id="prIn${i}" type="number" inputmode="numeric" min="0"></div><div id="prFb${i}"></div></div>`).join("");
+    PRX.pts.forEach((_, i) => prDraw(i));
+    $("prQs").innerHTML = "";
+    prQuestions();
+  }
+  function prDraw(i){
+    const pts = PRX.pts[i], mk = PRX.marks[i];
+    let s = `<svg viewBox="0 0 200 210" role="img" aria-label="${PRL[i][0]} thumb plate with ${pts.length} colonies"><circle cx="100" cy="104" r="96" fill="#eef1f5" stroke="#b9c2cf" stroke-width="2"/><circle cx="100" cy="104" r="90" fill="#f1e3b8"/><ellipse cx="100" cy="104" rx="60" ry="78" fill="#ead8a6" opacity=".55"/>`;
+    pts.forEach(([x, y, rr], k) => { s += `<circle data-k="${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${mk.has(k) ? "#1683cc" : "#fbf7ea"}" stroke="${mk.has(k) ? "#0d5f96" : "#c2a764"}" stroke-width="1.2"/>`; });
+    $("prSvg" + i).innerHTML = s + `</svg>`;
+    $("prTap" + i).textContent = `tapped: ${mk.size}`;
+  }
+  function prQuestions(){
+    const [B, L, T, W] = PRX.n, pct = x => Math.round((B - x) / B * 100);
+    const Q = [[`% reduction <b>right after</b> the lotion dried?`, L], [`% reduction <b>30 minutes</b> after the lotion?`, T], [`% reduction after <b>washing + isopropanol</b>?`, W]];
+    $("prQs").innerHTML = Q.map(([q], j) => `<div class="pr-q"><div class="qq">${j + 1}. ${q}</div><div class="inrow"><input id="prA${j}" type="number" inputmode="decimal"> % <button class="btn" type="button" data-prq="${j}">Check</button></div><div id="prQfb${j}"></div></div>`).join("") +
+      `<div class="pr-q"><div class="qq">4. When is the lotion most effective?</div><div class="inrow"><button class="btn" type="button" data-when="now">Right after drying</button><button class="btn" type="button" data-when="later">30 minutes later</button></div><div id="prWhen"></div></div>`;
+    document.querySelectorAll("[data-prq]").forEach(b => b.onclick = () => {
+      const j = +b.dataset.prq, after = Q[j][1], ans = pct(after), v = parseFloat($("prA" + j).value), ok = Math.abs(v - ans) <= 1;
+      const fb = $("prQfb" + j);
+      fb.innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "Yes! " : isNaN(v) ? "" : "Not quite. "}<span class="w"></span></div>`;
+      const str = `\\dfrac{${B} - ${after}}{${B}} \\times 100 = ${((B - after) / B * 100).toFixed(1)}\\% \\approx ${ans}\\%`;
+      const w = fb.querySelector(".w"); w.dataset.fallback = `(${B} − ${after}) ÷ ${B} × 100 = ${ans}%`; tex(w, str);
+    });
+    document.querySelectorAll("[data-when]").forEach(b => b.onclick = () => {
+      const ok = b.dataset.when === "now";
+      $("prWhen").innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "Yes!" : "Not this time."} ${pct(L)}% right after drying vs. ${pct(T)}% at 30 minutes. It works best <b>right after drying</b>, then bacteria climb back (from deeper skin layers and from touching things).</div>`;
+    });
+  }
+  function prBind(){
+    if (!$("prPlates")) return;
+    prNew();
+    $("prNew").onclick = prNew;
+    $("prPlates").addEventListener("click", e => {
+      const c = e.target.closest("circle[data-k]"); if (!c) return;
+      const i = +c.closest("[id^=prSvg]").id.slice(5), k = +c.dataset.k, m = PRX.marks[i];
+      m.has(k) ? m.delete(k) : m.add(k); prDraw(i);
+    });
+    $("prCheckCounts").onclick = () => PRX.n.forEach((n, i) => {
+      const v = $("prIn" + i).value;
+      $("prFb" + i).innerHTML = v === "" ? `<div class="fb no">Count it first!</div>` : +v === n ? `<div class="fb ok">✓ ${n}</div>` : `<div class="fb no">It's ${n}</div>`;
+    });
+  }
+
   /* ---------- render cards ---------- */
   const readHTML = r => `<div class="read">${r[0] === "strip" ? strip(r[1]) : pic[r[0]](r[1])}<b>${r[2]}</b><span>${r[3]}</span></div>`;
   function card(t){
@@ -686,6 +847,7 @@ ul.tight li + li{margin-top:4px}
     if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqnote ? "The reaction" : "The reaction (practice drawing it)"}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n]) => `<div class="eq"><span class="e">${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
     h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
     if (t.ind) h += indBar(t.ind);
+    if (t.id === "kb") h += `<div class="block"><h4>The ampicillin chart (zone diameter in mm)</h4><div class="tablewrap"><table class="chart" id="ampChart"><thead><tr><th>Organism type</th><th>R</th><th>I</th><th>S</th></tr></thead><tbody>${AMP.map((r, i) => `<tr data-row="${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div><div class="block"><h4>Practice: measure the zone, then call it</h4>${kbHTML()}</div>`;
     if (t.id === "nitrate") h += `<div class="block"><h4>How to read it: step through it</h4>${nitrateStepHTML()}<p style="margin:12px 0 8px; font-weight:700">The whole decision, at a glance:</p><div class="tflowwrap">${nitrateTreeSVG()}</div></div>`;
     else if (t.reads && t.reads.length) h += `<div class="block"><h4>How to read it</h4><div class="reads">${t.reads.map(readHTML).join("")}</div></div>`;
     if (t.pos) h += `<div class="block"><h4>Examples</h4><div class="ex"><div class="exb p"><span class="lab">Positive: ${t.pos[0]}</span>${t.pos[1]}${t.ctl ? `<span style="display:block; margin-top:6px; font-size:14.5px"><b>Class positive control:</b> <i>${t.ctl}</i></span>` : ""}</div><div class="exb n"><span class="lab">Negative: ${t.neg[0]}</span>${t.neg[1]}</div></div>${t.extra ? `<p style="margin-top:8px; font-size:16px">${t.extra}</p>` : ""}</div>`;
@@ -699,6 +861,9 @@ ul.tight li + li{margin-top:4px}
   $("tests").innerHTML = groups.map(([g, ids]) => `<div class="sub">${g}</div>` + ids.map(id => card(TESTS.find(t => t.id === id))).join("")).join("");
   $("moretests").innerHTML = MORE.map(card).join("");
   bindNitrateStep();
+  kbBind();
+  prBind();
+  texAll();
   document.querySelectorAll("[data-all]").forEach(b => b.addEventListener("click", () => {
     const open = b.dataset.all === "open"; document.querySelectorAll("#tests details.test").forEach(d => d.open = open);
   }));
