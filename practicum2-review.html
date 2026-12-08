@@ -97,6 +97,8 @@ details[open] > summary .chev{transform:rotate(90deg)}
 .tabs button:focus-visible{outline:3px solid var(--arrow); outline-offset:-3px}
 [role="tabpanel"][hidden]{display:none}
 /* cheat sheet boxes */
+.grid2.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){ .grid2.two{grid-template-columns:1fr} }
 .boxes{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .box{background:var(--surface); border:1.5px solid var(--line); border-radius:var(--r); padding:14px 16px; font-size:16px}
 .box h3{font-size:19px; margin-bottom:4px}
@@ -214,7 +216,7 @@ ul.tight li + li{margin-top:4px}
 <div class="hero">
   <div class="eyebrow">BIO 112 Lab</div>
   <h1>Practicum 2 Review 🧪</h1>
-  <p>Superbowl day tests, FTM, gelatinase, Kirby-Bauer, germicides, and growth patterns. Each test card covers the question it answers, the reaction, why the color changes, one positive and one negative organism, and what can go wrong.</p>
+  <p>Every Superbowl test, plus FTM, gelatinase, Kirby-Bauer, germicides, and growth patterns. Tap a test to open it.</p>
   <div class="tabs" role="tablist" aria-label="Page">
     <button type="button" role="tab" id="tabbtn-review" aria-controls="tab-review" aria-selected="true">Test review</button>
     <button type="button" role="tab" id="tabbtn-cheat" aria-controls="tab-cheat" aria-selected="false" tabindex="-1">Cheat sheet</button>
@@ -265,13 +267,12 @@ ul.tight li + li{margin-top:4px}
   <div class="pats" id="slantpats"></div>
   <div class="sub">In broth</div>
   <div class="pats" id="brothpats"></div>
-  <div class="panel" style="margin-top:14px">
-    <h3>How growth patterns help with ID</h3>
-    <ul class="tight">
-      <li>They're a quick first clue before any biochemical test, and they help you spot a <b>contaminated</b> tube (two different patterns in one tube).</li>
-      <li>Where it grows in broth tells you about <b>oxygen</b>: a pellicle on top means it needs oxygen (same logic as FTM).</li>
-      <li><i>Proteus</i> is famous for <b>swarming</b>: a thin, spreading film across the whole plate.</li>
-    </ul>
+  <div class="sub">How growth patterns help with ID</div>
+  <div class="boxes">
+    <div class="box"><h3>First clue</h3><p>A quick hint before any biochemical test.</p></div>
+    <div class="box"><h3>Spot contamination</h3><p>Two different patterns in one tube = contaminated.</p></div>
+    <div class="box"><h3>Oxygen</h3><p>A pellicle on top means it needs O₂ (same logic as FTM).</p></div>
+    <div class="box"><h3>Swarming</h3><p><i>Proteus</i> spreads as a thin film across the whole plate.</p></div>
   </div>
 </section>
 
@@ -283,11 +284,11 @@ ul.tight li + li{margin-top:4px}
     <p style="margin-top:10px; font-size:15px; color:var(--muted)">+ = positive, − = negative, "varies" = depends on the strain. If your tube disagreed with this chart, figure out whether it was a false positive or false negative.</p>
   </div>
   <div class="sub">Results that should agree</div>
-  <div class="grid2">
-    <div class="panel"><h3>Lactose</h3><p>Lactose Durham tube yellow ↔ <b>pink</b> colonies on MacConkey ↔ <b>dark or green sheen</b> on EMB. <i>E. coli</i> does all three. <i>P. mirabilis</i> and <i>P. aeruginosa</i> stay red in lactose broth and pale on MacConkey.</p></div>
-    <div class="panel"><h3>MR vs. VP</h3><p>Same broth, two pathways. Most organisms are <b>MR + / VP −</b> (<i>E. coli</i>) or <b>MR − / VP +</b> (<i>Enterobacter</i>). Both positive or both negative on an enteric? Check your timing.</p></div>
-    <div class="panel"><h3>Oxygen</h3><p>Catalase +, oxidase +, and growth only at the top of FTM all point to an organism that uses oxygen (<i>P. aeruginosa</i>). Nitrate + means it can respire <b>without</b> oxygen when nitrate is around, which fits facultative anaerobes like <i>E. coli</i>.</p></div>
-    <div class="panel"><h3>Kligler's and Durham</h3><p>A glucose fermenter turns the Durham glucose tube yellow AND turns the Kligler's deep yellow. A non-fermenter (<i>P. aeruginosa</i>) leaves both red.</p></div>
+  <div class="grid2 two">
+    <div class="panel"><h3>Lactose</h3><p>Yellow lactose Durham ↔ <b>pink</b> on MacConkey ↔ <b>green sheen</b> (or brown) on EMB. <i>E. coli</i> does all three.</p></div>
+    <div class="panel"><h3>MR vs. VP</h3><p>Usually opposite: <b>MR + / VP −</b> (<i>E. coli</i>) or <b>MR − / VP +</b> (<i>E. aerogenes</i>).</p></div>
+    <div class="panel"><h3>Oxygen</h3><p>Catalase +, oxidase +, top of FTM → uses O₂ (<i>P. aeruginosa</i>). Nitrate + → can respire <b>without</b> O₂ (<i>E. coli</i>).</p></div>
+    <div class="panel"><h3>Kligler's and Durham</h3><p>Yellow glucose Durham ↔ yellow Kligler's deep. A non-fermenter (<i>P. aeruginosa</i>) leaves both red.</p></div>
   </div>
 </section>
 
