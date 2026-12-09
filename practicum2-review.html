@@ -255,14 +255,7 @@ ul.tight li + li{margin-top:4px}
 <!-- ================= PERCENT REDUCTION ================= -->
 <section id="pct" aria-labelledby="h-pct">
   <div class="sec-title"><h2 id="h-pct">Percent reduction practice</h2><p>Count the colonies, then calculate</p></div>
-  <div class="pr-scn">
-    <p>You stamp your <b>unwashed thumb</b> on a TSA plate. Then you put on an antibacterial lotion and stamp again <b>right after it dries</b>, and again <b>30 minutes later</b>. Last, you <b>wash and wipe with isopropanol</b> and stamp once more.</p>
-    <div class="pr-formula" data-tex="\%\ \text{reduction} = \dfrac{\text{before} - \text{after}}{\text{before}} \times 100">% reduction = (before − after) ÷ before × 100</div>
-    <p style="text-align:center; color:var(--muted); font-size:15px">"Before" is always the <b>unwashed</b> plate. Tap colonies to mark them as you count.</p>
-  </div>
-  <div class="pr-plates" id="prPlates"></div>
-  <div class="inrow" style="justify-content:center; margin-top:12px"><button class="btn" type="button" id="prCheckCounts">Check my counts</button><button class="btn" type="button" id="prNew">New plates ↻</button></div>
-  <div id="prQs"></div>
+  <div class="prwrap"></div>
 </section>
 
 <!-- ================= GROWTH ================= -->
@@ -299,7 +292,8 @@ ul.tight li + li{margin-top:4px}
 
 <!-- ================= QUIZ ================= -->
 <section id="quiz" aria-labelledby="h-quiz">
-  <div class="sec-title"><h2 id="h-quiz">Practice quiz</h2><p>Practicum-style questions. Tap an answer to see why.</p></div>
+  <div class="sec-title"><h2 id="h-quiz">Practice quiz</h2><p>Tap an answer to see why</p></div>
+  <p class="note" style="margin-bottom:14px">⚠️ <b>Heads up:</b> these practice questions are generally <b>simpler</b> than the real practicum. Use them to warm up, then make sure you can explain the <b>why</b> behind each answer.</p>
   <div id="quizlist"></div>
   <div class="score"><span id="scoretxt">0 / 0 answered</span><button class="btn" type="button" id="qreset">Shuffle and restart</button></div>
 </section>
@@ -656,11 +650,10 @@ ul.tight li + li{margin-top:4px}
     {id:"germ", nm:"Germicides, alcohol, and handwashing", q:"Which treatment kills the most bacteria?",
      ask:"How well do different <b>germicides</b> and concentrations reduce bacteria, and how do we know the test worked? <a href=\"germicides.html\">Walk through the full bead experiment in the Germicides virtual lab →</a>",
      facts:[["Disinfectant", "Germicide for surfaces (tables, floors, sinks). Ex: bleach, Lysol."], ["Antiseptic", "Germicide for living tissue (skin). Ex: alcohol, hydrogen peroxide."], ["Best alcohol for skin", "<b>70%</b>"], ["Read the bead tubes", "Turbid broth = growth (G). Clear = no growth (NG)."]],
-     eqTitle:"The math",
-     eqs:[["% reduction = (before − after) ÷ before × 100", "use colony counts", "\\%\\ \\text{reduction} = \\dfrac{\\text{before} - \\text{after}}{\\text{before}} \\times 100"]],
-     whyBoxes:[["70% beats 100%", "Alcohol needs <b>water</b> to denature proteins and soak into the cell. 100% crusts the outside and evaporates too fast."], ["Scrub beats dip", "Scrubbing adds <b>friction</b> that lifts bacteria off, and keeps alcohol on every surface."], ["Right away vs. later", "Alcohol works fast but evaporates. If colonies climb back at 30 min, there's no lasting effect. <a href=\"#pct\">Practice the math ↓</a>"]],
+     whyBoxes:[["70% beats 100%", "Alcohol needs <b>water</b> to denature proteins and soak into the cell. 100% crusts the outside and evaporates too fast."], ["Scrub beats dip", "Scrubbing adds <b>friction</b> that lifts bacteria off, and keeps alcohol on every surface."], ["Right away vs. later", "Alcohol works fast but evaporates. If colonies climb back at 30 min, there's no lasting effect. Practice the math below ↓"]],
      why:"",
      reads:[],
+     listBoxes:true,
      list:[
        ["Controls", "<b>Positive control:</b> SHOULD grow. <b>Negative control:</b> should NOT grow. If a control is wrong, you can't trust the rest."],
        ["Bead lab controls", "<b>Water 4</b> (dirty bead, no germicide): grows, positive control. <b>Water 5</b> (sterile bead): no growth, negative control. <b>Control broth:</b> grows, so the culture was alive."],
@@ -827,60 +820,71 @@ ul.tight li + li{margin-top:4px}
 
   /* ---------- percent reduction practice ---------- */
   const PRL = [["Unwashed", "before"], ["Lotion, right after drying", "now"], ["Lotion, 30 min later", "later"], ["Washed + isopropanol", "wash"]];
-  let PRX = null;
   function prCols(n, seed){
     const r = rng(seed), pts = []; let tries = 0;
     while (pts.length < n && tries < 8000){ tries++; const a = r() * 2 * Math.PI, d = Math.sqrt(r()), x = 100 + d * 52 * Math.cos(a), y = 104 + d * 70 * Math.sin(a);
       if (pts.every(p => Math.hypot(p[0] - x, p[1] - y) > 12)) pts.push([x, y, 3.4 + r() * 1.8]); }
     return pts;
   }
-  function prNew(){
-    const r = rng(Date.now() % 1000003), B = 32 + Math.floor(r() * 18), L = 3 + Math.floor(r() * 9), T = Math.round(B * (.35 + r() * .3)), W = Math.floor(r() * 4);
-    PRX = {n:[B, L, T, W], seed:Math.floor(r() * 1e6), marks:[new Set(), new Set(), new Set(), new Set()]};
-    PRX.pts = PRX.n.map((n, i) => prCols(n, PRX.seed + i * 101));
-    $("prPlates").innerHTML = PRL.map(([lab], i) => `<div class="pr-plate"><div id="prSvg${i}"></div><h3>${lab}</h3><div class="tap" id="prTap${i}">tapped: 0</div><div class="inrow"><label for="prIn${i}">Colonies:</label><input id="prIn${i}" type="number" inputmode="numeric" min="0"></div><div id="prFb${i}"></div></div>`).join("");
-    PRX.pts.forEach((_, i) => prDraw(i));
-    $("prQs").innerHTML = "";
-    prQuestions();
-  }
-  function prDraw(i){
-    const pts = PRX.pts[i], mk = PRX.marks[i];
-    let s = `<svg viewBox="0 0 200 210" role="img" aria-label="${PRL[i][0]} thumb plate with ${pts.length} colonies"><circle cx="100" cy="104" r="96" fill="#eef1f5" stroke="#b9c2cf" stroke-width="2"/><circle cx="100" cy="104" r="90" fill="#f1e3b8"/><ellipse cx="100" cy="104" rx="60" ry="78" fill="#ead8a6" opacity=".55"/>`;
-    pts.forEach(([x, y, rr], k) => { s += `<circle data-k="${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${mk.has(k) ? "#1683cc" : "#fbf7ea"}" stroke="${mk.has(k) ? "#0d5f96" : "#c2a764"}" stroke-width="1.2"/>`; });
-    $("prSvg" + i).innerHTML = s + `</svg>`;
-    $("prTap" + i).textContent = `tapped: ${mk.size}`;
-  }
-  function prQuestions(){
-    const [B, L, T, W] = PRX.n, pct = x => Math.round((B - x) / B * 100);
-    const Q = [[`% reduction <b>right after</b> the lotion dried?`, L], [`% reduction <b>30 minutes</b> after the lotion?`, T], [`% reduction after <b>washing + isopropanol</b>?`, W]];
-    $("prQs").innerHTML = Q.map(([q], j) => `<div class="pr-q"><div class="qq">${j + 1}. ${q}</div><div class="inrow"><input id="prA${j}" type="number" inputmode="decimal"> % <button class="btn" type="button" data-prq="${j}">Check</button></div><div id="prQfb${j}"></div></div>`).join("") +
-      `<div class="pr-q"><div class="qq">4. When is the lotion most effective?</div><div class="inrow"><button class="btn" type="button" data-when="now">Right after drying</button><button class="btn" type="button" data-when="later">30 minutes later</button></div><div id="prWhen"></div></div>`;
-    document.querySelectorAll("[data-prq]").forEach(b => b.onclick = () => {
-      const j = +b.dataset.prq, after = Q[j][1], ans = pct(after), v = parseFloat($("prA" + j).value), ok = Math.abs(v - ans) <= 1;
-      const fb = $("prQfb" + j);
-      fb.innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "Yes! " : isNaN(v) ? "" : "Not quite. "}<span class="w"></span></div>`;
-      const str = `\\dfrac{${B} - ${after}}{${B}} \\times 100 = ${((B - after) / B * 100).toFixed(1)}\\% \\approx ${ans}\\%`;
-      const w = fb.querySelector(".w"); w.dataset.fallback = `(${B} − ${after}) ÷ ${B} × 100 = ${ans}%`; tex(w, str);
-    });
-    document.querySelectorAll("[data-when]").forEach(b => b.onclick = () => {
-      const ok = b.dataset.when === "now";
-      $("prWhen").innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "Yes!" : "Not this time."} ${pct(L)}% right after drying vs. ${pct(T)}% at 30 minutes. It works best <b>right after drying</b>, then bacteria climb back (from deeper skin layers and from touching things).</div>`;
-    });
-  }
-  function prBind(){
-    if (!$("prPlates")) return;
-    prNew();
-    $("prNew").onclick = prNew;
-    $("prPlates").addEventListener("click", e => {
+  /* each .prwrap (main section + germicides card) is its own independent practice set */
+  const PR_TEMPLATE = `<div class="pr-scn">
+    <p>You stamp your <b>unwashed thumb</b> on a TSA plate. Then you put on an antibacterial lotion and stamp again <b>right after it dries</b>, and again <b>30 minutes later</b>. Last, you <b>wash and wipe with isopropanol</b> and stamp once more.</p>
+    <div class="pr-formula" data-tex="\\%\\ \\text{reduction} = \\dfrac{\\text{before} - \\text{after}}{\\text{before}} \\times 100">% reduction = (before − after) ÷ before × 100</div>
+    <p style="text-align:center; color:var(--muted); font-size:15px">"Before" is always the <b>unwashed</b> plate. Tap colonies to mark them as you count.</p>
+  </div>
+  <div class="pr-plates"></div>
+  <div class="inrow" style="justify-content:center; margin-top:12px"><button class="btn pr-check" type="button">Check my counts</button><button class="btn pr-new" type="button">New plates ↻</button></div>
+  <div class="pr-qs"></div>`;
+  let prUid = 0;
+  function prMount(root){
+    const uid = "pr" + (prUid++), q = sel => root.querySelector(sel);
+    root.innerHTML = PR_TEMPLATE;
+    let X;
+    function draw(i){
+      const pts = X.pts[i], mk = X.marks[i];
+      let s = `<svg viewBox="0 0 200 210" role="img" aria-label="${PRL[i][0]} thumb plate with ${pts.length} colonies"><circle cx="100" cy="104" r="96" fill="#eef1f5" stroke="#b9c2cf" stroke-width="2"/><circle cx="100" cy="104" r="90" fill="#f1e3b8"/><ellipse cx="100" cy="104" rx="60" ry="78" fill="#ead8a6" opacity=".55"/>`;
+      pts.forEach(([x, y, rr], k) => { s += `<circle data-k="${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${mk.has(k) ? "#1683cc" : "#fbf7ea"}" stroke="${mk.has(k) ? "#0d5f96" : "#c2a764"}" stroke-width="1.2"/>`; });
+      q(`[data-svg="${i}"]`).innerHTML = s + `</svg>`;
+      q(`[data-tap="${i}"]`).textContent = `tapped: ${mk.size}`;
+    }
+    function questions(){
+      const [B, L, T, W] = X.n, pct = x => Math.round((B - x) / B * 100);
+      const Q = [[`% reduction <b>right after</b> the lotion dried?`, L], [`% reduction <b>30 minutes</b> after the lotion?`, T], [`% reduction after <b>washing + isopropanol</b>?`, W]];
+      q(".pr-qs").innerHTML = Q.map(([qq], j) => `<div class="pr-q"><div class="qq">${j + 1}. ${qq}</div><div class="inrow"><input id="${uid}A${j}" type="number" inputmode="decimal" aria-label="Answer ${j + 1} in percent"> % <button class="btn" type="button" data-prq="${j}">Check</button></div><div data-qfb="${j}"></div></div>`).join("") +
+        `<div class="pr-q"><div class="qq">4. When is the lotion most effective?</div><div class="inrow"><button class="btn" type="button" data-when="now">Right after drying</button><button class="btn" type="button" data-when="later">30 minutes later</button></div><div class="pr-when"></div></div>`;
+      root.querySelectorAll("[data-prq]").forEach(b => b.onclick = () => {
+        const j = +b.dataset.prq, after = Q[j][1], ans = pct(after), v = parseFloat($(uid + "A" + j).value), ok = Math.abs(v - ans) <= 1;
+        const fb = q(`[data-qfb="${j}"]`);
+        fb.innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "Yes! " : isNaN(v) ? "" : "Not quite. "}<span class="w"></span></div>`;
+        const str = `\\dfrac{${B} - ${after}}{${B}} \\times 100 = ${((B - after) / B * 100).toFixed(1)}\\% \\approx ${ans}\\%`;
+        const w = fb.querySelector(".w"); w.dataset.fallback = `(${B} − ${after}) ÷ ${B} × 100 = ${ans}%`; tex(w, str);
+      });
+      root.querySelectorAll("[data-when]").forEach(b => b.onclick = () => {
+        const ok = b.dataset.when === "now";
+        q(".pr-when").innerHTML = `<div class="fb ${ok ? "ok" : "no"}">${ok ? "Yes!" : "Not this time."} ${pct(L)}% right after drying vs. ${pct(T)}% at 30 minutes. It works best <b>right after drying</b>, then bacteria climb back (from deeper skin layers and from touching things).</div>`;
+      });
+    }
+    function fresh(){
+      const r = rng((Date.now() + prUid * 7919 + uid.length * 31 + Math.floor(Math.random() * 1e5)) % 1000003), B = 32 + Math.floor(r() * 18), L = 3 + Math.floor(r() * 9), T = Math.round(B * (.35 + r() * .3)), W = Math.floor(r() * 4);
+      X = {n:[B, L, T, W], seed:Math.floor(r() * 1e6), marks:[new Set(), new Set(), new Set(), new Set()]};
+      X.pts = X.n.map((n, i) => prCols(n, X.seed + i * 101));
+      q(".pr-plates").innerHTML = PRL.map(([lab], i) => `<div class="pr-plate"><div data-svg="${i}"></div><h3>${lab}</h3><div class="tap" data-tap="${i}">tapped: 0</div><div class="inrow"><label for="${uid}In${i}">Colonies:</label><input id="${uid}In${i}" type="number" inputmode="numeric" min="0"></div><div data-fb="${i}"></div></div>`).join("");
+      X.pts.forEach((_, i) => draw(i));
+      questions();
+    }
+    fresh();
+    q(".pr-new").onclick = fresh;
+    q(".pr-plates").addEventListener("click", e => {
       const c = e.target.closest("circle[data-k]"); if (!c) return;
-      const i = +c.closest("[id^=prSvg]").id.slice(5), k = +c.dataset.k, m = PRX.marks[i];
-      m.has(k) ? m.delete(k) : m.add(k); prDraw(i);
+      const i = +c.closest("[data-svg]").dataset.svg, k = +c.dataset.k, m = X.marks[i];
+      m.has(k) ? m.delete(k) : m.add(k); draw(i);
     });
-    $("prCheckCounts").onclick = () => PRX.n.forEach((n, i) => {
-      const v = $("prIn" + i).value;
-      $("prFb" + i).innerHTML = v === "" ? `<div class="fb no">Count it first!</div>` : +v === n ? `<div class="fb ok">✓ ${n}</div>` : `<div class="fb no">It's ${n}</div>`;
+    q(".pr-check").onclick = () => X.n.forEach((n, i) => {
+      const v = $(uid + "In" + i).value;
+      q(`[data-fb="${i}"]`).innerHTML = v === "" ? `<div class="fb no">Count it first!</div>` : +v === n ? `<div class="fb ok">✓ ${n}</div>` : `<div class="fb no">It's ${n}</div>`;
     });
   }
+  function prBind(){ document.querySelectorAll(".prwrap").forEach(prMount); }
 
   /* ---------- render cards ---------- */
   const TC = {durham:"#d4a90c", mr:"#d9443a", vp:"#c93a58", kia:"#231e1b", catalase:"#4f8fb8", oxidase:"#4b2a8a", nitrate:"#c0392b", urease:"#d62a76", indole:"#c0392b", citrate:"#2f5fbf", starch:"#4b3a8a", casein:"#a8955e", macconkey:"#e0457a", emb:"#2f8f5a", msa:"#d4a90c", ftm:"#e88bb0", gel:"#b98a52", kb:"#a8955e", germ:"#1683cc"};
@@ -930,6 +934,7 @@ ul.tight li + li{margin-top:4px}
     if (t.facts) h += `<dl class="facts">${t.facts.map(([k, v]) => `<div class="fact"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
     if (t.eqs && t.eqs.length) h += `<div class="block"><h4>${t.eqTitle || (t.eqnote ? "The reaction" : "The reaction (practice drawing it)")}</h4>${t.eqnote ? `<p class="note" style="margin-bottom:8px">${t.eqnote}</p>` : ""}<div class="eqs">${t.eqs.map(([e, n, tx]) => `<div class="eq"><span class="e"${tx ? ` data-tex="${tx}"` : ""}>${e}</span>${n ? `<span class="n">${n}</span>` : ""}</div>`).join("")}</div></div>`;
     if (t.whyBoxes) h += `<div class="block"><h4>Why it works</h4><div class="boxes">${t.whyBoxes.map(([a, b]) => `<div class="box"><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div>`;
+    if (t.id === "germ") h += `<div class="block"><h4>Practice: % reduction</h4><div class="prwrap"></div></div>`;
     else h += `<div class="block"><h4>Why it changes</h4><p>${t.why}</p></div>`;
     if (t.id === "oxidase") h += `<div class="block"><h4>Where cytochrome c oxidase fits</h4>${etcSVG()}</div>`;
     if (t.ind) h += indBar(t.ind);
