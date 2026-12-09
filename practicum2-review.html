@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-default-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,6 +17,12 @@
   --f-mono:'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
   --r:14px;
   color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0d151f; --surface:#152232; --surface-2:#1c2c3e; --ink:#e7eef7; --muted:#a0b3c7; --line:#2b3e53;
+  --arrow:#4aa9ee; --arrow-soft:#173450; --pos:#5fd39a; --pos-soft:#15352a; --neg:#f2877d; --neg-soft:#3a1f1d;
+  --warn:#f3c467; --warn-soft:#3a2e14; --eq:#221d38; --eq-edge:#a68ef0;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:18px; line-height:1.55}
@@ -197,12 +203,14 @@ ul.tight li + li{margin-top:4px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="window.dispatchEvent(new Event('katex-ready'))"></script>
+<script src="theme.js"></script>
 </head>
 <body>
 <div class="wrap">
 <header class="topbar">
   <span class="brand">Practicum 2 Review</span>
   <a class="homebtn" href="index.html" aria-label="All BIO 112 modules">&#9776; All modules</a>
+  <span data-theme-slot></span>
 </header>
 
 <main>

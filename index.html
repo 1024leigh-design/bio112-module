@@ -53,10 +53,12 @@ a.tile:focus-visible{outline:3px solid var(--arrow); outline-offset:2px}
 .tile.soon{background:var(--surface-2); border-style:dashed; color:var(--muted)}
 .tile.soon .tag{background:var(--surface); color:var(--muted)}
 </style>
+<script src="theme.js"></script>
 </head>
 <body>
 <main class="wrap">
-  <header class="hero">
+  <header class="hero" style="position:relative">
+    <span data-theme-slot="corner"></span>
     <div class="eyebrow">BIO 112 Microbiology</div>
     <h1>Course modules 🧫</h1>
     <p>Teaching modules first, then games, grouped by chapter.</p>
