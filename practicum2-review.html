@@ -89,6 +89,10 @@ details[open] > summary .chev{transform:rotate(90deg)}
 .fact{background:var(--surface); border:1.5px solid var(--line); border-top:4px solid var(--tc, var(--arrow)); border-radius:12px; padding:10px 13px; font-size:16px}
 .fact dt{font-family:var(--f-mono); font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:3px}
 .fact dd{margin:0}
+.tfig{margin:0; max-width:620px}
+.tfig img{display:block; max-width:100%; max-height:330px; width:auto; height:auto; border-radius:12px; border:1px solid var(--line); background:#fff}
+.tfig figcaption{font-size:15.5px; margin-top:8px}
+.tfig .cr{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
 .etc{display:block; width:100%; max-width:560px; height:auto}
 .etc text{font-family:var(--f-body); fill:var(--ink)}
 /* tabs */
@@ -482,7 +486,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"P. mirabilis",
      conn:"A yellow Kligler's deep should agree with a yellow <b>glucose Durham tube</b>."},
 
-    {id:"catalase", nm:"Catalase", q:"Can it break down hydrogen peroxide?",
+    {id:"catalase", fig:["images/catalase-test.jpg", "Catalase test on a glass slide: no bubbles on the negative side, bubbles on the positive side", "Catalase − (left) vs. catalase + (right, bubbles). Same idea as dripping H₂O₂ on your slant.", "OpenStax Microbiology, Fig. 9.23 (CDC)"], nm:"Catalase", q:"Can it break down hydrogen peroxide?",
      ask:"Can this organism break down <b>hydrogen peroxide</b> (H₂O₂), a toxic byproduct of aerobic respiration? In other words, does it go through <b>aerobic respiration</b>?",
      facts:[["Grow", "Grow it on a slant"], ["Add", "3% H₂O₂ into the tube, onto the growth"], ["Read", "Bubbles right away"], ["Indicator", "None. You're watching for O₂ gas bubbles."]],
      eqs:[["2 H₂O₂ → 2 H₂O + O₂", "catalase. The O₂ is the bubbles."]],
@@ -574,7 +578,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"B. subtilis",
      conn:"Casein is a <b>protein</b>, starch is a <b>carbohydrate</b>. Different macromolecule, same exoenzyme idea."},
 
-    {id:"macconkey", ind:"nr", nm:"MacConkey agar", q:"Is it gram-negative? Does it ferment lactose?",
+    {id:"macconkey", fig:["images/macconkey-e-coli-serratia.jpg", "MacConkey plate with bright pink E. coli and a cream-colored Serratia streak", "<i>E. coli</i> ferments lactose: <b>bright pink</b>. <i>Serratia</i> doesn\'t: cream colored.", "OpenStax Microbiology, Fig. 9.32 (ASM)"], ind:"nr", nm:"MacConkey agar", q:"Is it gram-negative? Does it ferment lactose?",
      ask:"One plate, two questions: does it <b>grow</b> (gram-negative), and does it <b>ferment lactose</b> (pink)?",
      facts:[["Selective", "Bile salts + crystal violet stop gram-positives"], ["Differential", "Lactose + neutral red"], ["Inoculate", "1 streak of bacteria per plate"], ["Indicator", "Neutral red"]],
      eqs:[],
@@ -597,7 +601,7 @@ ul.tight li + li{margin-top:4px}
      ctl:"E. coli and E. aerogenes",
      conn:"Should agree with MacConkey and the lactose Durham tube."},
 
-    {id:"msa", ind:"pr", nm:"Mannitol salt agar (MSA)", q:"Is it salt tolerant? Does it ferment mannitol?",
+    {id:"msa", fig:["images/s-aureus-vs-epidermidis-msa.jpg", "Mannitol salt agar plate: S. aureus side turned yellow, S. epidermidis side stayed red", "<i>S. aureus</i> (left) ferments mannitol: <b>yellow</b>. <i>S. epidermidis</i> (right) grows but stays <b>red</b>.", "OpenStax Microbiology, Fig. 21.9a"], ind:"pr", nm:"Mannitol salt agar (MSA)", q:"Is it salt tolerant? Does it ferment mannitol?",
      ask:"Does it tolerate <b>high salt</b> (grows at all), and does it <b>ferment mannitol</b> (yellow)?",
      facts:[["Selective", "7.5% NaCl: mostly <i>Staphylococcus</i> grows"], ["Differential", "Mannitol + phenol red"], ["Inoculate", "1 streak of bacteria per plate"], ["Indicator", PR]],
      eqs:[],
@@ -609,7 +613,7 @@ ul.tight li + li{margin-top:4px}
   ];
 
   const MORE = [
-    {id:"ftm", nm:"FTM (fluid thioglycollate medium)", q:"What are its oxygen requirements?",
+    {id:"ftm", fig:["images/thioglycolate-tubes.jpg", "Five thioglycolate tubes showing where obligate aerobes, obligate anaerobes, facultative anaerobes, aerotolerant anaerobes, and microaerophiles grow", "Where each oxygen type grows in a thioglycollate tube. Your FTM tubes work the same way.", "OpenStax Microbiology, Fig. 9.20"], nm:"FTM (fluid thioglycollate medium)", q:"What are its oxygen requirements?",
      ask:"Where in the tube does the organism grow? That tells you how it handles <b>oxygen</b>.",
      facts:[["What's in it", "Sodium thioglycollate (pulls O₂ out of the medium), a little agar (slows O₂ from mixing back in), nutrients, and resazurin (a redox dye that is pink where O₂ is present)"], ["Result", "An oxygen gradient: oxygen at the top (pink band), none at the bottom"], ["Inoculate", "Loop gently down into the broth. Don't shake or swirl."], ["Before use", "If more than about the top third is pink, it has taken up too much O₂. Heat it to drive the O₂ out first."]],
      eqs:[],
@@ -630,7 +634,7 @@ ul.tight li + li{margin-top:4px}
      fp:["Not chilling long enough, or reading it warm (it's liquid just from the heat)", "Contamination"], fn:["Reading too early (gelatinase can be slow, sometimes days)", "Too light an inoculum"],
      conn:"Another exoenzyme test, like starch and casein."},
 
-    {id:"kb", nm:"Antibiotic susceptibility (Kirby-Bauer)", q:"Which antibiotics stop this organism?",
+    {id:"kb", fig:["images/disk-diffusion-kb.jpg", "Disk diffusion diagram labeling growth, disks and zones of inhibition, plus photos of P. aeruginosa with small zones and S. aureus with large zones", "Same 4 drugs, 2 organisms: tiny zones on <i>P. aeruginosa</i> (left photo), big zones on <i>S. aureus</i> (right). Measure the zone\'s <b>diameter</b>.", "OpenStax Microbiology, Fig. 13.31 (photo: ASM)"], nm:"Antibiotic susceptibility (Kirby-Bauer)", q:"Which antibiotics stop this organism?",
      ask:"Which antibiotics stop this organism, and is it <b>resistant (R), intermediate (I), or sensitive (S)</b> to each one?",
      facts:[["Setup", "Swab a full lawn on Mueller-Hinton agar, press antibiotic disks on, incubate"], ["Measure", "The <b>diameter</b> of the clear zone in <b>mm</b>, straight across through the middle of the disk, from the back of the plate"], ["Interpret", "Find the row for <b>that antibiotic AND that type of organism</b> on the chart, then compare"], ["No zone", "Record the disk diameter (6 mm): resistant"]],
      eqs:[],
@@ -940,6 +944,7 @@ ul.tight li + li{margin-top:4px}
     if (t.ind) h += indBar(t.ind);
     if (t.id === "nitrate") h += `<div class="block"><h4>How to read it: step through it</h4>${nitrateStepHTML()}<p style="margin:12px 0 8px; font-weight:700">The whole decision, at a glance:</p><div class="tflowwrap">${nitrateTreeSVG()}</div></div>`;
     else if (t.reads && t.reads.length) h += `<div class="block"><h4>How to read it</h4><div class="reads">${t.reads.map(readHTML).join("")}</div></div>`;
+    if (t.fig) h += `<div class="block"><h4>📖 From your textbook</h4><figure class="tfig"><img src="${t.fig[0]}" alt="${t.fig[1]}" loading="lazy"><figcaption>${t.fig[2]} <span class="cr">${t.fig[3]}, CC BY 4.0</span></figcaption></figure></div>`;
     if (t.id === "kb") h += `<div class="block"><h4>The ampicillin chart (zone diameter in mm)</h4><div class="tablewrap"><table class="chart" id="ampChart"><thead><tr><th>Organism type</th><th>R</th><th>I</th><th>S</th></tr></thead><tbody>${AMP.map((r, i) => `<tr data-row="${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div></div><div class="block"><h4>Practice: measure the zone, then call it</h4>${kbHTML()}</div>`;
     if (t.pos) h += `<div class="block"><h4>Examples</h4><div class="ex"><div class="exb p"><span class="lab">Positive${ctlChip(t)}</span>${exLine(t.pos)}</div><div class="exb n"><span class="lab">Negative</span>${exLine(t.neg)}</div></div>${t.extra ? `<p style="margin-top:8px; font-size:16px">${t.extra}</p>` : ""}</div>`;
     if (t.exlist) h += `<div class="block"><h4>Examples</h4><div class="tablewrap"><table><tbody>${t.exlist.map(([a, b]) => `<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join("")}</tbody></table></div></div>`;

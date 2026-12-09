@@ -56,5 +56,7 @@ They were taken from the book's PDF and cropped to single panels where noted, an
 | m-tuberculosis-acid-fast.jpg | 2.36 | Modification of work by American Society for Microbiology |
 | tb-infection-cycle.jpg | 22.13 | Modification of work by Centers for Disease Control and Prevention |
 | m-tuberculosis-lj.jpg | 4.23 | Centers for Disease Control and Prevention |
+| thioglycolate-tubes.jpg | 9.20 | OpenStax Microbiology |
+| disk-diffusion-kb.jpg | 13.31 | Panel b: modification of work by American Society for Microbiology |
 
 OpenStax Microbiology authors: Nina Parker, Mark Schneegurt, Anh-Hue Thi Tu, Philip Lister, Brian M. Forster. Access for free at https://openstax.org/books/microbiology/pages/1-introduction
