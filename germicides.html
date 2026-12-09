@@ -16,14 +16,7 @@
   --f-body:'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
   --f-mono:'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
   --r:14px;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0d151f; --surface:#152232; --surface-2:#1c2c3e; --ink:#e7eef7; --muted:#a0b3c7; --line:#2b3e53;
-    --arrow:#4aa9ee; --arrow-soft:#173450; --pos:#5fd39a; --pos-soft:#15352a; --neg:#f2877d; --neg-soft:#3a1f1d;
-    --warn:#f3c467; --warn-soft:#3a2e14; --eq:#221d38; --eq-edge:#a68ef0;
-    color-scheme:dark;
-  }
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:18px; line-height:1.55}
@@ -65,7 +58,6 @@ th{font-family:var(--f-mono); font-size:12.5px; text-transform:uppercase; letter
 .pick label{display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:15px}
 .pick select{font:inherit; font-size:17px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink)}
 .benchwrap{background:#f7f8fb; border:1.5px solid var(--line); border-radius:var(--r); overflow-x:auto}
-@media (prefers-color-scheme: dark){ .benchwrap{background:#e9edf3} }
 #bench{display:block; width:100%; height:auto}
 .stepbox{margin-top:14px; display:grid; gap:12px; grid-template-columns:1fr}
 .stephead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
