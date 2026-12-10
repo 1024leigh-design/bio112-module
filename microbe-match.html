@@ -195,6 +195,7 @@ body.hard .wrap{max-width:1180px}
 </div>
 
 <script src="leaderboard.js"></script>
+<script src="exam-focus.js"></script>
 <script>
 (function(){
 "use strict";
@@ -280,7 +281,7 @@ var VIRUSES = [
 ];
 /* VOCAB (Ch. 14, 13, 11). n = term card, def = definition card. ch = chapter.
    p = instructor priority: 2 = top (shows up once in every Vocab game), 1 = mid, 0 = low (now and then for variety).
-   All priorities are the instructor's. (Ids follow the instructor's numbered list; #68 Prophage was cut.) */
+   All priorities are the instructor's. (Ids follow the instructor's numbered list; #68 Prophage was cut. #49-55, the epidemiology study terms, are out until the next chapter.) */
 var VOCAB = [
   {id: "v1", n: "Pathology", def: "The scientific study of disease", ch: 14, p: 1},
   {id: "v2", n: "Etiology", def: "The cause of a disease", ch: 14, p: 1},
@@ -330,13 +331,6 @@ var VOCAB = [
   {id: "v46", n: "Nosocomial (HAI)", def: "An infection picked up at a healthcare facility", ch: 14, p: 2},
   {id: "v47", n: "Compromised host", def: "Resistance to infection is impaired", ch: 14, p: 0},
   {id: "v48", n: "Emerging infectious disease", def: "New or changing; incidence is rising", ch: 14, p: 0},
-  {id: "v49", n: "Epidemiology", def: "Study of when and where diseases occur and how they spread", ch: 14, p: 1},
-  {id: "v50", n: "Descriptive epidemiology", def: "Collecting data that describes a disease's occurrence", ch: 14, p: 1},
-  {id: "v51", n: "Analytical epidemiology", def: "Analyzes a disease to find its probable cause", ch: 14, p: 1},
-  {id: "v52", n: "Case-control study", def: "Compares people with the disease to people without it", ch: 14, p: 2},
-  {id: "v53", n: "Cohort study", def: "Compares people exposed to an agent with people who weren't", ch: 14, p: 2},
-  {id: "v54", n: "Experimental epidemiology", def: "Tests a hypothesis about a disease with experiments", ch: 14, p: 1},
-  {id: "v55", n: "Clinical trial", def: "Testing on humans", ch: 14, p: 2},
   {id: "v56", n: "Virion", def: "A complete, infectious viral particle", ch: 13, p: 2},
   {id: "v57", n: "Capsid", def: "The protein coat around viral nucleic acid", ch: 13, p: 2},
   {id: "v58", n: "Capsomeres", def: "Protein subunits of the capsid", ch: 13, p: 1},
@@ -391,6 +385,12 @@ var VOCAB = [
 BACTERIA.forEach(function(o){ o.v = false; });
 VOCAB.forEach(function(o){ o.v = false; o.voc = true; o.clue = o.def; });
 VIRUSES.forEach(function(o){ o.v = true; });
+/* exam focus (exam-focus.js): when on, everything on the exam is priority 2+ and the rest drops to 0 (still shows up now and then) */
+(function(){
+  var EX = window.BIO112_EXAM;
+  if (!EX || !EX.on) return;
+  BACTERIA.concat(VIRUSES, VOCAB).forEach(function(o){ o.p = EX.skipMatch.indexOf(o.id) >= 0 ? 0 : Math.max(o.p === undefined ? 1 : o.p, 2); });
+})();
 
 var DECKS = {bac: {game: "match-bac", title: "Bacteria"}, vir: {game: "match-vir", title: "Viruses"}, voc: {game: "match-vocab", title: "Vocab"}, mix: {game: "match-mix", title: "Mixed"}};
 var ROUNDS = 3, SIZES = {reg: 6, hard: 12};
