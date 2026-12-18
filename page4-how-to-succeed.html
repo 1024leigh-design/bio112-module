@@ -40,12 +40,22 @@
   .point-row:last-child { border-bottom: none; }
   .point-icon { font-size: 1.3em; flex-shrink: 0; margin-top: 1px; }
 
+  /* Study pie: every way of studying is an equal piece; take one out and the pie is less complete */
+  .pie-wrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .pie-svg { width: 230px; height: 230px; flex-shrink: 0; }
+  .pie-svg path { stroke: #fff8e1; stroke-width: 3; cursor: pointer; transition: transform 0.25s, opacity 0.25s; transform-origin: 120px 120px; }
+  .pie-svg path:hover { opacity: 0.85; }
+  .pie-svg path.out { fill: transparent !important; stroke: #c9b98a; stroke-dasharray: 5 4; stroke-width: 2; }
+  .pie-legend { list-style: none; display: grid; gap: 6px; min-width: 220px; }
+  .pie-legend button { display: flex; align-items: center; gap: 10px; width: 100%; background: white; border: 2px solid transparent; border-radius: 10px; padding: 7px 12px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88em; color: var(--dark); cursor: pointer; text-align: left; }
+  .pie-legend button:hover { border-color: #e8d9a8; }
+  .pie-legend button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .pie-legend .chip { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+  .pie-legend button[aria-pressed="false"] { opacity: 0.55; text-decoration: line-through; }
+  .pie-legend button[aria-pressed="false"] .chip { background: transparent !important; border: 2px dashed #c9b98a; }
+  .pie-status { margin-top: 14px; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1em; }
+  .pie-hint { text-align: center; font-size: 0.8em; color: #777; margin-top: 4px; }
   .exposure-card { background: linear-gradient(135deg, #fff8e1, #fff3cd); border-radius: 20px; padding: 28px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
-  .exp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .exp-label { width: 170px; font-size: 0.82em; font-weight: 600; flex-shrink: 0; }
-  .exp-bar-bg { flex: 1; height: 12px; background: rgba(0,0,0,0.08); border-radius: 6px; overflow: hidden; }
-  .exp-bar { height: 100%; border-radius: 6px; transition: width 1s ease-out; }
-  .exp-note { width: 60px; font-size: 0.75em; color: #666; text-align: right; flex-shrink: 0; }
 
   .checklist-card { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); margin-bottom: 22px; }
   .check-item { display: flex; gap: 12px; align-items: center; padding: 10px 8px; border-bottom: 1px solid #f5f5f5; cursor: pointer; border-radius: 8px; user-select: none; transition: background 0.15s; }
@@ -65,8 +75,7 @@
   @media (max-width: 600px) {
     .tips-grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 2em; }
-    .exp-label { width: 120px; font-size: 0.76em; }
-  }
+    }
 </style>
 <style id="modnav-css">
   .modnav { max-width: 860px; margin: 10px auto 36px; padding: 0 16px; font-family: 'Nunito', 'Nunito Sans', sans-serif; clear: both; }
@@ -169,15 +178,13 @@
   <!-- Exposure meter -->
   <div class="exposure-card">
     <div class="section-title" style="--color: var(--yellow);">The More Ways You See It, the Better</div>
-    <p style="margin-bottom: 16px; font-size: 0.88em; color: #666;">Microbiology sticks through repetition across different formats. Each new way you engage with the material builds a stronger memory trace. Do all of them. Seriously.</p>
-    <div id="meter">
-      <div class="exp-row"><div class="exp-label">Lecture + slides</div><div class="exp-bar-bg"><div class="exp-bar" style="width:0%; background: var(--teal);" data-width="70%"></div></div><div class="exp-note">baseline</div></div>
-      <div class="exp-row"><div class="exp-label">Flashcards (daily)</div><div class="exp-bar-bg"><div class="exp-bar" style="width:0%; background: var(--purple);" data-width="80%"></div></div><div class="exp-note">+memory</div></div>
-      <div class="exp-row"><div class="exp-label">YouTube / video</div><div class="exp-bar-bg"><div class="exp-bar" style="width:0%; background: var(--coral);" data-width="75%"></div></div><div class="exp-note">+visual</div></div>
-      <div class="exp-row"><div class="exp-label">Drawing / rewriting</div><div class="exp-bar-bg"><div class="exp-bar" style="width:0%; background: #e67e22;" data-width="82%"></div></div><div class="exp-note">+kinetic</div></div>
-      <div class="exp-row"><div class="exp-label">Study group</div><div class="exp-bar-bg"><div class="exp-bar" style="width:0%; background: var(--green);" data-width="90%"></div></div><div class="exp-note">+teaching</div></div>
-      <div class="exp-row"><div class="exp-label">Office hours</div><div class="exp-bar-bg"><div class="exp-bar" style="width:0%; background: #c0392b;" data-width="95%"></div></div><div class="exp-note">+targeted</div></div>
+    <p style="margin-bottom: 16px; font-size: 0.88em; color: #666;">Every way you study is a piece of the pie. Take one out and your understanding is less complete. Do all of them. Seriously.</p>
+    <div class="pie-wrap">
+      <svg class="pie-svg" id="studyPie" viewBox="0 0 240 240" role="img" aria-label="Study pie"></svg>
+      <ul class="pie-legend" id="pieLegend"></ul>
     </div>
+    <p class="pie-status" id="pieStatus" aria-live="polite"></p>
+    <p class="pie-hint">Tap a piece to take it out of your study routine. Tap again to put it back.</p>
   </div>
 
   <!-- Don't lose points -->
@@ -250,13 +257,43 @@ function toggleCheck(el) {
   el.classList.toggle('checked');
   el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
 }
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.querySelectorAll('.exp-bar').forEach(bar => {
-      bar.style.width = bar.getAttribute('data-width');
-    });
-  }, 300);
-});
+</script>
+
+<script>
+(function () {
+  var items = [["Lecture and slides", "#00B4B4"], ["Flashcards", "#9B59B6"], ["YouTube videos", "#FF6B6B"], ["Drawing and rewriting", "#e67e22"], ["Study group", "#27AE60"], ["Office hours", "#c0392b"]];
+  var svg = document.getElementById('studyPie'), legend = document.getElementById('pieLegend'), status = document.getElementById('pieStatus');
+  var on = items.map(function () { return true; });
+  var n = items.length, cx = 120, cy = 120, r = 112;
+  function pt(a) { return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
+  var paths = items.map(function (it, i) {
+    var a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n, p0 = pt(a0), p1 = pt(a1);
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M' + cx + ',' + cy + ' L' + p0[0].toFixed(2) + ',' + p0[1].toFixed(2) + ' A' + r + ',' + r + ' 0 0 1 ' + p1[0].toFixed(2) + ',' + p1[1].toFixed(2) + ' Z');
+    p.style.fill = it[1];
+    var t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = it[0]; p.appendChild(t);
+    p.addEventListener('click', function () { toggle(i); });
+    svg.appendChild(p);
+    return p;
+  });
+  var btns = items.map(function (it, i) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="chip" style="background:' + it[1] + '"></span>' + it[0];
+    b.addEventListener('click', function () { toggle(i); });
+    li.appendChild(b); legend.appendChild(li);
+    return b;
+  });
+  function toggle(i) { on[i] = !on[i]; draw(); }
+  function draw() {
+    var k = 0;
+    on.forEach(function (v, i) { if (v) k++; paths[i].classList.toggle('out', !v); btns[i].setAttribute('aria-pressed', v); });
+    status.textContent = k === n ? n + ' of ' + n + ' pieces. Your pie is complete!'
+      : k === 0 ? '0 of ' + n + ' pieces. Nothing is left of your pie!'
+      : k + ' of ' + n + ' pieces. Your pie is missing ' + (n - k) + (n - k === 1 ? ' piece.' : ' pieces.');
+  }
+  draw();
+})();
 </script>
 
 <script>
